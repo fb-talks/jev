@@ -30,10 +30,14 @@ let leaveEdit = null;
 let saveEdit = null;
 let previewEdit = null;
 // Slide status, from `const slideStatus = { "05c-….html": "draft" }` in the deck's _shared/anim.js (set from ⋮ in
-// the notes or on each slide of the slide list): "draft" = shown with a DRAFT badge; "hidden" = out of the talk
+// the notes or on each slide of the slide list): "draft" = shown with a DRAFT badge; "remove" = shown with a red
+// TO REMOVE badge (a candidate to cut, the decision still open); "hidden" = out of the talk
 // (← / →, the numbering, the deck bar, Export of all slides) but still in the slide list, dimmed
 const STATUS = typeof slideStatus === "object" && slideStatus ? { ...slideStatus } : {};
-const statusOf = (f) => (STATUS[f] === "draft" || STATUS[f] === "hidden" ? STATUS[f] : "");
+const STATUSES = ["draft", "remove", "hidden"];
+const statusOf = (f) => (STATUSES.includes(STATUS[f]) ? STATUS[f] : "");
+// The text of the badge and of the slide list tag
+const statusLabel = (s) => (s === "remove" ? "to remove" : s);
 const talk = () => slides.filter((f) => statusOf(f) !== "hidden");
 // Position in the talk (1, 2, …), 0 for a hidden slide
 const num = (f) => talk().indexOf(f) + 1;
@@ -156,13 +160,13 @@ const showBadge = () => {
   badge.textContent = prefix(file) + (index === -1 ? "" : num(file) ? ` · ${num(file)} / ${talk().length}` : " · hidden");
 };
 showBadge();
-// DRAFT / HIDDEN, top left of the slide area (not in the exports)
+// DRAFT / TO REMOVE / HIDDEN, top left of the slide area (not in the exports)
 const flag = Object.assign(document.createElement("div"), { className: "slide-flag" });
 const showFlag = () => {
   const s = statusOf(file);
-  flag.textContent = s.toUpperCase();
+  flag.textContent = statusLabel(s).toUpperCase();
   flag.className = `slide-flag${s ? ` is-${s}` : ""}`;
-  flag.title = s === "hidden" ? "Hidden: left out of the talk (← / → skip it)" : s === "draft" ? "Draft" : "";
+  flag.title = s === "hidden" ? "Hidden: left out of the talk (← / → skip it)" : s === "draft" ? "Draft" : s === "remove" ? "To remove: a candidate to cut" : "";
 };
 showFlag();
 const notesToggle = document.createElement("button");
@@ -172,8 +176,9 @@ notesToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5"
 notesToggle.title = "Speaker notes (N)";
 notesToggle.setAttribute("aria-label", "Speaker notes");
 const notesWindow = document.createElement("button");
-notesWindow.className = "notes-window";
-notesWindow.textContent = "↗";
+// In the notes head, next to the side and ✕ buttons
+notesWindow.className = "notes-place notes-window";
+notesWindow.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 notesWindow.title = "Notes in a new window (P)";
 notesWindow.setAttribute("aria-label", "Open the notes in a new window");
 // Where the notes panel sits: one button before ✕ switches it between the bottom and the right; its icon shows
@@ -193,12 +198,25 @@ sideToggle.addEventListener("click", () => {
   setNotes(true);
 });
 dock.append(badge);
-// Bottom right: Notes and ↗ (the notes in their own window)
+// Next to the slide number: a dot per speaker of this slide, in their colour (decks with two or more speakers)
+const SPEAKERS = typeof speakers === "object" && Array.isArray(speakers) ? speakers.filter((s) => s && s.id) : [];
+const AUTHOR = typeof slideAuthor === "object" && slideAuthor ? { ...slideAuthor } : {};
+const authorsOf = (f) => (AUTHOR[f] === "both" ? SPEAKERS : SPEAKERS.filter((s) => s.id === AUTHOR[f]));
+const authorDots = Object.assign(document.createElement("span"), { className: "slide-author" });
+const showAuthorDots = () => {
+  const who = SPEAKERS.length > 1 ? authorsOf(file) : [];
+  authorDots.hidden = !who.length;
+  authorDots.title = who.map((s) => s.name).join(" & ");
+  authorDots.innerHTML = who.map((s) => `<i style="background: ${s.color}"></i>`).join("");
+};
+showAuthorDots();
+dock.append(authorDots);
+// Bottom right: Notes (↗, the notes in their own window, is in the notes head; full screen top right)
 const dockRight = Object.assign(document.createElement("div"), { className: "dock dock-right" });
 // In the notes window only: put the notes back into the slides window (and close this one)
 const notesBack = Object.assign(document.createElement("button"), { className: "notes-back", textContent: "⇲ Back to the slides window" });
 notesBack.title = "Close this window and open the notes in the slides window";
-// Full screen (F): the window, on and off
+// Full screen (F): the window, on and off. Top right of the slide area, right of the drawing button
 const fullscreen = Object.assign(document.createElement("button"), { className: "fullscreen", title: "Full screen (F)" });
 fullscreen.setAttribute("aria-label", "Full screen");
 const FS_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
@@ -208,13 +226,14 @@ const showFullscreen = () => { fullscreen.innerHTML = document.fullscreenElement
 showFullscreen();
 document.addEventListener("fullscreenchange", showFullscreen);
 fullscreen.addEventListener("click", () => { fullscreen.blur(); toggleFullscreen(); });
-dockRight.append(notesToggle, notesWindow, fullscreen, notesBack);
+dockRight.append(notesToggle, notesBack);
+document.body.append(fullscreen);
 
 const menu = document.createElement("nav");
 menu.className = "slide-menu";
 const slideTitle = (f) => f.replace(/^[^-]+-/, "").replace(/\.html$/, "").replaceAll("-", " ");
 const current = (f) => (f === file ? ' class="current" aria-current="page"' : "");
-const DOTS = '<span class="row-dots" role="button" tabindex="-1" title="Status: draft, hidden" aria-label="Slide status">'
+const DOTS = '<span class="row-dots" role="button" tabindex="-1" title="Status: draft, to remove, hidden" aria-label="Slide status">'
   + '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></span>';
 // Two views, switched from the sticky buttons on top (remembered): a list, or cards three to a row with a
 // preview of each slide (its last frame, ?still, loaded as it scrolls into view)
@@ -232,10 +251,11 @@ const markMenu = () => menu.querySelectorAll(".menu-list a, .menu-cards a").forE
   const f = a.getAttribute("href");
   const s = statusOf(f);
   a.classList.toggle("is-draft", s === "draft");
+  a.classList.toggle("is-remove", s === "remove");
   a.classList.toggle("is-hidden", s === "hidden");
   a.querySelector(".slide-n").textContent = num(f) || "–";
   const tag = a.querySelector(".slide-tag");
-  if (tag) tag.textContent = s;
+  if (tag) tag.textContent = statusLabel(s);
 });
 markMenu();
 menu.addEventListener("click", (e) => {
@@ -383,12 +403,20 @@ const headClose = Object.assign(document.createElement("button"), { className: "
 headClose.setAttribute("aria-label", "Close the notes");
 headClose.addEventListener("click", () => { headClose.blur(); setNotes(false); });
 const headTimeline = Object.assign(document.createElement("div"), { className: "notes-head-tl" });
-// ⋮ opens a dropdown: Export, Status (the gear next to it: Slide details)
-const placeWrap = Object.assign(document.createElement("div"), { className: "notes-more" });
-const placeToggle = Object.assign(document.createElement("button"), { className: "notes-place notes-dots", title: "More" });
-placeToggle.setAttribute("aria-label", "More");
+// A dropdown of the notes head opens under its button, right-aligned; when that would cross the panel's left edge
+// (narrow panel, button far left) it slides right, to stay whole inside the panel
+const fitMenu = (m) => {
+  m.style.right = "";
+  if (m.hidden) return;
+  const panel = notes.getBoundingClientRect();
+  const over = panel.left + 8 - m.getBoundingClientRect().left;
+  if (over > 0) m.style.right = `${-over}px`;
+};
+// The status button (dev mode) opens the status dropdown; its icon is the slide's current status. Next to it:
+// T (Slide details: label and title) and Export
+const placeWrap = Object.assign(document.createElement("div"), { className: "notes-more notes-status-btn", hidden: true });
+const placeToggle = Object.assign(document.createElement("button"), { className: "notes-place notes-state" });
 placeToggle.setAttribute("aria-haspopup", "true");
-placeToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
 const placeMenu = Object.assign(document.createElement("div"), { className: "notes-place-menu", hidden: true });
 placeMenu.setAttribute("role", "menu");
 placeToggle.addEventListener("click", () => {
@@ -397,6 +425,7 @@ placeToggle.addEventListener("click", () => {
   statusGroup.hidden = !dev;
   if (dev) statusGroup.replaceChildren(...statusItems(file, () => { placeMenu.hidden = true; }));
   placeMenu.hidden = !placeMenu.hidden;
+  fitMenu(placeMenu);
 });
 addEventListener("pointerdown", (e) => {
   if (!placeWrap.contains(e.target)) placeMenu.hidden = true;
@@ -411,9 +440,9 @@ details.innerHTML = '<b>Slide details</b>'
   + '<div class="slide-details-actions"><button class="notes-btn save">Save</button>'
   + '<button type="button" class="notes-btn cancel">Cancel</button><span class="notes-status"></span></div>';
 const detailsWrap = Object.assign(document.createElement("div"), { className: "notes-more notes-details", hidden: true });
-const detailsItem = Object.assign(document.createElement("button"), { className: "notes-place notes-gear", title: "Slide details: label and title" });
+const detailsItem = Object.assign(document.createElement("button"), { className: "notes-place notes-title", title: "Title: the label and the title at the top left of the slide" });
 detailsItem.setAttribute("aria-label", "Slide details");
-detailsItem.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+detailsItem.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>';
 const field = (name) => details.querySelector(`[name="${name}"]`);
 const KICKER = /<div class="kicker">(?:<small>([\s\S]*?)<\/small>)?([\s\S]*?)<\/div>/;
 const kickerParts = () => {
@@ -434,6 +463,7 @@ detailsItem.addEventListener("click", () => {
     field("label").value = field("title").value = "";
     details.querySelector(".notes-status").textContent = "This slide has its own layout, without the label and title at the top left: change its text in the .html.";
     details.hidden = false;
+    fitMenu(details);
     return;
   }
   const { label, title } = kickerParts();
@@ -441,6 +471,7 @@ detailsItem.addEventListener("click", () => {
   field("title").value = title;
   details.querySelector(".notes-status").textContent = "";
   details.hidden = false;
+  fitMenu(details);
   field("title").focus();
 });
 details.querySelector(".cancel").addEventListener("click", () => { details.hidden = true; });
@@ -483,24 +514,111 @@ headPreview.addEventListener("click", () => { headPreview.blur(); previewEdit?.(
 // Edit (dev mode, reading the notes) sits where Preview sits while editing: first on the left
 const headEdit = Object.assign(document.createElement("button"), { className: "notes-btn notes-head-edit", textContent: "Edit", title: "Edit the notes of this slide", hidden: true });
 headEdit.addEventListener("click", () => { headEdit.blur(); editNotes(); });
-notes.querySelector(".notes-head").append(headEdit, headTimeline, headPreview, headSave, detailsWrap, placeWrap, sideToggle, headClose);
-// ⋮ → Export: the same panel as O and the toolbar's gear
-const exportItem = Object.assign(document.createElement("button"), { className: "notes-place-item" });
-exportItem.setAttribute("role", "menuitem");
-exportItem.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Export</span>';
-exportItem.addEventListener("click", () => { exportItem.blur(); placeMenu.hidden = true; showOptions(true); });
-placeMenu.append(exportItem);
-// ⋮ → Status (with npm run slides): Normal, Draft or Hidden for this slide, the same as ⋮ in the slide list
+// Author (dev mode, two or more speakers): who presents this slide; a dropdown with each speaker, both, nobody
+const authorWrap = Object.assign(document.createElement("div"), { className: "notes-more notes-author", hidden: true });
+const authorToggle = Object.assign(document.createElement("button"), { className: "notes-place notes-author-btn" });
+authorToggle.setAttribute("aria-haspopup", "true");
+authorToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="author-mini"></span>';
+const authorMenu = Object.assign(document.createElement("div"), { className: "notes-place-menu", hidden: true });
+authorMenu.setAttribute("role", "menu");
+authorWrap.append(authorToggle, authorMenu);
+const showAuthorBtn = () => {
+  const who = authorsOf(file);
+  authorToggle.title = `Author: ${who.length ? who.map((s) => s.name).join(" & ") : "nobody yet"}. Click to change it`;
+  authorToggle.setAttribute("aria-label", authorToggle.title);
+  authorToggle.querySelector(".author-mini").innerHTML = who.map((s) => `<i style="background: ${s.color}"></i>`).join("");
+};
+showAuthorBtn();
+const AUTHOR_NOTE = `// Who presents each slide (set from the Author button in the notes): a speaker id, or "both"`;
+const saveAuthor = async (f, value) => {
+  const src = await fetch(DECK_JS, { cache: "no-store" }).then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
+  const next = { ...AUTHOR };
+  if (value) next[f] = value;
+  else delete next[f];
+  const rows = slides.filter((x) => next[x]).map((x) => `  "${x}": "${next[x]}",`);
+  const block = `const slideAuthor = {${rows.length ? `\n${rows.join("\n")}\n` : ""}};`;
+  const old = src.match(/const slideAuthor = \{[\s\S]*?\};/);
+  const anchor = src.match(/const speakers = \[[\s\S]*?\];/);
+  if (!old && !anchor) throw "speakers";
+  const r = await fetch("/__notes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(old
+      ? { path: DECK_JS, original: old[0], updated: block }
+      : { path: DECK_JS, original: anchor[0], updated: `${anchor[0]}\n${AUTHOR_NOTE}\n${block}` }),
+  });
+  if (!r.ok) throw r.status;
+  applyAuthor(next);
+  send({ author: next });
+};
+const applyAuthor = (next) => {
+  Object.keys(AUTHOR).forEach((k) => delete AUTHOR[k]);
+  Object.assign(AUTHOR, next);
+  showAuthorDots();
+  showAuthorBtn();
+};
+const authorItems = () => {
+  const head = Object.assign(document.createElement("div"), { className: "status-head", textContent: `Author · ${prefix(file)}` });
+  const note = Object.assign(document.createElement("div"), { className: "notes-status status-msg" });
+  const dots = (list) => `<span class="author-mini">${list.map((s) => `<i style="background: ${s.color}"></i>`).join("")}</span>`;
+  const choices = [...SPEAKERS.map((s) => [s.id, s.name, [s]]), ["both", SPEAKERS.length > 2 ? "All" : "Both", SPEAKERS], ["", "Nobody", []]];
+  const items = choices.map(([value, label, list]) => {
+    const on = (AUTHOR[file] ?? "") === value;
+    const b = document.createElement("button");
+    b.className = `notes-place-item status-item author-item${on ? " on" : ""}`;
+    b.setAttribute("role", "menuitemradio");
+    b.setAttribute("aria-checked", String(on));
+    b.innerHTML = `${dots(list)}<span>${esc(label)}</span>`;
+    b.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      b.blur();
+      if (on) { authorMenu.hidden = true; return; }
+      note.textContent = "Saving…";
+      saveAuthor(file, value).then(() => { authorMenu.hidden = true; }, (err) => {
+        note.textContent = err === 409 ? "The deck's anim.js changed: reload and try again."
+          : "Not saved: is npm run slides running (restarted)?";
+      });
+    });
+    return b;
+  });
+  return [head, ...items, note];
+};
+authorToggle.addEventListener("click", () => {
+  authorToggle.blur();
+  placeMenu.hidden = details.hidden = true;
+  authorMenu.replaceChildren(...authorItems());
+  authorMenu.hidden = !authorMenu.hidden;
+  fitMenu(authorMenu);
+});
+addEventListener("pointerdown", (e) => { if (!authorWrap.contains(e.target)) authorMenu.hidden = true; });
+// Export: the same panel as O and the toolbar's gear
+const exportItem = Object.assign(document.createElement("button"), { className: "notes-place notes-export", title: "Export: image, PNG or PDF (O)" });
+exportItem.setAttribute("aria-label", "Export");
+exportItem.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+exportItem.addEventListener("click", () => { exportItem.blur(); placeMenu.hidden = true; details.hidden = true; showOptions(true); });
+notes.querySelector(".notes-head").append(headEdit, headTimeline, headPreview, headSave, authorWrap, placeWrap, detailsWrap, exportItem, notesWindow, sideToggle, headClose);
+// Status (with npm run slides): Normal, Draft, To remove or Hidden for this slide, the same as ⋮ in the slide list
 const statusGroup = Object.assign(document.createElement("div"), { className: "status-group", hidden: true });
 placeMenu.append(statusGroup);
 
-// Status items: Normal, Draft, Hidden, with a check on the current one. Saved into slideStatus in the deck's
+// Status items: Normal, Draft, To remove, Hidden, with a check on the current one. Saved into slideStatus in the deck's
 // _shared/anim.js (POST /__notes), applied here right away and sent to the deck's other windows.
 const STATUS_ITEMS = [
   ["", "Normal", "In the talk", '<path d="M5 12l5 5 9-10"/>'],
   ["draft", "Draft", "In the talk, with a DRAFT badge", '<path d="M4 20l4-1 11-11-3-3L5 16z"/>'],
+  ["remove", "To remove", "In the talk, with a red TO REMOVE badge", '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>'],
   ["hidden", "Hidden", "Out of the talk, only in this list", '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3 3.4M6.6 6.6A16 16 0 0 0 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/>'],
 ];
+// The status button shows the icon of the current status, with a tooltip that names it
+const showState = () => {
+  const [, label, hint, icon] = STATUS_ITEMS.find(([v]) => v === statusOf(file)) ?? STATUS_ITEMS[0];
+  placeToggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`;
+  placeToggle.title = `Status: ${label} (${hint.charAt(0).toLowerCase()}${hint.slice(1)}). Click to change it`;
+  placeToggle.setAttribute("aria-label", `Status: ${label}`);
+  placeToggle.dataset.state = statusOf(file) || "normal";
+};
+showState();
 const statusItems = (f, done) => {
   const head = Object.assign(document.createElement("div"), { className: "status-head", textContent: `Status · ${prefix(f)}` });
   const note = Object.assign(document.createElement("div"), { className: "notes-status status-msg" });
@@ -527,7 +645,8 @@ const statusItems = (f, done) => {
 };
 const DECK_JS = new URL("_shared/anim.js", location.href).pathname;
 const STATUS_NOTE = `// Slides kept out of the talk without deleting them (set from ⋮ in the notes or in the slide list):
-// "draft" = shown with a DRAFT badge; "hidden" = skipped by ← / →, the numbering and the export, only in the slide list`;
+// "draft" = shown with a DRAFT badge; "remove" = shown with a red TO REMOVE badge;
+// "hidden" = skipped by ← / →, the numbering and the export, only in the slide list`;
 const saveStatus = async (f, value) => {
   const src = await fetch(DECK_JS, { cache: "no-store" }).then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
   const next = { ...STATUS };
@@ -555,6 +674,7 @@ const applyStatus = (next) => {
   Object.assign(STATUS, next);
   showBadge();
   showFlag();
+  showState();
   markMenu();
   linkNext();
   dispatchEvent(new Event("anim-status"));
@@ -675,7 +795,8 @@ const loadNotes = () => fetch(SCRIPT, { cache: "no-store" })
   .then((r) => {
     dev = r.headers.has("X-Slides-Dev");
     menu.classList.toggle("dev", dev);
-    detailsWrap.hidden = !dev;
+    detailsWrap.hidden = placeWrap.hidden = !dev;
+    authorWrap.hidden = !dev || SPEAKERS.length < 2;
     return r.ok ? r.text() : Promise.reject(r.status);
   })
   .then((md) => {
@@ -1123,6 +1244,7 @@ const mine = (data) => !data.tab || data.tab === tabId;
 if (channel) channel.onmessage = ({ data }) => {
   if (data.notes) loadNotes();
   if (data.status) applyStatus(data.status);
+  if (data.author) applyAuthor(data.author);
   if (presenter) {
     if (data.slide && data.tab) follow(data);
     return;
@@ -1186,25 +1308,25 @@ addEventListener("keydown", (e) => {
 // (slide on the left, its spoken parts on the right). Saved in the deck's _export/ folder (by the dev server,
 // POST /__export in serve.mjs), or also into a folder of your choice (File System Access, Chrome).
 const options = document.createElement("div");
-options.className = "options";
+options.className = "export-dialog";
 options.hidden = true;
 const canPick = "showDirectoryPicker" in window;
-options.innerHTML = `<div class="options-box" role="dialog" aria-modal="true" aria-labelledby="options-title">
-  <button type="button" class="options-close" aria-label="Close">×</button>
+options.innerHTML = `<div class="export-dialog-box" role="dialog" aria-modal="true" aria-labelledby="options-title">
+  <button type="button" class="export-dialog-close" aria-label="Close">×</button>
   <h2 id="options-title">Export</h2>
-  <label class="options-check"><input type="checkbox" name="notes"> Include notes <span>(slide on the left, speaker notes on the right)</span></label>
-  ${canPick ? `<label class="options-dest">Save to <select name="dest"><option value="project">the deck's _export folder</option><option value="pick">a folder I choose…</option></select></label>` : ""}
+  <label class="export-dialog-check"><input type="checkbox" name="notes"> Include notes <span>(slide on the left, speaker notes on the right)</span></label>
+  ${canPick ? `<label class="export-dialog-dest">Save to <select name="dest"><option value="project">the deck's _export folder</option><option value="pick">a folder I choose…</option></select></label>` : ""}
   <section>
     <h3>This slide</h3>
-    <p class="options-this"></p>
-    <div class="options-row"><button type="button" class="notes-btn save" data-export="copy">Copy image</button><button type="button" class="notes-btn" data-export="png-one">Save PNG</button></div>
+    <p class="export-dialog-this"></p>
+    <div class="export-dialog-row"><button type="button" class="notes-btn save" data-export="copy">Copy image</button><button type="button" class="notes-btn" data-export="png-one">Save PNG</button></div>
   </section>
   <section>
-    <h3 class="options-all"></h3>
+    <h3 class="export-dialog-all"></h3>
     <p>Each at its last frame (hidden slides left out).</p>
-    <div class="options-row"><button type="button" class="notes-btn save" data-export="pdf">Export PDF</button><button type="button" class="notes-btn" data-export="png-all">Export PNGs</button></div>
+    <div class="export-dialog-row"><button type="button" class="notes-btn save" data-export="pdf">Export PDF</button><button type="button" class="notes-btn" data-export="png-all">Export PNGs</button></div>
   </section>
-  <p class="options-status" aria-live="polite"></p>
+  <p class="export-dialog-status" aria-live="polite"></p>
 </div>`;
 document.body.append(options);
 const withNotes = options.querySelector("[name=notes]");
@@ -1217,16 +1339,16 @@ try {
 } catch {}
 withNotes.addEventListener("change", () => { try { withNotes.checked ? localStorage.setItem(PDF_NOTES, "1") : localStorage.removeItem(PDF_NOTES); } catch {} });
 dest?.addEventListener("change", () => { try { localStorage.setItem(DEST, dest.value); } catch {} });
-const exportStatus = options.querySelector(".options-status");
+const exportStatus = options.querySelector(".export-dialog-status");
 const showOptions = (on) => {
   options.hidden = !on;
   if (!on) return;
   const n = slides.indexOf(file);
-  options.querySelector(".options-this").textContent = `${num(file) || prefix(file)} · ${menu.querySelectorAll(".menu-list a .slide-title")[n]?.textContent || prefix(file)}, at its last frame.`;
-  options.querySelector(".options-all").textContent = `All ${talk().length} slides`;
+  options.querySelector(".export-dialog-this").textContent = `${num(file) || prefix(file)} · ${menu.querySelectorAll(".menu-list a .slide-title")[n]?.textContent || prefix(file)}, at its last frame.`;
+  options.querySelector(".export-dialog-all").textContent = `All ${talk().length} slides`;
   options.querySelector("[data-export=copy]").focus();
 };
-options.addEventListener("click", (e) => { if (e.target === options || e.target.closest(".options-close")) showOptions(false); });
+options.addEventListener("click", (e) => { if (e.target === options || e.target.closest(".export-dialog-close")) showOptions(false); });
 addEventListener("anim-options", () => showOptions(true));
 
 // The print page: one 1920×1080 .page per slide (with notes: the slide on the left 65%, its spoken parts on the

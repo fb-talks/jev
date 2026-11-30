@@ -53,9 +53,23 @@ const slides = [
 ];
 
 // Slides kept out of the talk without deleting them (set from ⋮ in the notes or in the slide list):
-// "draft" = shown with a DRAFT badge; "hidden" = skipped by ← / →, the numbering and the export, only in the slide list
+// "draft" = shown with a DRAFT badge; "remove" = shown with a red TO REMOVE badge;
+// "hidden" = skipped by ← / →, the numbering and the export, only in the slide list
 const slideStatus = {
+  "01b-speaker.html": "draft",
+  "03a-state-domande.html": "remove",
   "10h-demo.html": "hidden",
+};
+
+// Speakers of the talk: with two or more, the notes get an Author button and each slide shows, next to its number,
+// a dot in the colour of who presents it
+const speakers = [
+  { id: "zelda", name: "Zelda Ailine Luconi", color: "var(--pink)" },
+  { id: "fabio", name: "Fabio Biondi", color: "var(--blue)" },
+];
+// Who presents each slide (set from the Author button in the notes): a speaker id, or "both"
+const slideAuthor = {
+  "03a-state-domande.html": "zelda",
 };
 
 // Speaker notes and slide titles: for each slide, the section of this script that holds its 🎬 link

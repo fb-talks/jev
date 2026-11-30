@@ -44,7 +44,7 @@ Runtime changes go in `docs/_engine/`, never in a deck's `_shared/`. `.github/pa
 - Bottom-left badge: file prefix + position in `slides` (e.g. `05e · 12 / 15`); clicking it opens a full-height
   slide list (titles from the video script headings). Next to it a **Notes** button (or `N`) opens the speaker
   notes panel at the bottom. Keep that corner free too.
-- `P` (or the `↗` button next to Notes) opens the notes in their own window (`page.html?notes`, e.g. on a second
+- `P` (or the `↗` button in the notes head) opens the notes in their own window (`page.html?notes`, e.g. on a second
   monitor). The two windows stay in sync over a `BroadcastChannel` (one per deck): the notes window follows the
   slide on screen, and arrows / Space / R pressed in it drive the slides window.
 - Speaker notes are not stored in the slides: `const SCRIPT` in `anim.js` points to the video script, and each
@@ -54,7 +54,9 @@ Runtime changes go in `docs/_engine/`, never in a deck's `_shared/`. `.github/pa
   panel has an **Edit** button: one textarea per block of the slide's section (split at blank lines and where `>`
   quotes start/end; quotes are edited without `>`), `⌘S` saves the section back into the script via `POST /__notes`. The ⋮ menu of the notes also has **Slide details**: the `.kicker` label (`<small>`) and title of the slide, saved into its `.html` (and its `<title>`) through the same endpoint.
 
-**Slide status** (⋮ in the notes → Status, or ⋮ on each row / card of the slide list, dev server only): Normal, Draft or Hidden, saved as `const slideStatus = { "05c-….html": "draft" }` in the deck's `_shared/anim.js` (next to `slides`; the server's `/__notes` may write that file). Draft = in the talk with a DRAFT badge top left (not in exports). Hidden = skipped by ← / → and the deck bar, not counted in the numbering, left out of Export all slides and of the Pages index, still in the slide list (dimmed, "hidden" tag). Use it instead of deleting a slide.
+**Slide status** (⋮ in the notes → Status, or ⋮ on each row / card of the slide list, dev server only): Normal, Draft, To remove or Hidden, saved as `const slideStatus = { "05c-….html": "draft" }` in the deck's `_shared/anim.js` (next to `slides`; the server's `/__notes` may write that file). Draft = in the talk with a DRAFT badge top left (not in exports). To remove = the same, with a red TO REMOVE badge: a candidate to cut, the user decides. Hidden = skipped by ← / → and the deck bar, not counted in the numbering, left out of Export all slides and of the Pages index, still in the slide list (dimmed, "hidden" tag). Use it instead of deleting a slide.
+
+**Speakers and authors**: a deck with two or more speakers lists them in its `_shared/anim.js` (`const speakers = [{ id, name, color }]`) and keeps `const slideAuthor = { "05c-….html": "zelda" | "both" }` next to `slideStatus`. The Author button in the notes head (dev server only, two or more speakers) sets it; the slide shows one dot per author, in their colour, right of the slide number.
   The 🎬 line and `---` are not editable. The save is refused (409) if the section changed in the file meanwhile.
   Published decks (no such header) stay read-only.
 - `page.html#t=0.5` freezes the slide at 50% of its timeline (used by `snap.mjs`).

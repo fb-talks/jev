@@ -41,7 +41,7 @@ const saveNotes = (req, res) => {
     try {
       const { path: p, original, updated } = JSON.parse(body);
       const file = path.join(root, decodeURIComponent(p));
-      // .md (notes), .html (Slide details), a deck's _shared/anim.js (slideStatus: draft / hidden)
+      // .md (notes), .html (Slide details), a deck's _shared/anim.js (slideStatus: draft / remove / hidden)
       const deckJs = path.basename(file) === "anim.js" && path.basename(path.dirname(file)) === "_shared";
       if (!inside(file) || !([".md", ".html"].includes(path.extname(file)) || deckJs) || typeof original !== "string" || typeof updated !== "string" || !original) {
         return res.writeHead(400, headers).end();
