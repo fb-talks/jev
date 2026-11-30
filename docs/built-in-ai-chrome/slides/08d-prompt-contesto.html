@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08d · The session and its context</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "8. Prompt API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  contextUsage and contextWindow (9,216 tokens measured on Chrome 158), contextoverflow, clone(), destroy() and AbortController, iframes and workers.
+  Source: https://developer.chrome.com/docs/ai/prompt-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 220px; }
+  .grid .box h3 { font-size: 38px; }
+  .row2 { top: 600px; }
+  .meter { margin-top: 14px; height: 20px; border-radius: 10px; background: #eef1f6; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 14%; background: var(--pink); }
+  .meter + p { margin-top: 8px; font-family: var(--mono); font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>08d · Prompt API</small>The session and its context</div>
+    <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
+    <div class="grid grid--3">
+      <div class="card box box--pink"><span class="tag">Memory</span><h3>contextUsage / contextWindow</h3><div class="meter"><i></i></div><p>e.g. 1,300 / 9,216 tokens</p></div>
+      <div class="card box"><span class="tag">When it's full</span><h3>contextoverflow</h3><p>The oldest prompt/answer pairs are dropped, the system prompt stays. Too big anyway: <code>QuotaExceededError</code>.</p></div>
+      <div class="card box"><span class="tag">Fork</span><h3>clone()</h3><p>A copy of the session with its history: creating a session is slow, cloning is not.</p></div>
+    </div>
+    <div class="grid grid--3 row2">
+      <div class="card box"><span class="tag">Stop</span><h3>AbortController</h3><p><code>signal</code> on <code>create()</code>, <code>prompt()</code>, <code>promptStreaming()</code>, <code>clone()</code>.</p></div>
+      <div class="card box"><span class="tag">Free the memory</span><h3>destroy()</h3><p>Stops what is running, later calls are rejected.</p></div>
+      <div class="card box box--grey"><span class="tag">Where</span><h3>allow="language-model"</h3><p>For cross-origin iframes. Not in Web Workers.</p></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

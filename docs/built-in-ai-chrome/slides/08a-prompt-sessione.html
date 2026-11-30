@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08a · A session: create, prompt, stream</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "8. Prompt API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  create() with initialPrompts (the system prompt) and samplingMode, then prompt() and promptStreaming(). Answer and time measured on Chrome 158.
+  Source: https://developer.chrome.com/docs/ai/prompt-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 1060px; font-size: 23px; }
+  .side { position: absolute; left: 1190px; right: 80px; top: 210px; display: grid; gap: 20px; }
+  .side .box { padding: 24px 28px; }
+  .side .box h3 { font-size: 34px; }
+  .side .box p { font-size: 23px; margin: 0; }
+  .modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .modes code { font-size: 18px; padding: 3px 8px; }
+  .modes code.d { background: var(--pink-bg); color: var(--pink); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>08a · Prompt API</small>A session: create, prompt, stream</div>
+    <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
+    <pre class="code"><span class="k">const</span> session = <span class="k">await</span> LanguageModel.create({
+  initialPrompts: [
+    { role: <span class="k">'system'</span>, content: <span class="k">'You are a terse assistant.'</span> },
+  ],
+  samplingMode: <span class="k">'balanced'</span>,
+  expectedInputs: [{ type: <span class="k">'text'</span>, languages: [<span class="k">'en'</span>] }],
+  expectedOutputs: [{ type: <span class="k">'text'</span>, languages: [<span class="k">'en'</span>] }],
+});
+
+<span class="k">await</span> session.prompt(<span class="k">'What is the capital of Italy?'</span>);
+<span class="c">// "Rome."  (151 ms)</span>
+
+<span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> session.promptStreaming(question)) {
+  output.append(chunk);
+}</pre>
+    <div class="side">
+      <div class="card box"><span class="tag">initialPrompts</span><h3>Roles</h3><p><code>system</code>, <code>user</code>, <code>assistant</code>: the system prompt first</p></div>
+      <div class="card box box--pink"><span class="tag">Web</span><h3>samplingMode</h3><div class="modes"><code>most-predictable</code><code>predictable</code><code>slightly-predictable</code><code class="d">balanced</code><code>slightly-creative</code><code>creative</code><code>most-creative</code></div></div>
+      <div class="card box"><span class="tag">Extensions only</span><h3>topK, temperature</h3><p>and <code>LanguageModel.params()</code></p></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08c · Images and audio</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "8. Prompt API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  Multimodal input: expectedInputs with image and audio, the message shape with type and value, the accepted input types, and append().
+  Source: https://developer.chrome.com/docs/ai/prompt-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 1060px; font-size: 23px; }
+  .side { position: absolute; left: 1190px; right: 80px; top: 210px; display: grid; gap: 20px; }
+  .side .box { padding: 24px 28px; }
+  .side .box h3 { font-size: 34px; }
+  .side .box p { font-size: 22px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>08c · Prompt API</small>Images and audio</div>
+    <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
+    <pre class="code"><span class="k">const</span> session = <span class="k">await</span> LanguageModel.create({
+  expectedInputs: [
+    { type: <span class="k">'text'</span>, languages: [<span class="k">'en'</span>] },
+    { type: <span class="k">'image'</span> },
+  ],
+});
+
+<span class="k">const</span> answer = <span class="k">await</span> session.prompt([{
+  role: <span class="k">'user'</span>,
+  content: [
+    { type: <span class="k">'text'</span>, value: <span class="k">'What breed is this dog?'</span> },
+    { type: <span class="k">'image'</span>, value: imageElement },
+  ],
+}]);</pre>
+    <div class="side">
+      <div class="card box box--pink"><span class="tag">Images</span><h3>Many types</h3><p><code>HTMLImageElement</code>, canvas, <code>ImageBitmap</code>, <code>VideoFrame</code>, <code>Blob</code>, <code>ImageData</code>…</p></div>
+      <div class="card box"><span class="tag">Audio (needs a GPU)</span><h3>Blob, buffers</h3><p><code>AudioBuffer</code>, <code>ArrayBuffer</code>, <code>Blob</code>…</p></div>
+      <div class="card box"><span class="tag">append()</span><h3>Context first</h3><p>Add messages without asking anything yet, e.g. to pre-process an image.</p></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

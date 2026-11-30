@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09a · Rewriter API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "9. Writer e Rewriter API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  What the Rewriter API does, its use cases, the create() options with defaults, and rewrite() with a per-call context. Before/after measured on Chrome 158.
+  Source: https://developer.chrome.com/docs/ai/rewriter-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; font-size: 32px; }
+  .code { position: absolute; left: 80px; top: 300px; width: 1000px; font-size: 22px; }
+  .tbl { position: absolute; left: 1130px; right: 80px; top: 300px; padding: 22px 24px 8px; }
+  .tbl td { padding: 12px 16px; font-size: 22px; }
+  .tbl td:first-child { font-family: var(--mono); font-weight: 500; }
+  .tbl b { color: var(--pink); }
+  .ba { top: 730px; }
+  .ba .box { padding: 22px 28px; }
+  .ba .box p { font-size: 22px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>09a · Rewriter API</small>Rewriter API</div>
+    <div class="source">developer.chrome.com/docs/ai/rewriter-api</div>
+    <p class="lead">The same text, revised: <b>more formal</b>, shorter, or cleaned of toxic language.</p>
+    <pre class="code"><span class="k">const</span> rewriter = <span class="k">await</span> Rewriter.create({
+  tone: <span class="k">'more-formal'</span>,
+  length: <span class="k">'as-is'</span>,
+});
+
+<span class="k">const</span> polite = <span class="k">await</span> rewriter.rewrite(message, {
+  context: <span class="k">'A message to a software vendor support team.'</span>,
+});</pre>
+    <div class="card tbl"><table>
+      <tr><th>Option</th><th>Values (<b>default</b>)</th></tr>
+      <tr><td>tone</td><td>more-formal · <b>as-is</b> · more-casual</td></tr>
+      <tr><td>format</td><td><b>as-is</b> · markdown · plain-text</td></tr>
+      <tr><td>length</td><td>shorter · <b>as-is</b> · longer</td></tr>
+    </table></div>
+    <div class="grid grid--2 ba">
+      <div class="card box box--grey"><span class="tag">Before</span><p>"hey, the app keeps crashing when i upload pics. fix it asap pls!!"</p></div>
+      <div class="card box box--pink"><span class="tag">After (Chrome 158)</span><p>"I am experiencing persistent application crashes when attempting to upload images. This issue necessitates prompt attention and resolution."</p></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

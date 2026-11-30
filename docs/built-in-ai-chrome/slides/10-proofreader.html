@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Proofreader API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "10. Proofreader API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  What the Proofreader API does (correction, labels, explanation), its use cases and status (developer trial, origin trial Chrome 141 to 145, flag), the unsupported options.
+  Source: https://developer.chrome.com/docs/ai/proofreader-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; }
+  .grid { top: 320px; }
+  .grid .box h3 { font-size: 40px; }
+  .row2 { top: 640px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>10 · Proofreader API</small>Proofreader API</div>
+    <div class="source">developer.chrome.com/docs/ai/proofreader-api</div>
+    <p class="lead">Grammar, spelling and punctuation, fixed <b>before the user hits Send</b>.</p>
+    <div class="grid grid--3">
+      <div class="card box box--pink"><span class="tag">1</span><h3>Correction</h3><p>The corrected text, and where each error is.</p></div>
+      <div class="card box"><span class="tag">2 · not supported yet</span><h3>Labels</h3><p>The type of each error: <code>includeCorrectionTypes</code></p></div>
+      <div class="card box"><span class="tag">3 · not supported yet</span><h3>Explanation</h3><p>Why it's wrong: <code>includeCorrectionExplanation</code></p></div>
+    </div>
+    <div class="grid grid--2 row2">
+      <div class="card box"><span class="tag">Use cases</span><ul><li>Forum messages, comments, emails before they are sent</li><li>Notes, while they are being written</li></ul></div>
+      <div class="card box box--grey"><span class="tag">Status on the page</span><ul><li>Developer trial · origin trial Chrome 141 to 145</li><li>Localhost: <code>chrome://flags/#proofreader-api</code></li><li>Chrome 158: there without flags, its model downloads apart</li></ul></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

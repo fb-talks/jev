@@ -30,6 +30,16 @@ const slides = [
   "07-language-detector.html",
   "07a-detect.html",
   "07b-insieme.html",
+  "08-prompt.html",
+  "08a-prompt-sessione.html",
+  "08b-prompt-json.html",
+  "08c-prompt-immagini.html",
+  "08d-prompt-contesto.html",
+  "09-writer.html",
+  "09a-rewriter.html",
+  "09b-writer-stato.html",
+  "10-proofreader.html",
+  "10a-proofread.html",
   "99-chiusura.html",
 ];
 

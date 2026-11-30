@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10a · proofread() and the corrections</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "10. Proofreader API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  create() and proofread() from the page, the result (correctedInput and corrections with startIndex and endIndex) and how the page highlights the errors.
+  Source: https://developer.chrome.com/docs/ai/proofreader-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 200px; width: 1040px; font-size: 21px; padding: 24px 30px; }
+  .side { position: absolute; left: 1170px; right: 80px; top: 200px; display: grid; gap: 20px; }
+  .side .box { padding: 24px 28px; }
+  .side .box h3 { font-size: 34px; }
+  .side .box p { font-size: 23px; margin: 0; }
+  .demo { position: absolute; left: 80px; right: 80px; top: 820px; padding: 22px 32px; font-size: 28px; }
+  .demo .err { background: var(--red-bg); color: var(--red); border-bottom: 3px solid var(--red); padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>10a · Proofreader API</small>proofread() and the corrections</div>
+    <div class="source">developer.chrome.com/docs/ai/proofreader-api</div>
+    <pre class="code"><span class="k">const</span> proofreader = <span class="k">await</span> Proofreader.create({
+  expectedInputLanguages: [<span class="k">'en'</span>],
+});
+
+<span class="k">const</span> input = <span class="k">'I seen him yesterday at the store,'</span>
+  + <span class="k">' and he bought two loafs of bread.'</span>;
+
+<span class="k">const</span> result = <span class="k">await</span> proofreader.proofread(input);
+
+result.correctedInput; <span class="c">// the whole text, fixed</span>
+
+<span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> result.corrections) {
+  input.substring(c.startIndex, c.endIndex); <span class="c">// the error</span>
+}</pre>
+    <div class="side">
+      <div class="card box box--pink"><span class="tag">correctedInput</span><h3>The fixed text</h3><p>Ready to replace the input.</p></div>
+      <div class="card box"><span class="tag">corrections</span><h3>Where the errors are</h3><p><code>startIndex</code>, <code>endIndex</code>: highlight them in your UI. On Chrome 158 also <code>correction</code>: "tomorow" → "tomorrow".</p></div>
+    </div>
+    <div class="card demo">I <span class="err">seen</span> him yesterday at the store, and he bought two <span class="err">loafs</span> of bread.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

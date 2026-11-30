@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Writer API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "9. Writer e Rewriter API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  What the Writer API does, its use cases, the create() options with defaults, and write() with a per-call context. Output measured on Chrome 158.
+  Source: https://developer.chrome.com/docs/ai/writer-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; font-size: 32px; }
+  .code { position: absolute; left: 80px; top: 300px; width: 1000px; font-size: 22px; }
+  .tbl { position: absolute; left: 1130px; right: 80px; top: 300px; padding: 22px 24px 8px; }
+  .tbl td { padding: 12px 16px; font-size: 22px; }
+  .tbl td:first-child { font-family: var(--mono); font-weight: 500; }
+  .tbl b { color: var(--pink); }
+  .out { position: absolute; left: 80px; right: 80px; top: 760px; padding: 22px 30px; font-size: 22px; line-height: 1.45; color: #3b4252; }
+  .out b { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>09 · Writer API</small>Writer API</div>
+    <div class="source">developer.chrome.com/docs/ai/writer-api</div>
+    <p class="lead">New text for a writing task: reviews, posts, emails, <b>better support requests</b>.</p>
+    <pre class="code"><span class="k">const</span> writer = <span class="k">await</span> Writer.create({
+  tone: <span class="k">'formal'</span>,
+  format: <span class="k">'plain-text'</span>,
+  length: <span class="k">'short'</span>,
+});
+
+<span class="k">const</span> email = <span class="k">await</span> writer.write(
+  <span class="k">'An inquiry to my bank about how to enable wire transfers.'</span>,
+  { context: <span class="k">"I'm a longstanding customer"</span> },
+);</pre>
+    <div class="card tbl"><table>
+      <tr><th>Option</th><th>Values (<b>default</b>)</th></tr>
+      <tr><td>tone</td><td>formal · <b>neutral</b> · casual</td></tr>
+      <tr><td>format</td><td><b>markdown</b> · plain-text</td></tr>
+      <tr><td>length</td><td><b>short</b> · medium · long</td></tr>
+      <tr><td>sharedContext</td><td>for every write</td></tr>
+    </table></div>
+    <div class="card out"><b>Chrome 158:</b> "Dear [Bank Name] Customer Service, I am writing to inquire about enabling wire transfers on my account. Could you please provide instructions on the necessary steps and any associated fees?…"</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

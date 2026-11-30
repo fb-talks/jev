@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08b · Structured output: responseConstraint</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "8. Prompt API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  A JSON Schema as responseConstraint: the answer is valid JSON for your code. Example and result measured on Chrome 158 (our schema, the page's example is a boolean).
+  Source: https://developer.chrome.com/docs/ai/prompt-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 1100px; font-size: 23px; }
+  .out { position: absolute; left: 1230px; right: 80px; top: 210px; }
+  .out .json { display: block; margin-top: 14px; font-size: 26px; white-space: pre; }
+  .tip { position: absolute; left: 80px; right: 80px; top: 800px; padding: 24px 32px; font-size: 25px; }
+  .tip b { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>08b · Prompt API</small>Structured output: responseConstraint</div>
+    <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
+    <pre class="code"><span class="k">const</span> schema = {
+  type: <span class="k">'object'</span>,
+  properties: {
+    pottery: { type: <span class="k">'boolean'</span> },
+    sentiment: { type: <span class="k">'string'</span>, enum: [<span class="k">'positive'</span>, <span class="k">'negative'</span>, <span class="k">'neutral'</span>] },
+  },
+  required: [<span class="k">'pottery'</span>, <span class="k">'sentiment'</span>],
+};
+
+<span class="k">const</span> result = <span class="k">await</span> session.prompt(
+  <span class="k">'Is this a review of a pottery product? "The mug cracked after one week."'</span>,
+  { responseConstraint: schema },
+);
+JSON.parse(result);</pre>
+    <div class="card box box--pink out"><span class="tag">The answer (Chrome 158)</span><h3>JSON, every time</h3><span class="json">{
+  "pottery": true,
+  "sentiment": "negative"
+}</span></div>
+    <div class="card tip"><b>The schema costs tokens:</b> it is sent as input. <code>omitResponseConstraintInput: true</code> leaves it out (then describe the format in the prompt), <code>session.measureContextUsage()</code> tells you how much a prompt takes.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>
