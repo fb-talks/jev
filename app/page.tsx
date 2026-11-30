@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { talks } from "./talks";
-import { allDemos } from "./dm/demos";
+import { allDemos as dmDemos } from "./dm/demos";
+import { allDemos as builtInAiDemos } from "./built-in-ai/demos";
 
 // The start page: pick a talk, then its demos.
-const count: Record<string, number> = { "/dm": allDemos.length };
+const count: Record<string, number> = { "/dm": dmDemos.length, "/built-in-ai": builtInAiDemos.length };
 
 export default function Home() {
   return (

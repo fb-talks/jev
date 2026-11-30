@@ -8,7 +8,9 @@
     "start": "next start -p 3100",
     "lint": "eslint",
     "slides": "node .claude/skills/anim-slides-shared/scripts/serve.mjs docs",
-    "slides:export": "node .claude/skills/anim-slides-shared/scripts/export.mjs"
+    "slides:export": "node .claude/skills/anim-slides-shared/scripts/export.mjs",
+    "chrome:zero": "open -na \"Google Chrome\" --args --user-data-dir=\"$HOME/chrome-zero\" --no-first-run http://localhost:3100/built-in-ai",
+    "chrome:reset": "if pgrep -f 'user-data-dir=.*chrome-zero' >/dev/null; then echo 'Close the test Chrome first (cmd+Q), then run this again.'; exit 1; fi; rm -rf \"$HOME/chrome-zero\" && echo 'Test Chrome reset: no models. Run npm run chrome:zero.'"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

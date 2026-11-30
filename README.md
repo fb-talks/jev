@@ -36,6 +36,8 @@ npm run dev             # demos, in development: http://localhost:3100 (talk men
 npm run build && npm run start   # demos, production build: http://localhost:3100
 npm run slides          # every deck: http://localhost:3210 (index with a preview of each talk)
 npm run slides:export -- docs/<talk>/slides   # MP4 and PNG of a deck, in docs/<talk>/slides/_export/
+npm run chrome:zero     # a separate Chrome with no built-in AI models, on /built-in-ai (macOS)
+npm run chrome:reset    # delete that Chrome's data, models included (close it first)
 ```
 
 ---

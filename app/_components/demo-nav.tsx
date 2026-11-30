@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { allDemos } from "@/app/dm/demos";
+import { allDemos as dmDemos } from "@/app/dm/demos";
+import { allDemos as builtInAiDemos } from "@/app/built-in-ai/demos";
+
+// one list per talk: the arrows stay inside the talk of the current demo
+const talks = [dmDemos, builtInAiDemos];
 
 // Arrows on the sides of every demo, vertically centered, to the previous and the next demo in talk order.
 export function DemoNav() {
   const pathname = usePathname();
-  const i = allDemos.findIndex((d) => d.href === pathname);
-  if (i < 0) return null;
-  const prev = allDemos[i - 1];
-  const next = allDemos[i + 1];
+  const demos = talks.find((list) => list.some((d) => d.href === pathname));
+  if (!demos) return null;
+  const i = demos.findIndex((d) => d.href === pathname);
+  const prev = demos[i - 1];
+  const next = demos[i + 1];
 
   return (
     <>
@@ -20,7 +25,7 @@ export function DemoNav() {
   );
 }
 
-function Arrow({ demo, side }: { demo: (typeof allDemos)[number]; side: "left" | "right" }) {
+function Arrow({ demo, side }: { demo: (typeof dmDemos)[number]; side: "left" | "right" }) {
   const label = `${side === "left" ? "Previous" : "Next"}: ${demo.section} · ${demo.title}`;
   return (
     <Link
