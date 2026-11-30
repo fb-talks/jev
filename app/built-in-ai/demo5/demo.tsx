@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { english, getSummarizer, readStream, sampleText, type Summarizer } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
 
 // started: when the call started; first: ms to the first words on screen; total: ms to the end
 type Run = { text: string; started?: number; first?: number; total?: number; running: boolean; preparing?: boolean; error?: string };
@@ -83,10 +83,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       {code}
 
       {/* the input: always on screen, so it is clear what gets summarized */}
-      <div className={`${box} flex flex-col gap-2`}>
-        <span className="font-mono text-sm text-zinc-500">The text to summarize (the same for both)</span>
-        <p className="max-h-40 overflow-y-auto whitespace-pre-wrap text-sm text-zinc-600 dark:text-zinc-400">{sampleText}</p>
-      </div>
+      <SourceText text={sampleText} label="The text to summarize (the same for both)" />
 
       <label className="flex flex-col gap-1 text-sm">
         <span className="font-mono text-zinc-500">context: who the summary is for. Not summarized: it only tells the model how to write it</span>

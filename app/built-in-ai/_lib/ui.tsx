@@ -47,3 +47,13 @@ export const button =
   "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50";
 export const box = "rounded-xl border border-zinc-200 p-4 dark:border-zinc-800";
 export const errorText = (e: unknown) => (e instanceof Error ? `${e.name}: ${e.message}` : String(e));
+
+// The original text a demo works on, always on screen (scrolls when long)
+export function SourceText({ text, label = "The original text" }: { text: string; label?: string }) {
+  return (
+    <div className={`${box} flex flex-col gap-2`}>
+      <span className="font-mono text-sm text-zinc-500">{label}</span>
+      <p className="max-h-40 overflow-y-auto whitespace-pre-wrap text-sm text-zinc-600 dark:text-zinc-400">{text}</p>
+    </div>
+  );
+}

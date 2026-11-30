@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { english, getSummarizer, sampleText, type Availability, type DownloadProgressEvent } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
 
 type Step = { label: string; detail?: string; status: "todo" | "running" | "done" | "stop" };
 
@@ -75,6 +75,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       {code}
 
       <section className="flex flex-col gap-4">
+        <SourceText text={sampleText} label="The text to summarize" />
+
         <button className={`${button} self-start`} onClick={run} disabled={busy}>
           {busy ? "Running…" : "Run the four steps"}
         </button>
@@ -100,11 +102,6 @@ export default function Demo({ code }: { code: React.ReactNode }) {
         </ol>
 
         {summary && <pre className={`${box} whitespace-pre-wrap font-sans text-sm`}>{summary}</pre>}
-
-        <details className="text-sm text-zinc-500">
-          <summary className="cursor-pointer">The text being summarized</summary>
-          <p className="mt-2 whitespace-pre-wrap">{sampleText}</p>
-        </details>
       </section>
     </main>
   );

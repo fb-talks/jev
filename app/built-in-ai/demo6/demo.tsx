@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getSummarizer, sampleText, type Availability } from "../_lib/ai";
-import { AvailabilityStates, DemoHeader, box, button, errorText } from "../_lib/ui";
+import { AvailabilityStates, DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
 
 // The five languages of the docs, plus Italian: not supported, to see the refusal
 const languages = [
@@ -58,6 +58,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       {code}
 
       <section className="flex flex-col gap-4">
+        <SourceText text={sampleText} label="The original text (in English), summarized in the language you pick" />
+
         <div className={`${box} flex flex-col gap-2`}>
           <span className="font-mono text-sm text-zinc-500">expectedInputLanguages</span>
           <div className="flex flex-wrap gap-3">
