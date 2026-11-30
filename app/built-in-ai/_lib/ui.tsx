@@ -65,3 +65,12 @@ export function SourceText({ text, label = "The original text" }: { text: string
     </div>
   );
 }
+
+// Always on screen in the demos of an API in developer trial: how to turn it on
+export function TrialNotice({ flag }: { flag: string }) {
+  return (
+    <p className="flex flex-wrap items-center gap-2 self-start rounded-full bg-amber-100 px-4 py-1.5 text-sm font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+      Developer trial · <code>chrome://flags/#{flag}</code> → Enabled, then relaunch (or the origin trial)
+    </p>
+  );
+}

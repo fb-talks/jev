@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getProofreader, type DownloadProgressEvent, type ProofreadResult, type Proofreader } from "../_lib/ai";
-import { DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText, TrialNotice } from "../_lib/ui";
 
 const samples = [
   "I seen him yesterday at the store, and he bought two loafs of bread.",
@@ -72,6 +72,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
       <DemoHeader title="Demo 12 · Proofreader" text="Write with some mistakes: the errors are highlighted (hover for the correction) and the corrected text is ready to replace yours." />
+
+      <TrialNotice flag="proofreader-api" />
 
       {code}
 

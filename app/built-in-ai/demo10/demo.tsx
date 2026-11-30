@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { englishWriting, getWriter, readStream, type WriterOptions } from "../_lib/ai";
-import { DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText, TrialNotice } from "../_lib/ui";
 
 type Options = Required<Pick<WriterOptions, "tone" | "format" | "length">>;
 
@@ -59,6 +59,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
       <DemoHeader title="Demo 10 · Writer" text="Describe what to write and give the facts as context: the Writer drafts it, in the tone, format and length you pick." />
+
+      <TrialNotice flag="writer-api" />
 
       {code}
 

@@ -45,3 +45,7 @@
 .static .st--no { background: #f2f4f7; color: #6b7280; }
 .static tr.hl td { background: var(--pink-bg); }
 .static tr.hl td:first-child { border-radius: 14px 0 0 14px; } .static tr.hl td:last-child { border-radius: 0 14px 14px 0; }
+
+/* APIs in developer trial: the flag to enable, top right under the source */
+.static .flag { position: absolute; right: 80px; top: 108px; padding: 8px 18px; border-radius: 999px; background: var(--amber-bg); color: #b54708; font-size: 21px; font-weight: 700; }
+.static .flag code { background: transparent; color: inherit; font-size: 20px; padding: 0; }

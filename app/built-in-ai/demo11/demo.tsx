@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { englishWriting, getRewriter, readStream, type RewriterOptions } from "../_lib/ai";
-import { DemoHeader, NotSupported, SourceText, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, SourceText, box, button, errorText, TrialNotice } from "../_lib/ui";
 
 type Options = Required<Pick<RewriterOptions, "tone" | "length" | "format">>;
 
@@ -62,6 +62,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
       <DemoHeader title="Demo 11 · Rewriter" text="The same message, rewritten with different options. The newest result is on top: compare it with the original." />
+
+      <TrialNotice flag="rewriter-api" />
 
       {code}
 
