@@ -32,12 +32,37 @@ interface SummarizerConstructor {
   create(options?: SummarizerOptions): Promise<Summarizer>;
 }
 
-interface LanguageModelConstructor {
-  availability(options?: {
-    expectedInputs?: { type: "text" | "image" | "audio"; languages?: string[] }[];
-    expectedOutputs?: { type: "text"; languages?: string[] }[];
-  }): Promise<Availability>;
+type ModelIO = {
+  expectedInputs?: { type: "text" | "image" | "audio"; languages?: string[] }[];
+  expectedOutputs?: { type: "text"; languages?: string[] }[];
+};
+
+// ---------- Prompt API ----------
+
+export type SamplingMode = "most-predictable" | "predictable" | "slightly-predictable" | "balanced" | "slightly-creative" | "creative" | "most-creative";
+export const samplingModes: SamplingMode[] = ["most-predictable", "predictable", "slightly-predictable", "balanced", "slightly-creative", "creative", "most-creative"];
+
+export type PromptContent = { type: "text" | "image" | "audio"; value: unknown };
+export type PromptMessage = { role: "system" | "user" | "assistant"; content: string | PromptContent[]; prefix?: boolean };
+type PromptOptions = { responseConstraint?: object; omitResponseConstraintInput?: boolean; signal?: AbortSignal };
+
+export interface LanguageModelSession extends EventTarget {
+  prompt(input: string | PromptMessage[], options?: PromptOptions): Promise<string>;
+  promptStreaming(input: string | PromptMessage[], options?: PromptOptions): ReadableStream<string>;
+  append(messages: PromptMessage[]): Promise<void>;
+  clone(options?: { signal?: AbortSignal }): Promise<LanguageModelSession>;
+  destroy(): void;
+  readonly contextUsage: number;
+  readonly contextWindow: number;
 }
+
+interface LanguageModelConstructor {
+  availability(options?: ModelIO): Promise<Availability>;
+  create(options?: ModelIO & { initialPrompts?: PromptMessage[]; samplingMode?: SamplingMode; signal?: AbortSignal; monitor?: (m: DownloadMonitor) => void }): Promise<LanguageModelSession>;
+}
+
+// Text in English, for the Prompt API demos
+export const textIO: ModelIO = { expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: ["en"] }] };
 
 const global = () => (typeof self === "undefined" ? undefined : (self as unknown as Record<string, unknown>));
 
@@ -106,3 +131,42 @@ export async function readStream(stream: ReadableStream<string>, onText: (text: 
   }
   return text;
 }
+
+// ---------- Writer, Rewriter, Proofreader ----------
+
+type Languages = { expectedInputLanguages?: string[]; expectedContextLanguages?: string[]; outputLanguage?: string };
+type Common = Languages & { sharedContext?: string; monitor?: (m: DownloadMonitor) => void; signal?: AbortSignal };
+
+export type WriterOptions = Common & { tone?: "formal" | "neutral" | "casual"; format?: "markdown" | "plain-text"; length?: "short" | "medium" | "long" };
+export interface Writer {
+  write(task: string, options?: { context?: string; signal?: AbortSignal }): Promise<string>;
+  writeStreaming(task: string, options?: { context?: string; signal?: AbortSignal }): ReadableStream<string>;
+  destroy(): void;
+}
+
+export type RewriterOptions = Common & { tone?: "more-formal" | "as-is" | "more-casual"; format?: "as-is" | "markdown" | "plain-text"; length?: "shorter" | "as-is" | "longer" };
+export interface Rewriter {
+  rewrite(input: string, options?: { context?: string; signal?: AbortSignal }): Promise<string>;
+  rewriteStreaming(input: string, options?: { context?: string; signal?: AbortSignal }): ReadableStream<string>;
+  destroy(): void;
+}
+
+// The page names correctedInput and corrections (with startIndex and endIndex); the other fields may be there or not
+export type Correction = { startIndex: number; endIndex: number; correction?: string; type?: string; explanation?: string };
+export type ProofreadResult = { correctedInput: string; corrections: Correction[] };
+export interface Proofreader {
+  proofread(input: string): Promise<ProofreadResult>;
+  destroy?(): void;
+}
+
+interface WritingConstructor<O, T> {
+  availability(options?: O): Promise<Availability>;
+  create(options?: O): Promise<T>;
+}
+
+export const getWriter = () => global()?.Writer as WritingConstructor<WriterOptions, Writer> | undefined;
+export const getRewriter = () => global()?.Rewriter as WritingConstructor<RewriterOptions, Rewriter> | undefined;
+export const getProofreader = () => global()?.Proofreader as WritingConstructor<{ expectedInputLanguages?: string[]; monitor?: (m: DownloadMonitor) => void }, Proofreader> | undefined;
+
+// English in, context and output: the languages of the writing demos
+export const englishWriting = { expectedInputLanguages: ["en"], expectedContextLanguages: ["en"], outputLanguage: "en" };

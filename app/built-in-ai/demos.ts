@@ -25,6 +25,22 @@ export const groups = [
       { href: "/built-in-ai/demo9", title: "Demo 9 · Detect, then translate", text: "Messages in any language, detected and translated into Italian, with a confidence threshold. Slide 07b." },
     ],
   },
+  {
+    title: "Prompt API",
+    demos: [
+      { href: "/built-in-ai/demo10", title: "Demo 10 · A chat with Gemini Nano", text: "A session with a system prompt and a samplingMode, answers as they are written, and the context window filling up. Slides 08a and 08d." },
+      { href: "/built-in-ai/demo11", title: "Demo 11 · Structured output", text: "Customer reviews classified into JSON with a schema: valid JSON every time, ready for your code. Slide 08b." },
+      { href: "/built-in-ai/demo12", title: "Demo 12 · Ask about an image", text: "A photo and a question: the Prompt API with image input. Slide 08c." },
+    ],
+  },
+  {
+    title: "Writer, Rewriter, Proofreader",
+    demos: [
+      { href: "/built-in-ai/demo13", title: "Demo 13 · Writer", text: "A writing task and a context: tone, format and length, written as you watch. Slide 09." },
+      { href: "/built-in-ai/demo14", title: "Demo 14 · Rewriter", text: "A rude support message, rewritten: more formal, more casual, shorter, longer. Slide 09a." },
+      { href: "/built-in-ai/demo15", title: "Demo 15 · Proofreader", text: "Grammar and spelling errors highlighted in the text, and the corrected version. Slide 10a." },
+    ],
+  },
 ];
 
 // all the demos in a row, with the title of their section
