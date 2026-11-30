@@ -8,6 +8,19 @@ export default function Page() {
 
 const snippets: Snippet[] = [
   {
+    title: "Is it there? Check before you use it",
+    code: `// developer trial: without chrome://flags/#writer-api (or the origin trial) it is not there
+if (!('Writer' in self)) {
+  showMessage('Enable chrome://flags/#writer-api and relaunch Chrome');
+} else {
+  const availability = await Writer.availability({ expectedInputLanguages: ['en'], outputLanguage: 'en' });
+  // "unavailable" | "downloadable" | "downloading" | "available"
+  if (availability !== 'unavailable') {
+    const writer = await Writer.create({ /* options */ }); // on a click: it may download the model
+  }
+}`,
+  },
+  {
     title: "A writer for a tone, a format and a length",
     code: `// the two fields of the page
 const task = 'An inquiry to my bank about how to enable wire transfers on my account.';

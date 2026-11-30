@@ -8,6 +8,19 @@ export default function Page() {
 
 const snippets: Snippet[] = [
   {
+    title: "Is it there? Check before you use it",
+    code: `// developer trial: without chrome://flags/#rewriter-api (or the origin trial) it is not there
+if (!('Rewriter' in self)) {
+  showMessage('Enable chrome://flags/#rewriter-api and relaunch Chrome');
+} else {
+  const availability = await Rewriter.availability({ expectedInputLanguages: ['en'], outputLanguage: 'en' });
+  // "unavailable" | "downloadable" | "downloading" | "available"
+  if (availability !== 'unavailable') {
+    const rewriter = await Rewriter.create({ /* options */ }); // on a click: it may download the model
+  }
+}`,
+  },
+  {
     title: "The same text, revised",
     code: `// the two fields of the page
 const message = "hey, the app keeps crashing when i upload pics. fix it asap pls!!";
