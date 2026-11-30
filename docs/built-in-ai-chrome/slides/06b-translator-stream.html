@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06b · Long texts, one at a time</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "6. Translator API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  translateStreaming() for longer texts, the sequential processing (one translation at a time), and where the API runs (iframes, no Web Workers), with the playground.
+  Source: https://developer.chrome.com/docs/ai/translator-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 210px; }
+  .grid pre { font-size: 23px; padding: 24px 26px; margin-top: 16px; }
+  .row2 { top: 600px; }
+  .row2 pre { font-size: 21px; padding: 18px 22px; margin-top: 12px; white-space: pre-wrap; }
+  .demo { position: absolute; left: 80px; right: 80px; top: 880px; font-size: 24px; color: #4a5263; }
+  .demo b { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>06b · Translator API</small>Long texts, one at a time</div>
+    <div class="source">developer.chrome.com/docs/ai/translator-api</div>
+    <div class="grid grid--2">
+      <div class="card box"><span class="tag">Longer texts</span><h3>translateStreaming()</h3>
+<pre><span class="k">const</span> stream = translator.translateStreaming(longText);
+<span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> stream) {
+  console.log(chunk);
+}</pre></div>
+      <div class="card box box--pink"><span class="tag">Sequential</span><h3>One translation at a time</h3><p>Each translation waits for the ones before it. Split long texts into chunks and show a loading state.</p></div>
+    </div>
+    <div class="grid grid--2 row2">
+      <div class="card box"><span class="tag">Cross-origin iframes</span>
+<pre>&lt;iframe src="https://cross-origin.example.com/"
+        <span class="k">allow="translator"</span>&gt;&lt;/iframe&gt;</pre></div>
+      <div class="card box box--grey"><span class="tag">Web Workers</span><h3>Not available</h3><p>Same reason as the Summarizer: the Permissions Policy check per worker.</p></div>
+    </div>
+    <div class="demo"><b>Try it:</b> <code>chrome.dev/web-ai-demos/translation-language-detection-api-playground</code></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

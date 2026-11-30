@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07a · detect()</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "7. Language Detector API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  create() and detect() from the page, the ranked result with the output of the page, and the caveat on short texts.
+  Source: https://developer.chrome.com/docs/ai/language-detection (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 1000px; font-size: 24px; }
+  .out { position: absolute; left: 1130px; right: 80px; top: 210px; padding: 28px 32px; }
+  .out .row { display: grid; grid-template-columns: 60px 1fr 120px; align-items: center; gap: 16px; height: 56px; font-family: var(--mono); font-size: 24px; }
+  .out .bar { height: 18px; }
+  .out .bar > i { background: var(--muted); }
+  .out .row--top { color: var(--pink); font-weight: 700; }
+  .out .row--top .bar > i { background: var(--pink); }
+  .warn { position: absolute; left: 80px; right: 80px; top: 800px; padding: 26px 34px; font-size: 26px; }
+  .warn b { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>07a · Language Detector API</small>detect()</div>
+    <div class="source">developer.chrome.com/docs/ai/language-detection</div>
+    <pre class="code"><span class="k">const</span> detector = <span class="k">await</span> LanguageDetector.create();
+
+<span class="k">const</span> results = <span class="k">await</span> detector.detect(
+  <span class="k">'Hallo und herzlich willkommen!'</span>
+);
+
+<span class="k">for</span> (<span class="k">const</span> result <span class="k">of</span> results) {
+  <span class="c">// ranked: most likely first</span>
+  console.log(result.detectedLanguage, result.confidence);
+}</pre>
+    <div class="card out"><span class="tag" style="display:block;font-size:18px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:10px">Output of the page</span>
+      <div class="row row--top"><span>de</span><div class="bar"><i style="width:99.9%"></i></div><span>0.9994</span></div>
+      <div class="row"><span>en</span><div class="bar"><i style="width:1%"></i></div><span>0.0004</span></div>
+      <div class="row"><span>nl</span><div class="bar"><i style="width:1%"></i></div><span>0.0001</span></div>
+      <div class="row"><span>…</span><span></span><span></span></div>
+    </div>
+    <div class="card warn"><b>Careful with short texts:</b> single words and very short phrases are not accurate. Check the confidence, and below your threshold answer "unknown".</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

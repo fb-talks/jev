@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Language Detector API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "7. Language Detector API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  What the API does, the use cases of the page, the small ranking model and where it runs.
+  Source: https://developer.chrome.com/docs/ai/language-detection (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; }
+  .grid { top: 320px; grid-template-columns: 1.2fr 1fr; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>07 · Language Detector API</small>Language Detector API</div>
+    <div class="source">developer.chrome.com/docs/ai/language-detection</div>
+    <p class="lead">Which language is this text in? A <b>ranked list</b> of languages, each with a confidence.</p>
+    <div class="grid">
+      <div class="card box"><span class="tag">Use cases</span><h3>Before something else</h3>
+        <ul><li>Before translating: what is the source language?</li><li>Load the right model for a language, e.g. toxicity detection</li><li>Label content correctly, e.g. on a social network</li><li>Adapt the UI, e.g. French or Dutch on a Belgian site</li></ul></div>
+      <div class="card box box--pink"><span class="tag">The model</span><h3>Very small</h3>
+        <ul><li>Fine-tuned only to detect languages, it ranks them</li><li>Downloaded on demand, maybe already there: other Chrome features use it</li><li>Chrome 138 · Edge 148, desktop only</li></ul></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

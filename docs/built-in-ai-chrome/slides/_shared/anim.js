@@ -24,6 +24,12 @@ const slides = [
   "05f-dove.html",
   "05g-testi-lunghi.html",
   "05h-costi.html",
+  "06-translator.html",
+  "06a-translator-codice.html",
+  "06b-translator-stream.html",
+  "07-language-detector.html",
+  "07a-detect.html",
+  "07b-insieme.html",
   "99-chiusura.html",
 ];
 

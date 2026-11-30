@@ -300,6 +300,86 @@ Fonti: [Summarizer API](https://developer.chrome.com/docs/ai/summarizer-api) (ag
 
 ---
 
+## 6. Translator API
+
+Fonte: [Translator API](https://developer.chrome.com/docs/ai/translator-api) (aggiornata il 20 maggio 2025). Slide statiche.
+
+### 06 · Translator API
+
+🎬 **ANIMAZIONE**: [`slides/06-translator.html`](./slides/06-translator.html). Slide statica: cosa fa, il modello esperto con i pacchetti lingua, dove funziona e le 39 lingue della documentazione (italiano evidenziato).
+
+🎙️ **VOCE**:
+> Seconda API: il **Translator**. Traduce un testo da una lingua all'altra, sul dispositivo: un messaggio non deve uscire dal computer per essere tradotto. Pensiamo a una chat di supporto: il cliente scrive nella sua lingua, l'operatore legge nella sua.
+> Qui non c'è il modello linguistico di base, ma un **modello esperto**, addestrato solo per tradurre. Le lingue arrivano come **pacchetti**, una specie di dizionario per lingua, scaricati quando servono.
+> È stabile da Chrome 138, c'è anche in Edge, ma solo su desktop: non funziona sui dispositivi mobili. Firefox e Safari, per ora, no.
+> Le lingue sono 39, e questa volta c'è anche l'**italiano**. La lista è specifica di Chrome e può cambiare.
+
+### 06a · Coppia, creazione, traduzione
+
+🎬 **ANIMAZIONE**: [`slides/06a-translator-codice.html`](./slides/06a-translator-codice.html). Slide statica: il codice dalla feature detection a `translate()`, e a destra codici BCP 47, privacy delle coppie e attivazione dell'utente.
+
+🧪 **DEMO**: [`/built-in-ai/demo7`](http://localhost:3100/built-in-ai/demo7): scegli la coppia di lingue, `availability()`, il download del pacchetto, `translate()` e `translateStreaming()`. Da `npm run dev`; per partire senza modello, `npm run chrome:zero`.
+
+🎙️ **VOCE**:
+> Lo schema è lo stesso del Summarizer, con una differenza: si lavora per **coppia di lingue**. Lingua di partenza e lingua di arrivo, con i codici BCP 47: "en", "fr", "it".
+> `Translator.availability()` ci dice se quella coppia è pronta. `create()` crea il traduttore, scaricando il pacchetto se serve, e con `monitor` seguiamo il download. Poi `translate()`, e il testo arriva tradotto.
+> Un dettaglio interessante sulla privacy: ogni coppia risponde "downloadable" finché un sito non crea un traduttore per quella coppia. Così una pagina non può scoprire quali lingue avete già sul computer, che direbbe qualcosa su di voi.
+> E come per il Summarizer, il download parte solo dopo un gesto dell'utente.
+
+### 06b · Testi lunghi, uno alla volta
+
+🎬 **ANIMAZIONE**: [`slides/06b-translator-stream.html`](./slides/06b-translator-stream.html). Slide statica: `translateStreaming()`, le traduzioni in sequenza, gli iframe con `allow="translator"`, niente Web Worker, e il playground.
+
+🎙️ **VOCE**:
+> Per i testi lunghi c'è `translateStreaming()`: con un `for await` riceviamo la traduzione mentre viene scritta.
+> Attenzione a una cosa: le traduzioni sono **in sequenza**. Una traduzione aspetta che finiscano quelle prima. Per un testo lungo conviene dividerlo in pezzi e mostrare all'utente che stiamo lavorando.
+> Per il resto, stesse regole del Summarizer: iframe di altri origin solo con `allow="translator"`, niente Web Worker.
+> E per provarlo c'è il playground di Translator e Language Detector su chrome.dev.
+
+---
+
+## 7. Language Detector API
+
+Fonte: [Language Detector API](https://developer.chrome.com/docs/ai/language-detection) (aggiornata il 20 maggio 2025). Slide statiche.
+
+### 07 · Language Detector API
+
+🎬 **ANIMAZIONE**: [`slides/07-language-detector.html`](./slides/07-language-detector.html). Slide statica: cosa fa, i casi d'uso e il modello, piccolissimo.
+
+🎙️ **VOCE**:
+> Terza API, la più piccola: il **Language Detector**. Gli diamo un testo e ci dice in che lingua è, con una lista di lingue in ordine, ognuna con la sua probabilità.
+> Di solito serve prima di qualcos'altro. Prima di tradurre, per sapere la lingua di partenza. Per caricare il modello giusto per una lingua. Per etichettare i contenuti, come fa un social network. O per adattare l'interfaccia, per esempio su un sito belga, francese o olandese.
+> Il modello è addestrato solo per riconoscere le lingue ed è **molto piccolo**. Anzi, potrebbe essere già sul vostro computer, perché lo usano anche altre funzioni di Chrome. Anche questo: Chrome 138, solo desktop.
+
+### 07a · detect()
+
+🎬 **ANIMAZIONE**: [`slides/07a-detect.html`](./slides/07a-detect.html). Slide statica: `create()` e `detect()`, il risultato della documentazione ("de" 0.9994) e l'avviso sui testi corti.
+
+🧪 **DEMO**: [`/built-in-ai/demo8`](http://localhost:3100/built-in-ai/demo8): scrivi un testo o scegli un esempio, le prime cinque lingue con la confidenza e una soglia regolabile. Da `npm run dev`.
+
+🎙️ **VOCE**:
+> L'uso è semplicissimo: `create()`, poi `detect()` con il testo.
+> Il risultato è una lista, in ordine dalla lingua più probabile alla meno probabile. Per "Hallo und herzlich willkommen!" la prima è il tedesco, con 0.9994; poi inglese e olandese, con valori vicini a zero.
+> Il problema sono i **testi corti**. Una parola sola, o una frase brevissima, non bastano per essere sicuri. La documentazione dice: guardate la confidenza, e sotto una soglia rispondete "non lo so".
+
+✂️ Nella demo 8, "Gift" è il caso perfetto: esiste in inglese e in tedesco, e il detector dà inglese 0.57 e tedesco 0.15 (Chrome 158, novembre 2026). Con la soglia a 0.70 la risposta è "unknown".
+
+### 07b · Riconosci, poi traduci
+
+🎬 **ANIMAZIONE**: [`slides/07b-insieme.html`](./slides/07b-insieme.html). Slide statica: le due API insieme, la lingua riconosciuta diventa la `sourceLanguage` del traduttore, con la soglia.
+
+🧪 **DEMO**: [`/built-in-ai/demo9`](http://localhost:3100/built-in-ai/demo9): una casella di supporto in sette lingue, tradotta in italiano; "Thanks" resta sotto la soglia. Da `npm run dev`.
+
+🎙️ **VOCE**:
+> E adesso mettiamole insieme. Riconosciamo la lingua, controlliamo che il detector sia abbastanza sicuro, e la lingua trovata diventa la lingua di partenza del traduttore.
+> Il risultato: una chat di supporto in qualsiasi lingua, tradotta in italiano, con due modelli esperti e **nessun server**.
+
+✂️ Il codice della slide è nostro: le due pagine dicono solo di riconoscere la lingua prima di tradurre.
+
+✂️ Da mostrare nella demo 9: un click vale come gesto dell'utente solo per pochi secondi. Se dopo il click la pagina crea i traduttori uno alla volta, a un certo punto Chrome rifiuta il download di un nuovo pacchetto lingua (`NotAllowedError`). Per questo la demo riconosce tutte le lingue subito, fa partire tutti i traduttori insieme, e per un pacchetto rifiutato mostra un pulsante "Download": un nuovo click, un nuovo gesto. Nella prova di novembre 2026 giapponese e portoghese hanno chiesto il click, le altre lingue no. "Thanks" esce come inglese 0.64, sotto la soglia.
+
+---
+
 ## 99. Chiusura
 
 ### 99 · Chiusura

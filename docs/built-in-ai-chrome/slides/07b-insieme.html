@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07b · Detect, then translate</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "7. Language Detector API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The two APIs together: the detected language becomes the sourceLanguage of the translator. Our code, not from the pages (they only say to detect the language first).
+  Source: https://translator-api · language-detection (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 1120px; font-size: 24px; }
+  .side { position: absolute; left: 1250px; right: 80px; top: 210px; display: grid; gap: 22px; }
+  .side .box { padding: 26px 30px; }
+  .side .box h3 { font-size: 36px; }
+  .side .box p { font-size: 24px; margin: 0; }
+  .caption { top: 860px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>07b · Language Detector API</small>Detect, then translate</div>
+    <div class="source">translator-api · language-detection</div>
+    <pre class="code"><span class="k">const</span> detector = <span class="k">await</span> LanguageDetector.create();
+<span class="k">const</span> [top] = <span class="k">await</span> detector.detect(text);
+
+<span class="k">if</span> (top.confidence &lt; 0.7) {
+  <span class="k">return</span> <span class="k">'unknown'</span>; <span class="c">// your threshold</span>
+}
+
+<span class="k">const</span> translator = <span class="k">await</span> Translator.create({
+  sourceLanguage: top.detectedLanguage,
+  targetLanguage: <span class="k">'it'</span>,
+});
+
+<span class="k">const</span> italian = <span class="k">await</span> translator.translate(text);</pre>
+    <div class="side">
+      <div class="card box"><span class="tag">1</span><h3>Detect</h3><p>The first result is the most likely language</p></div>
+      <div class="card box"><span class="tag">2</span><h3>Check</h3><p>Too unsure? Don't guess</p></div>
+      <div class="card box box--pink"><span class="tag">3</span><h3>Translate</h3><p>The detected language is the <code>sourceLanguage</code></p></div>
+    </div>
+    <div class="caption">Two expert models, <span class="underline-pink">no server</span>: a support chat in any language.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

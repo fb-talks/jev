@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Translator API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "6. Translator API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  What the API does, the expert model with language packs, where it runs and the languages of the page (39 codes, Chrome-specific, subject to change).
+  Source: https://developer.chrome.com/docs/ai/translator-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; }
+  .grid { top: 320px; grid-template-columns: 1fr 1.25fr; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .langs code { font-size: 21px; padding: 4px 10px; }
+  .langs code.it { background: var(--pink-bg); color: var(--pink); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>06 · Translator API</small>Translator API</div>
+    <div class="source">developer.chrome.com/docs/ai/translator-api</div>
+    <p class="lead">Text from one language to another, <b>on the device</b>: messages never leave it to be translated.</p>
+    <div class="grid">
+      <div class="card box box--pink"><span class="tag">Expert model</span><h3>Language packs</h3>
+        <ul><li>A model trained only to translate</li><li>One language pack per language, like a dictionary, downloaded on demand</li><li>Chrome 138 · Edge 148, desktop only</li><li>Firefox and Safari: not supported</li></ul></div>
+      <div class="card box"><span class="tag">Languages in Chrome (subject to change)</span><h3>39 languages</h3>
+        <div class="langs"><code>ar</code><code>bg</code><code>bn</code><code>cs</code><code>da</code><code>de</code><code>el</code><code>en</code><code>es</code><code>fi</code><code>fr</code><code>he</code><code>hi</code><code>hr</code><code>hu</code><code>id</code><code class="it">it</code><code>ja</code><code>kn</code><code>ko</code><code>lt</code><code>mr</code><code>nl</code><code>no</code><code>pl</code><code>pt</code><code>ro</code><code>ru</code><code>sk</code><code>sl</code><code>sv</code><code>ta</code><code>te</code><code>th</code><code>tr</code><code>uk</code><code>vi</code><code>zh</code><code>zh-Hant</code></div></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>
