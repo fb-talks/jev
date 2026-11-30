@@ -1,106 +1,102 @@
 "use client";
 
 import { useState } from "react";
-import { getLanguageModel, textIO } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { englishWriting, getRewriter, readStream, type RewriterOptions } from "../_lib/ai";
+import { DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
 
-// Reviews written for the demo
-const reviews = [
-  "These running shoes are light and comfy, but the left one squeaks on every step. Still wearing them.",
-  "Noise cancelling is amazing on the train. Battery died after two days though, way less than promised.",
-  "The coffee machine broke after one week. Customer service never answered. Avoid.",
-  "Perfect espresso every morning, easy to clean, worth every cent!",
-  "Ordered a phone case, got a phone case. It's fine.",
+type Options = Required<Pick<RewriterOptions, "tone" | "length" | "format">>;
+
+const choices = {
+  tone: ["more-formal", "as-is", "more-casual"],
+  length: ["shorter", "as-is", "longer"],
+  format: ["plain-text", "as-is", "markdown"],
+} as const;
+
+const samples = [
+  "hey, the app keeps crashing when i upload pics. fix it asap pls!! i'm paying for this",
+  "This is the worst product I have ever bought. The battery is garbage and your support is useless.",
+  "Dear Sir or Madam, I am writing to inform you that I shall be unable to attend the meeting scheduled for Thursday.",
 ];
 
-const schema = {
-  type: "object",
-  properties: {
-    product: { type: "string", enum: ["shoes", "headphones", "coffee machine", "other"] },
-    sentiment: { type: "string", enum: ["positive", "negative", "mixed"] },
-    stars: { type: "integer", minimum: 1, maximum: 5 },
-    issue: { type: "string" },
-  },
-  required: ["product", "sentiment", "stars", "issue"],
-};
+type Result = { options: Options; text: string; ms?: number };
 
-type Row = { review: string; json?: string; data?: { product: string; sentiment: string; stars: number; issue: string }; ms?: number; error?: string };
-
-// Every review goes through the same session with the same schema: the answer is JSON that your code can use.
+// One text, many rewrites: every run is a new rewriter, because the options are fixed at create().
 export default function Demo({ code }: { code: React.ReactNode }) {
-  const [rows, setRows] = useState<Row[]>(reviews.map((review) => ({ review })));
+  const [text, setText] = useState(samples[0]);
+  const [context, setContext] = useState("A message to a software vendor support team.");
+  const [options, setOptions] = useState<Options>({ tone: "more-formal", length: "as-is", format: "plain-text" });
+  const [results, setResults] = useState<Result[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function run() {
-    const LM = getLanguageModel();
-    if (!LM) return setError("The Prompt API is not in this browser.");
+  async function rewrite() {
+    const R = getRewriter();
+    if (!R) return setError("The Rewriter API is not in this browser.");
     setBusy(true);
     setError("");
-    setRows(reviews.map((review) => ({ review })));
+    const opts = options;
+    setResults((r) => [{ options: opts, text: "" }, ...r]);
+    const update = (patch: Partial<Result>) => setResults((r) => [{ ...r[0], ...patch }, ...r.slice(1)]);
     try {
-      const session = await LM.create({
-        ...textIO,
-        initialPrompts: [{ role: "system", content: "You classify customer reviews. issue: the main problem in a few words, or 'none'." }],
-      });
-      for (const [i, review] of reviews.entries()) {
-        const t0 = performance.now();
-        try {
-          // clone(): each review starts from the system prompt, without the previous reviews in its context
-          const s = await session.clone();
-          const json = await s.prompt(review, { responseConstraint: schema });
-          s.destroy();
-          const ms = Math.round(performance.now() - t0);
-          setRows((all) => all.map((r, j) => (j === i ? { ...r, json, data: JSON.parse(json), ms } : r)));
-        } catch (e) {
-          setRows((all) => all.map((r, j) => (j === i ? { ...r, error: errorText(e) } : r)));
-        }
-      }
-      session.destroy();
+      const rewriter = await R.create({ ...englishWriting, ...opts });
+      const t0 = performance.now();
+      await readStream(rewriter.rewriteStreaming(text, { context }), (t) => update({ text: t }));
+      update({ ms: Math.round(performance.now() - t0) });
+      rewriter.destroy();
     } catch (e) {
       setError(errorText(e));
+      setResults((r) => r.slice(1));
     } finally {
       setBusy(false);
     }
   }
 
-  const color = (s?: string) => (s === "positive" ? "text-emerald-600" : s === "negative" ? "text-red-600" : "text-amber-600");
+  const field = "rounded-lg border border-zinc-300 bg-transparent p-2 text-sm dark:border-zinc-700";
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10">
-      <DemoHeader
-        title="Demo 11 · Structured output"
-        text="Five reviews, one JSON Schema: the model must answer with JSON that matches it, so JSON.parse never fails and the values are always one of the allowed ones."
-      />
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+      <DemoHeader title="Demo 11 · Rewriter" text="The same message, rewritten with different options. The newest result is on top: compare it with the original." />
 
       {code}
 
       <section className="flex flex-col gap-4">
-        <button className={`${button} self-start`} onClick={run} disabled={busy}>
-          {busy ? "Classifying…" : "Classify the reviews"}
+        <div className="flex flex-wrap gap-2">
+          {samples.map((s) => (
+            <button key={s} onClick={() => setText(s)} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
+              {s.slice(0, 40)}…
+            </button>
+          ))}
+        </div>
+        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={field} />
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-mono text-zinc-500">context</span>
+          <input value={context} onChange={(e) => setContext(e.target.value)} className={field} />
+        </label>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {(Object.keys(choices) as (keyof typeof choices)[]).map((k) => (
+            <label key={k} className="flex flex-col gap-1 text-sm">
+              <span className="font-mono text-zinc-500">{k}</span>
+              <select value={options[k]} onChange={(e) => setOptions({ ...options, [k]: e.target.value })} className={field}>
+                {choices[k].map((v) => <option key={v}>{v}</option>)}
+              </select>
+            </label>
+          ))}
+        </div>
+        <button className={`${button} self-start`} onClick={rewrite} disabled={busy || !text.trim()}>
+          {busy ? "Rewriting…" : "Rewrite"}
         </button>
         {error && <p className="text-sm text-red-600">{error}</p>}
 
-        <ol className="flex flex-col gap-2">
-          {rows.map((r, i) => (
-            <li key={i} className={`${box} grid gap-3 md:grid-cols-[1fr_1fr] md:items-center`}>
-              <span className="text-sm">{r.review}</span>
-              <div className="flex flex-col gap-1">
-                {r.data && (
-                  <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="rounded-full border border-zinc-300 px-2 py-0.5 dark:border-zinc-700">{r.data.product}</span>
-                    <span className={`font-semibold ${color(r.data.sentiment)}`}>{r.data.sentiment}</span>
-                    <span>{"★".repeat(r.data.stars)}{"☆".repeat(5 - r.data.stars)}</span>
-                    <span className="text-zinc-500">{r.data.issue}</span>
-                    <span className="text-xs text-zinc-500">{r.ms} ms</span>
-                  </div>
-                )}
-                {r.json && <code className="break-all text-xs text-zinc-500">{r.json}</code>}
-                {r.error && <span className="text-sm text-red-600">{r.error}</span>}
-              </div>
-            </li>
-          ))}
-        </ol>
+        {results.length > 0 && <SourceText text={text} label="Original" />}
+        {results.map((r, i) => (
+          <article key={results.length - i} className={`${box} flex flex-col gap-2`}>
+            <div className="flex flex-wrap gap-2 font-mono text-xs text-zinc-500">
+              <span>{r.options.tone}</span>·<span>{r.options.length}</span>·<span>{r.options.format}</span>
+              {r.ms !== undefined && <span>· {r.ms} ms</span>}
+            </div>
+            <p className="whitespace-pre-wrap text-sm">{r.text || "…"}</p>
+          </article>
+        ))}
       </section>
     </main>
   );

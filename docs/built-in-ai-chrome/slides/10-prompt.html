@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>08 · Prompt API</title>
+<title>10 · Prompt API</title>
 <link rel="stylesheet" href="_shared/anim.css">
 <!--
-  Content slide for "8. Prompt API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  Content slide for "10. Prompt API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
   everything is on screen from the start (class "static", styles in _shared/anim.css).
   What the API does, the use cases of the page, the status (web Chrome 148, extensions 138) and the context window measured on Chrome 158.
   Source: https://developer.chrome.com/docs/ai/prompt-api (read November 2026).
@@ -14,18 +14,18 @@
 -->
 <style>
   .lead { top: 200px; }
-  .grid { top: 320px; grid-template-columns: 1.15fr 1fr; }
-  .note { position: absolute; left: 80px; right: 80px; top: 820px; font-size: 26px; color: #4a5263; }
+  .grid { top: 370px; grid-template-columns: 1.15fr 1fr; }
+  .note { position: absolute; left: 80px; right: 80px; top: 850px; font-size: 26px; color: #4a5263; }
 </style>
 </head>
 <body>
 <div class="frame static">
   <div class="stage">
-    <div class="kicker"><small>08 · Prompt API</small>Prompt API</div>
+    <div class="kicker"><small>10 · Prompt API</small>Prompt API</div>
     <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
-    <p class="lead">Your own prompts to <b>Gemini Nano</b>, in the browser: the general-purpose API, when no task API fits.</p>
+    <p class="lead">Summarizer, Translator, Writer… each does <b>one job</b>. The Prompt API is for everything else: your own prompts to Gemini Nano.</p>
     <div class="grid">
-      <div class="card box"><span class="tag">Use cases on the page</span><h3>Anything the task APIs don't do</h3>
+      <div class="card box"><span class="tag">Use cases on the page</span><h3>For everything else</h3>
         <ul><li>AI search over the content of a page</li><li>A news feed classified by topic</li><li>Custom content filters</li><li>In extensions: calendar events, contacts from a page</li></ul></div>
       <div class="card box box--pink"><span class="tag">Status</span><h3>Web: Chrome 148</h3>
         <ul><li>Extensions: Chrome 138</li><li>Text, image and audio in; text out</li><li>Languages: en, ja, es, de, fr</li><li>Context window: <b>9,216 tokens</b> (Chrome 158)</li></ul></div>

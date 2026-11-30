@@ -1,28 +1,23 @@
 import { CodePanel, type Snippet } from "@/app/_components/code";
 import Demo from "./demo";
 
-// Slides 08a and 08d: a Prompt API session. A server component: Shiki highlights the code, the demo is in demo.tsx.
+// Slide 08: the Writer API. A server component: Shiki highlights the code, the demo is in demo.tsx.
 export default function Page() {
   return <Demo code={<CodePanel snippets={snippets} />} />;
 }
 
 const snippets: Snippet[] = [
   {
-    title: "A session with a system prompt",
-    code: `const session = await LanguageModel.create({
-  initialPrompts: [{ role: 'system', content: systemPrompt }],
-  samplingMode: 'balanced', // most-predictable … most-creative
-  expectedInputs: [{ type: 'text', languages: ['en'] }],
-  expectedOutputs: [{ type: 'text', languages: ['en'] }],
-});`,
-  },
-  {
-    title: "Every message, streamed; the session remembers the chat",
-    code: `for await (const chunk of session.promptStreaming(message)) {
-  answer.append(chunk);
-}
+    title: "A writer for a tone, a format and a length",
+    code: `const writer = await Writer.create({
+  tone: 'formal',        // formal | neutral | casual
+  format: 'plain-text',  // markdown | plain-text
+  length: 'short',       // short | medium | long
+  sharedContext: 'Emails written by the customers of an online shop.',
+});
 
-session.contextUsage;  // tokens used so far
-session.contextWindow; // tokens available (9,216 on Chrome 158)`,
+for await (const chunk of writer.writeStreaming(task, { context })) {
+  output.append(chunk);
+}`,
   },
 ];

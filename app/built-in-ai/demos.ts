@@ -26,19 +26,19 @@ export const groups = [
     ],
   },
   {
-    title: "Prompt API",
+    title: "Writer, Rewriter, Proofreader",
     demos: [
-      { href: "/built-in-ai/demo10", title: "Demo 10 · A chat with Gemini Nano", text: "A session with a system prompt and a samplingMode, answers as they are written, and the context window filling up. Slides 08a and 08d." },
-      { href: "/built-in-ai/demo11", title: "Demo 11 · Structured output", text: "Customer reviews classified into JSON with a schema: valid JSON every time, ready for your code. Slide 08b." },
-      { href: "/built-in-ai/demo12", title: "Demo 12 · Ask about an image", text: "A photo and a question: the Prompt API with image input. Slide 08c." },
+      { href: "/built-in-ai/demo10", title: "Demo 10 · Writer", text: "A writing task and a context: tone, format and length, written as you watch. Slide 08." },
+      { href: "/built-in-ai/demo11", title: "Demo 11 · Rewriter", text: "A rude support message, rewritten: more formal, more casual, shorter, longer. Slide 08a." },
+      { href: "/built-in-ai/demo12", title: "Demo 12 · Proofreader", text: "Grammar and spelling errors highlighted in the text, and the corrected version. Slide 09a." },
     ],
   },
   {
-    title: "Writer, Rewriter, Proofreader",
+    title: "Prompt API",
     demos: [
-      { href: "/built-in-ai/demo13", title: "Demo 13 · Writer", text: "A writing task and a context: tone, format and length, written as you watch. Slide 09." },
-      { href: "/built-in-ai/demo14", title: "Demo 14 · Rewriter", text: "A rude support message, rewritten: more formal, more casual, shorter, longer. Slide 09a." },
-      { href: "/built-in-ai/demo15", title: "Demo 15 · Proofreader", text: "Grammar and spelling errors highlighted in the text, and the corrected version. Slide 10a." },
+      { href: "/built-in-ai/demo13", title: "Demo 13 · A chat with Gemini Nano", text: "A session with a system prompt and a samplingMode, answers as they are written, and the context window filling up. Slides 10a and 10d." },
+      { href: "/built-in-ai/demo14", title: "Demo 14 · Structured output", text: "Customer reviews classified into JSON with a schema: valid JSON every time, ready for your code. Slide 10b." },
+      { href: "/built-in-ai/demo15", title: "Demo 15 · Ask about an image", text: "A photo and a question: the Prompt API with image input. Slide 10c." },
     ],
   },
 ];

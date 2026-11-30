@@ -1,43 +1,61 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { getLanguageModel, readStream } from "../_lib/ai";
+import { getProofreader, type DownloadProgressEvent, type ProofreadResult, type Proofreader } from "../_lib/ai";
 import { DemoHeader, box, button, errorText } from "../_lib/ui";
 
-// The photos of the project (public/samples), or one of yours
-const samples = ["/samples/dog.jpg", "/samples/pug.jpg", "/samples/cars.jpg", "/samples/objects.jpg"];
-const questions = ["Describe this photo in one sentence.", "What breed is this dog?", "How many cars are there, and what colors?", "List the objects you see."];
+const samples = [
+  "I seen him yesterday at the store, and he bought two loafs of bread.",
+  "Their going to the meeting tomorow, but they dont know were it is.",
+  "Me and him has went to the cinema last night and the film were realy good.",
+];
 
-// A photo and a question: the image goes in the message as { type: 'image', value: <img> }.
+// The text with its errors highlighted, as the page does: unchanged parts, then each error in a span.
+function Highlighted({ input, result }: { input: string; result: ProofreadResult }) {
+  const parts: React.ReactNode[] = [];
+  let at = 0;
+  for (const [i, c] of result.corrections.entries()) {
+    if (c.startIndex > at) parts.push(input.substring(at, c.startIndex));
+    parts.push(
+      <span key={i} title={c.correction ? `→ ${c.correction}` : undefined} className="rounded bg-red-100 px-0.5 text-red-700 underline decoration-red-500 decoration-wavy dark:bg-red-950 dark:text-red-300">
+        {input.substring(c.startIndex, c.endIndex)}
+      </span>,
+    );
+    at = c.endIndex;
+  }
+  if (at < input.length) parts.push(input.substring(at));
+  return <p className="text-lg leading-relaxed">{parts}</p>;
+}
+
+// Create the proofreader on a click (its model may need a download), then proofread the text.
 export default function Demo({ code }: { code: React.ReactNode }) {
-  const [src, setSrc] = useState(samples[0]);
-  const [question, setQuestion] = useState(questions[0]);
-  const [answer, setAnswer] = useState("");
+  const [text, setText] = useState(samples[0]);
+  const [checked, setChecked] = useState("");
+  const [result, setResult] = useState<ProofreadResult>();
+  const [progress, setProgress] = useState<number>();
   const [ms, setMs] = useState<number>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const img = useRef<HTMLImageElement>(null);
+  const proofreader = useRef<Proofreader | null>(null);
 
-  async function ask() {
-    const LM = getLanguageModel();
-    if (!LM || !img.current) return setError("The Prompt API is not in this browser.");
+  async function proofread() {
+    const P = getProofreader();
+    if (!P) return setError("The Proofreader API is not in this browser.");
     setBusy(true);
     setError("");
-    setAnswer("");
-    setMs(undefined);
+    setResult(undefined);
     try {
-      await img.current.decode();
-      const session = await LM.create({
-        expectedInputs: [{ type: "text", languages: ["en"] }, { type: "image" }],
-        expectedOutputs: [{ type: "text", languages: ["en"] }],
+      proofreader.current ??= await P.create({
+        expectedInputLanguages: ["en"],
+        monitor(m) {
+          m.addEventListener("downloadprogress", (e) => setProgress((e as DownloadProgressEvent).loaded));
+        },
       });
       const t0 = performance.now();
-      await readStream(
-        session.promptStreaming([{ role: "user", content: [{ type: "text", value: question }, { type: "image", value: img.current }] }]),
-        setAnswer,
-      );
+      const r = await proofreader.current.proofread(text);
       setMs(Math.round(performance.now() - t0));
-      session.destroy();
+      setChecked(text);
+      setResult(r);
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -46,47 +64,44 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10">
-      <DemoHeader title="Demo 12 · Ask about an image" text="Pick a photo (or upload one) and ask a question: the image never leaves the device." />
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+      <DemoHeader title="Demo 12 · Proofreader" text="Write with some mistakes: the errors are highlighted (hover for the correction) and the corrected text is ready to replace yours." />
 
       {code}
 
-      <section className="grid gap-4 md:grid-cols-[1fr_1fr]">
-        <div className="flex flex-col gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element -- the <img> element itself is what the Prompt API reads */}
-          <img ref={img} src={src} alt="The photo sent to the model" className="max-h-80 w-full rounded-xl object-contain" crossOrigin="anonymous" />
-          <div className="flex flex-wrap gap-2">
-            {samples.map((s) => (
-              // eslint-disable-next-line @next/next/no-img-element -- small thumbnails of the sample photos
-              <img key={s} src={s} alt="" onClick={() => setSrc(s)} className={`h-14 w-14 cursor-pointer rounded-lg object-cover ${s === src ? "ring-2 ring-indigo-500" : ""}`} />
-            ))}
-            <label className="flex h-14 cursor-pointer items-center rounded-lg border border-dashed border-zinc-400 px-3 text-xs">
-              Upload…
-              <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && setSrc(URL.createObjectURL(e.target.files[0]))} />
-            </label>
-          </div>
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-wrap gap-2">
+          {samples.map((s) => (
+            <button key={s} onClick={() => setText(s)} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
+              {s.slice(0, 40)}…
+            </button>
+          ))}
         </div>
-
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-2">
-            {questions.map((q) => (
-              <button key={q} onClick={() => setQuestion(q)} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
-                {q}
-              </button>
-            ))}
-          </div>
-          <textarea value={question} onChange={(e) => setQuestion(e.target.value)} rows={2} className="rounded-lg border border-zinc-300 bg-transparent p-2 text-sm dark:border-zinc-700" />
-          <button className={`${button} self-start`} onClick={ask} disabled={busy || !question.trim()}>
-            {busy ? "Looking…" : "Ask"}
+        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className="rounded-xl border border-zinc-300 bg-transparent p-3 dark:border-zinc-700" />
+        <div className="flex flex-wrap items-center gap-3">
+          <button className={button} onClick={proofread} disabled={busy || !text.trim()}>
+            {busy ? (progress !== undefined && progress < 1 ? `Downloading ${Math.round(progress * 100)}%…` : "Proofreading…") : "Proofread"}
           </button>
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          {(answer || busy) && (
-            <p className={`${box} whitespace-pre-wrap text-sm`}>
-              {answer || "…"}
-              {ms !== undefined && <span className="ml-2 text-xs text-zinc-500">{ms} ms</span>}
-            </p>
-          )}
+          {ms !== undefined && <span className="text-sm text-zinc-500">{ms} ms</span>}
         </div>
+        {error && <p className="text-sm text-red-600">{error}</p>}
+
+        {result && (
+          <>
+            <div className={`${box} flex flex-col gap-2`}>
+              <span className="font-mono text-sm text-zinc-500">corrections: {result.corrections.length}</span>
+              <Highlighted input={checked} result={result} />
+            </div>
+            <div className={`${box} flex flex-col gap-2`}>
+              <span className="font-mono text-sm text-zinc-500">correctedInput</span>
+              <p className="text-lg leading-relaxed text-emerald-700 dark:text-emerald-400">{result.correctedInput}</p>
+            </div>
+            <details className="text-sm text-zinc-500">
+              <summary className="cursor-pointer">The raw corrections</summary>
+              <pre className="mt-2 overflow-x-auto text-xs">{JSON.stringify(result.corrections, null, 2)}</pre>
+            </details>
+          </>
+        )}
       </section>
     </main>
   );

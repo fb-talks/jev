@@ -380,103 +380,35 @@ Fonte: [Language Detector API](https://developer.chrome.com/docs/ai/language-det
 
 ---
 
-## 8. Prompt API
-
-Fonte: [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) (aggiornata il 21 ottobre 2026). Slide statiche. Valori misurati su Chrome 158, novembre 2026.
-
-### 08 · Prompt API
-
-🎬 **ANIMAZIONE**: [`slides/08-prompt.html`](./slides/08-prompt.html). Slide statica: cosa fa, i casi d'uso della pagina, lo stato (web Chrome 148, estensioni 138) e la finestra di contesto.
-
-🎙️ **VOCE**:
-> Fin qui abbiamo visto API costruite per un compito preciso: riassumere, tradurre, riconoscere la lingua. La **Prompt API** è quella generica: i nostri prompt, direttamente a Gemini Nano, nel browser.
-> Serve quando nessuna API specifica fa al caso nostro: una ricerca intelligente nel contenuto della pagina, un feed di notizie classificato per argomento, dei filtri personalizzati. Nelle estensioni, per esempio, creare eventi di calendario o estrarre contatti da una pagina.
-> È stabile sul web da Chrome 148, e nelle estensioni da prima, da Chrome 138. Accetta testo, immagini e audio in ingresso, e restituisce testo.
-> Un numero da tenere a mente: la finestra di contesto. Su Chrome 158 la sessione ci dice 9.216 token. Non è tantissimo: è un modello piccolo, pensato per compiti mirati.
-
-### 08a · Una sessione
-
-🎬 **ANIMAZIONE**: [`slides/08a-prompt-sessione.html`](./slides/08a-prompt-sessione.html). Slide statica: `create()` con il system prompt e `samplingMode`, poi `prompt()` e `promptStreaming()`.
-
-🧪 **DEMO**: [`/built-in-ai/demo10`](http://localhost:3100/built-in-ai/demo10): una chat con un system prompt e un samplingMode, le risposte in streaming e la finestra di contesto che si riempie. Da `npm run dev`.
-
-🎙️ **VOCE**:
-> Con la Prompt API lavoriamo con una **sessione**. La creiamo con `LanguageModel.create()`, e con `initialPrompts` le diamo un messaggio di sistema: chi è, come deve rispondere.
-> Sul web scegliamo anche quanto deve essere creativo, con `samplingMode`: da "most-predictable" a "most-creative", e "balanced" in mezzo. I vecchi parametri `topK` e `temperature` restano solo nelle estensioni.
-> Poi `prompt()` per avere tutta la risposta, o `promptStreaming()` per riceverla mentre viene scritta. Una domanda semplice come "qual è la capitale d'Italia?" torna in circa 150 millisecondi.
-> E la sessione ha memoria: i messaggi successivi conoscono quelli precedenti.
-
-✂️ Nella demo 10 il system prompt "pirata" rende bene l'idea: stessa domanda, risposta da pirata. Il contatore sotto la chat mostra quanti token della finestra sono usati.
-
-### 08b · Output strutturato
-
-🎬 **ANIMAZIONE**: [`slides/08b-prompt-json.html`](./slides/08b-prompt-json.html). Slide statica: uno schema JSON come `responseConstraint` e la risposta, sempre JSON valido.
-
-🧪 **DEMO**: [`/built-in-ai/demo11`](http://localhost:3100/built-in-ai/demo11): cinque recensioni classificate in JSON (prodotto, sentimento, stelle, problema) con uno schema. Da `npm run dev`.
-
-🎙️ **VOCE**:
-> Questa è la funzione che preferisco. Con `responseConstraint` passiamo uno **schema JSON**, e il modello è obbligato a rispondere con un JSON che lo rispetta.
-> Niente più "rispondimi in JSON, per favore" e poi un parsing che fallisce: `JSON.parse` funziona sempre, e i valori sono solo quelli permessi dallo schema.
-> Nell'esempio chiediamo se una recensione parla di ceramica e con che tono, e la risposta è un oggetto: pottery true, sentiment negative.
-> Una nota: lo schema viene mandato al modello, quindi consuma token. Con `omitResponseConstraintInput` possiamo non mandarlo, ma allora il formato va descritto nel prompt.
-
-✂️ Nella demo 11 ogni recensione usa `clone()` della sessione: riparte dal system prompt, senza le recensioni precedenti nel contesto. Tempi su Chrome 158: da 0,7 a 1,4 secondi per recensione.
-
-### 08c · Immagini e audio
-
-🎬 **ANIMAZIONE**: [`slides/08c-prompt-immagini.html`](./slides/08c-prompt-immagini.html). Slide statica: `expectedInputs` con le immagini, il messaggio con testo e immagine, i tipi accettati e `append()`.
-
-🧪 **DEMO**: [`/built-in-ai/demo12`](http://localhost:3100/built-in-ai/demo12): una foto e una domanda; anche una foto caricata da voi. Da `npm run dev`.
-
-🎙️ **VOCE**:
-> La Prompt API è **multimodale**. Quando creiamo la sessione diciamo che ci aspettiamo anche immagini, e poi nel messaggio mettiamo un pezzo di testo e un'immagine.
-> L'immagine può essere quasi qualsiasi cosa: un elemento img, un canvas, un Blob, un frame video. L'audio funziona allo stesso modo, ma serve una GPU.
-> E con `append()` possiamo aggiungere contenuti alla sessione senza fare ancora una domanda: utile per preparare un'immagine prima di interrogare il modello.
-
-✂️ Nella demo 12, con la foto del cane e "What breed is this dog?", su Chrome 158 la risposta è "Black Labrador Retriever", con le motivazioni, in circa 3,8 secondi. L'immagine non lascia il computer.
-
-### 08d · La sessione e il contesto
-
-🎬 **ANIMAZIONE**: [`slides/08d-prompt-contesto.html`](./slides/08d-prompt-contesto.html). Slide statica: `contextUsage` e `contextWindow`, `contextoverflow`, `clone()`, `destroy()`, `AbortController`, iframe e worker.
-
-🎙️ **VOCE**:
-> La sessione ha una memoria limitata. `contextUsage` ci dice quanti token abbiamo usato, `contextWindow` quanti ne abbiamo in tutto.
-> Quando si riempie, scatta l'evento `contextoverflow`: le coppie domanda-risposta più vecchie vengono tolte, il system prompt resta. Se una singola richiesta è troppo grande, arriva un `QuotaExceededError`.
-> Creare una sessione è lento, quindi conviene riusarla. Con `clone()` ne facciamo una copia, con la sua storia, senza pagare di nuovo la creazione.
-> Per fermare una risposta usiamo un `AbortController`, e con `destroy()` liberiamo la memoria.
-> Come per le altre API: negli iframe di altri origin serve `allow="language-model"`, e nei Web Worker non c'è.
-
----
-
-## 9. Writer e Rewriter API
+## 8. Writer e Rewriter API
 
 Fonti: [Writer API](https://developer.chrome.com/docs/ai/writer-api) e [Rewriter API](https://developer.chrome.com/docs/ai/rewriter-api) (pubblicate il 22 ottobre 2025). Slide statiche.
 
-### 09 · Writer API
+### 08 · Writer API
 
-🎬 **ANIMAZIONE**: [`slides/09-writer.html`](./slides/09-writer.html). Slide statica: cosa fa, `create()` con tono, formato e lunghezza, `write()` con il contesto, e il risultato su Chrome 158.
+🎬 **ANIMAZIONE**: [`slides/08-writer.html`](./slides/08-writer.html). Slide statica: cosa fa, `create()` con tono, formato e lunghezza, `write()` con il contesto, e il risultato su Chrome 158.
 
-🧪 **DEMO**: [`/built-in-ai/demo13`](http://localhost:3100/built-in-ai/demo13): un compito e i fatti come contesto, con tono, formato e lunghezza, scritto in streaming. Da `npm run dev`.
+🧪 **DEMO**: [`/built-in-ai/demo10`](http://localhost:3100/built-in-ai/demo10): un compito e i fatti come contesto, con tono, formato e lunghezza, scritto in streaming. Da `npm run dev`.
 
 🎙️ **VOCE**:
 > Il **Writer** scrive un testo nuovo a partire da un compito: una recensione, un post, un'email, o una richiesta di supporto scritta meglio.
 > Gli diamo il compito, "una richiesta alla mia banca per attivare i bonifici", e il contesto, "sono cliente da tanti anni". E scegliamo tono, formato e lunghezza: formale, neutro o informale; markdown o testo semplice; corto, medio o lungo.
 > Il risultato è una vera email, pronta da rivedere e inviare.
 
-### 09a · Rewriter API
+### 08a · Rewriter API
 
-🎬 **ANIMAZIONE**: [`slides/09a-rewriter.html`](./slides/09a-rewriter.html). Slide statica: cosa fa, `create()` con le opzioni, `rewrite()` con il contesto, e un prima/dopo su Chrome 158.
+🎬 **ANIMAZIONE**: [`slides/08a-rewriter.html`](./slides/08a-rewriter.html). Slide statica: cosa fa, `create()` con le opzioni, `rewrite()` con il contesto, e un prima/dopo su Chrome 158.
 
-🧪 **DEMO**: [`/built-in-ai/demo14`](http://localhost:3100/built-in-ai/demo14): un messaggio scortese riscritto con opzioni diverse, i risultati uno sopra l'altro. Da `npm run dev`.
+🧪 **DEMO**: [`/built-in-ai/demo11`](http://localhost:3100/built-in-ai/demo11): un messaggio scortese riscritto con opzioni diverse, i risultati uno sopra l'altro. Da `npm run dev`.
 
 🎙️ **VOCE**:
 > Il **Rewriter** invece parte da un testo che c'è già e lo riscrive: più formale o più informale, più corto o più lungo, o semplicemente ripulito.
 > Pensiamo a un messaggio di supporto scritto di fretta: "hey, l'app continua a crashare quando carico le foto, sistemate asap!!". Con tono "more-formal" diventa un messaggio educato e chiaro, che dice la stessa cosa.
 > La documentazione suggerisce anche di usarlo per togliere il linguaggio tossico dalle recensioni, mantenendo il contenuto.
 
-### 09b · Stato, streaming e stop
+### 08b · Stato, streaming e stop
 
-🎬 **ANIMAZIONE**: [`slides/09b-writer-stato.html`](./slides/09b-writer-stato.html). Slide statica: lo stato secondo le pagine (developer trial, origin trial, flag), quello che abbiamo trovato su Chrome 158, streaming, `AbortController`, `destroy()` e iframe.
+🎬 **ANIMAZIONE**: [`slides/08b-writer-stato.html`](./slides/08b-writer-stato.html). Slide statica: lo stato secondo le pagine (developer trial, origin trial, flag), quello che abbiamo trovato su Chrome 158, streaming, `AbortController`, `destroy()` e iframe.
 
 🎙️ **VOCE**:
 > Una cosa importante sullo stato. Le pagine dicono che Writer e Rewriter sono in "developer trial": per usarli in locale bisognerebbe attivare i flag, e in produzione c'è un origin trial da Chrome 137 a 148.
@@ -487,31 +419,99 @@ Fonti: [Writer API](https://developer.chrome.com/docs/ai/writer-api) e [Rewriter
 
 ---
 
-## 10. Proofreader API
+## 9. Proofreader API
 
 Fonte: [Proofreader API](https://developer.chrome.com/docs/ai/proofreader-api) (pubblicata il 12 settembre 2025). Slide statiche.
 
-### 10 · Proofreader API
+### 09 · Proofreader API
 
-🎬 **ANIMAZIONE**: [`slides/10-proofreader.html`](./slides/10-proofreader.html). Slide statica: le tre funzioni (correzione, etichette, spiegazione), i casi d'uso e lo stato.
+🎬 **ANIMAZIONE**: [`slides/09-proofreader.html`](./slides/09-proofreader.html). Slide statica: le tre funzioni (correzione, etichette, spiegazione), i casi d'uso e lo stato.
 
 🎙️ **VOCE**:
 > Ultima API: il **Proofreader**. Corregge grammatica, ortografia e punteggiatura, prima che l'utente prema "invia": un messaggio in un forum, un commento, un'email, o degli appunti mentre li scriviamo.
 > L'idea prevede tre funzioni: la correzione, un'etichetta con il tipo di errore, e una spiegazione. Per ora però le etichette e le spiegazioni non sono supportate: abbiamo la correzione.
 > Anche qui la pagina parla di developer trial e di un origin trial da Chrome 141 a 145. Su Chrome 158 c'è senza flag; al primo uso scarica un suo modello, a parte.
 
-### 10a · proofread() e le correzioni
+### 09a · proofread() e le correzioni
 
-🎬 **ANIMAZIONE**: [`slides/10a-proofread.html`](./slides/10a-proofread.html). Slide statica: `create()` e `proofread()`, il risultato (`correctedInput` e `corrections`) e gli errori evidenziati.
+🎬 **ANIMAZIONE**: [`slides/09a-proofread.html`](./slides/09a-proofread.html). Slide statica: `create()` e `proofread()`, il risultato (`correctedInput` e `corrections`) e gli errori evidenziati.
 
-🧪 **DEMO**: [`/built-in-ai/demo15`](http://localhost:3100/built-in-ai/demo15): un testo con errori, evidenziati nel testo, e la versione corretta. Da `npm run dev`; la prima volta scarica il modello del Proofreader.
+🧪 **DEMO**: [`/built-in-ai/demo12`](http://localhost:3100/built-in-ai/demo12): un testo con errori, evidenziati nel testo, e la versione corretta. Da `npm run dev`; la prima volta scarica il modello del Proofreader.
 
 🎙️ **VOCE**:
 > Il codice è semplice: creiamo il proofreader dicendo la lingua, e chiamiamo `proofread()` con il testo.
 > Il risultato ha due parti. `correctedInput` è il testo tutto corretto, pronto per sostituire quello dell'utente. E `corrections` è l'elenco degli errori, ognuno con la posizione di inizio e di fine.
 > Con quelle posizioni evidenziamo gli errori nell'interfaccia, come fa un correttore ortografico. Nell'esempio: "I seen him" diventa "I saw him", e "two loafs" diventa "two loaves".
 
-✂️ Su Chrome 158 ogni correzione ha anche il campo `correction`, con il testo giusto, che la pagina non cita: per esempio "tomorow" → "tomorrow". Nella demo 15 lo si vede passando il mouse sugli errori. Il primo uso ha scaricato il modello del Proofreader (in circa 20 secondi nella prova).
+✂️ Su Chrome 158 ogni correzione ha anche il campo `correction`, con il testo giusto, che la pagina non cita: per esempio "tomorow" → "tomorrow". Nella demo 12 lo si vede passando il mouse sugli errori. Il primo uso ha scaricato il modello del Proofreader (in circa 20 secondi nella prova).
+
+---
+
+## 10. Prompt API
+
+Fonte: [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) (aggiornata il 21 ottobre 2026). Slide statiche. Valori misurati su Chrome 158, novembre 2026.
+
+### 10 · Prompt API
+
+🎬 **ANIMAZIONE**: [`slides/10-prompt.html`](./slides/10-prompt.html). Slide statica: le altre API fanno un lavoro solo, la Prompt API tutto il resto; i casi d'uso della pagina, lo stato (web Chrome 148, estensioni 138) e la finestra di contesto.
+
+🎙️ **VOCE**:
+> Fin qui abbiamo visto API costruite per un compito preciso: riassumere, tradurre, riconoscere la lingua, scrivere, riscrivere, correggere. Ognuna fa **un lavoro solo**. La **Prompt API** è per tutto il resto: i nostri prompt, direttamente a Gemini Nano, nel browser.
+> Serve quando nessuna API specifica fa al caso nostro: una ricerca intelligente nel contenuto della pagina, un feed di notizie classificato per argomento, dei filtri personalizzati. Nelle estensioni, per esempio, creare eventi di calendario o estrarre contatti da una pagina.
+> È stabile sul web da Chrome 148, e nelle estensioni da prima, da Chrome 138. Accetta testo, immagini e audio in ingresso, e restituisce testo.
+> Un numero da tenere a mente: la finestra di contesto. Su Chrome 158 la sessione ci dice 9.216 token. Non è tantissimo: è un modello piccolo, pensato per compiti mirati.
+
+### 10a · Una sessione
+
+🎬 **ANIMAZIONE**: [`slides/10a-prompt-sessione.html`](./slides/10a-prompt-sessione.html). Slide statica: `create()` con il system prompt e `samplingMode`, poi `prompt()` e `promptStreaming()`.
+
+🧪 **DEMO**: [`/built-in-ai/demo13`](http://localhost:3100/built-in-ai/demo13): una chat con un system prompt e un samplingMode, le risposte in streaming e la finestra di contesto che si riempie. Da `npm run dev`.
+
+🎙️ **VOCE**:
+> Con la Prompt API lavoriamo con una **sessione**. La creiamo con `LanguageModel.create()`, e con `initialPrompts` le diamo un messaggio di sistema: chi è, come deve rispondere.
+> Sul web scegliamo anche quanto deve essere creativo, con `samplingMode`: da "most-predictable" a "most-creative", e "balanced" in mezzo. I vecchi parametri `topK` e `temperature` restano solo nelle estensioni.
+> Poi `prompt()` per avere tutta la risposta, o `promptStreaming()` per riceverla mentre viene scritta. Una domanda semplice come "qual è la capitale d'Italia?" torna in circa 150 millisecondi.
+> E la sessione ha memoria: i messaggi successivi conoscono quelli precedenti.
+
+✂️ Nella demo 13 il system prompt "pirata" rende bene l'idea: stessa domanda, risposta da pirata. Il contatore sotto la chat mostra quanti token della finestra sono usati.
+
+### 10b · Output strutturato
+
+🎬 **ANIMAZIONE**: [`slides/10b-prompt-json.html`](./slides/10b-prompt-json.html). Slide statica: uno schema JSON come `responseConstraint` e la risposta, sempre JSON valido.
+
+🧪 **DEMO**: [`/built-in-ai/demo14`](http://localhost:3100/built-in-ai/demo14): cinque recensioni classificate in JSON (prodotto, sentimento, stelle, problema) con uno schema. Da `npm run dev`.
+
+🎙️ **VOCE**:
+> Questa è la funzione che preferisco. Con `responseConstraint` passiamo uno **schema JSON**, e il modello è obbligato a rispondere con un JSON che lo rispetta.
+> Niente più "rispondimi in JSON, per favore" e poi un parsing che fallisce: `JSON.parse` funziona sempre, e i valori sono solo quelli permessi dallo schema.
+> Nell'esempio chiediamo se una recensione parla di ceramica e con che tono, e la risposta è un oggetto: pottery true, sentiment negative.
+> Una nota: lo schema viene mandato al modello, quindi consuma token. Con `omitResponseConstraintInput` possiamo non mandarlo, ma allora il formato va descritto nel prompt.
+
+✂️ Nella demo 14 ogni recensione usa `clone()` della sessione: riparte dal system prompt, senza le recensioni precedenti nel contesto. Tempi su Chrome 158: da 0,7 a 1,4 secondi per recensione.
+
+### 10c · Immagini e audio
+
+🎬 **ANIMAZIONE**: [`slides/10c-prompt-immagini.html`](./slides/10c-prompt-immagini.html). Slide statica: `expectedInputs` con le immagini, il messaggio con testo e immagine, i tipi accettati e `append()`.
+
+🧪 **DEMO**: [`/built-in-ai/demo15`](http://localhost:3100/built-in-ai/demo15): una foto e una domanda; anche una foto caricata da voi. Da `npm run dev`.
+
+🎙️ **VOCE**:
+> La Prompt API è **multimodale**. Quando creiamo la sessione diciamo che ci aspettiamo anche immagini, e poi nel messaggio mettiamo un pezzo di testo e un'immagine.
+> L'immagine può essere quasi qualsiasi cosa: un elemento img, un canvas, un Blob, un frame video. L'audio funziona allo stesso modo, ma serve una GPU.
+> E con `append()` possiamo aggiungere contenuti alla sessione senza fare ancora una domanda: utile per preparare un'immagine prima di interrogare il modello.
+
+✂️ Nella demo 15, con la foto del cane e "What breed is this dog?", su Chrome 158 la risposta è "Black Labrador Retriever", con le motivazioni, in circa 3,8 secondi. L'immagine non lascia il computer.
+
+### 10d · La sessione e il contesto
+
+🎬 **ANIMAZIONE**: [`slides/10d-prompt-contesto.html`](./slides/10d-prompt-contesto.html). Slide statica: `contextUsage` e `contextWindow`, `contextoverflow`, `clone()`, `destroy()`, `AbortController`, iframe e worker.
+
+🎙️ **VOCE**:
+> La sessione ha una memoria limitata. `contextUsage` ci dice quanti token abbiamo usato, `contextWindow` quanti ne abbiamo in tutto.
+> Quando si riempie, scatta l'evento `contextoverflow`: le coppie domanda-risposta più vecchie vengono tolte, il system prompt resta. Se una singola richiesta è troppo grande, arriva un `QuotaExceededError`.
+> Creare una sessione è lento, quindi conviene riusarla. Con `clone()` ne facciamo una copia, con la sua storia, senza pagare di nuovo la creazione.
+> Per fermare una risposta usiamo un `AbortController`, e con `destroy()` liberiamo la memoria.
+> Come per le altre API: negli iframe di altri origin serve `allow="language-model"`, e nei Web Worker non c'è.
 
 ---
 
