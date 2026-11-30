@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · What you need</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "3. Per iniziare" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  Hardware and software requirements of the APIs that use the foundation model (Prompt, Summarizer, Writer, Rewriter, Proofreader), and the languages.
+  Source: https://developer.chrome.com/docs/ai/get-started (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; font-size: 30px; }
+  .grid { top: 330px; }
+  .box h3 { font-size: 40px; }
+  .langs { position: absolute; left: 80px; right: 80px; top: 790px; display: flex; align-items: center; gap: 14px; font-size: 26px; }
+  .langs b { margin-right: 8px; }
+  .no { position: absolute; left: 80px; right: 80px; top: 880px; font-size: 26px; color: #4a5263; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>03 · Get started</small>What you need</div>
+    <div class="source">developer.chrome.com/docs/ai/get-started</div>
+    <p class="lead">For the APIs on the foundation model: <code>Prompt</code> <code>Summarizer</code> <code>Writer</code> <code>Rewriter</code> <code>Proofreader</code></p>
+    <div class="grid grid--4">
+      <div class="card box"><span class="tag">OS</span><h3>Desktop</h3><ul><li>Windows 10 / 11</li><li>macOS 13+</li><li>Linux</li><li>ChromeOS on Chromebook Plus</li></ul></div>
+      <div class="card box"><span class="tag">Storage</span><h3>22 GB free</h3><p>On the volume of the Chrome profile. The model is smaller, but below 10 GB free it is removed.</p></div>
+      <div class="card box box--pink"><span class="tag">GPU or CPU</span><h3>&gt; 4 GB VRAM</h3><p>or a CPU with 16 GB of RAM and 4+ cores. Audio input in the Prompt API needs a GPU.</p></div>
+      <div class="card box"><span class="tag">Network</span><h3>Unmetered</h3><p>Only for the first download. Using the model sends no data to Google.</p></div>
+    </div>
+    <div class="langs"><b>Languages (from Chrome 149):</b><span class="chip">English</span><span class="chip">Spanish</span><span class="chip">Japanese</span><span class="chip">German</span><span class="chip">French</span></div>
+    <div class="no">Not on Android, iOS or ChromeOS without Chromebook Plus. Translator and Language Detector: Chrome desktop.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

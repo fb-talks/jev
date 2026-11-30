@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02d · The task APIs</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "2. Cos'è la built-in AI" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The APIs grouped by use case (content consumption, content creation, general purpose), their stages and the standards work.
+  Source: https://developer.chrome.com/docs/ai/built-in/overview · get-started (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 220px; }
+  .stages { position: absolute; left: 80px; right: 80px; top: 790px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 26px; }
+  .stages b { margin-right: 6px; }
+  .w3c { position: absolute; left: 80px; right: 80px; top: 870px; font-size: 26px; color: #4a5263; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>02d · Built-in AI</small>The task APIs</div>
+    <div class="source">developer.chrome.com/docs/ai/built-in/overview · get-started</div>
+    <div class="grid grid--3">
+      <div class="card box"><span class="tag">Content consumption</span><h3>Understand</h3><p>Summarization, translation, categorization, characterization, knowledge provider.</p>
+        <div class="chips"><span class="chip">Summarizer</span><span class="chip">Translator</span><span class="chip">Language Detector</span></div></div>
+      <div class="card box"><span class="tag">Content creation</span><h3>Write</h3><p>Writing assistance, proofreading, grammar correction, rephrasing.</p>
+        <div class="chips"><span class="chip">Writer</span><span class="chip">Rewriter</span><span class="chip">Proofreader</span></div></div>
+      <div class="card box box--pink"><span class="tag">General purpose</span><h3>Prompt</h3><p>Your own prompts to the language model, with text, image and audio input.</p>
+        <div class="chips"><span class="chip chip--pink">Prompt API</span></div></div>
+    </div>
+    <div class="stages"><b>Each API is at one of three stages:</b><span class="chip">Chrome stable</span><span class="chip">Origin trial</span><span class="chip">Early Preview Program</span></div>
+    <div class="w3c">Translator, Language Detector and Summarizer are adopted by the <b>W3C WebML Working Group</b>: the goal is a web standard, not a Chrome-only feature.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03a · Is the model ready? availability()</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "3. Per iniziare" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The model is downloaded the first time it is used: the four values of availability(), and the Prompt API example with options.
+  Source: https://developer.chrome.com/docs/ai/get-started (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; font-size: 30px; }
+  .code { position: absolute; left: 80px; top: 320px; width: 900px; }
+  .states { position: absolute; left: 1030px; right: 80px; top: 320px; display: grid; gap: 18px; }
+  .state { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 22px; padding: 20px 26px; }
+  .state code { font-size: 25px; justify-self: start; }
+  .state p { margin: 0; font-size: 24px; line-height: 1.35; color: #3b4252; }
+  .state--ok { border: 3px solid var(--pink); }
+  .state--ok code { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>03a · Get started</small>Is the model ready? availability()</div>
+    <div class="source">developer.chrome.com/docs/ai/get-started</div>
+    <p class="lead">The model downloads <b>the first time</b> a user interacts with the API. Check first:</p>
+    <pre class="code"><span class="k">const</span> state = <span class="k">await</span> LanguageModel.availability({
+  expectedInputs: [
+    { type: <span class="k">"text"</span>, languages: [<span class="k">"en"</span>, <span class="k">"ja"</span>] },
+    { type: <span class="k">"image"</span> },
+  ],
+  expectedOutputs: [
+    { type: <span class="k">"text"</span>, languages: [<span class="k">"en"</span>] },
+  ],
+});
+<span class="c">// Some APIs need the options you will use,</span>
+<span class="c">// here the Prompt API</span></pre>
+    <div class="states">
+      <div class="card state"><code>"unavailable"</code><p>Not supported on this device or with these options</p></div>
+      <div class="card state"><code>"downloadable"</code><p>A download is needed: <code>create()</code> may require user activation</p></div>
+      <div class="card state"><code>"downloading"</code><p>Download in progress: wait before using it</p></div>
+      <div class="card state state--ok"><code>"available"</code><p>Ready: create a session right away</p></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

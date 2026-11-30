@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03b · User activation</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "3. Per iniziare" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  Before a download, create() needs the user to interact with the page: the check and the example of the page.
+  Source: https://developer.chrome.com/docs/ai/get-started (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; font-size: 30px; }
+  .code { position: absolute; left: 80px; top: 370px; width: 900px; }
+  .side { position: absolute; left: 1030px; right: 80px; top: 370px; }
+  .side .chips { margin-top: 20px; }
+  .btn { display: inline-flex; padding: 16px 34px; border-radius: 999px; background: var(--pink); color: #fff; font-size: 28px; font-weight: 700; }
+  .caption { top: 840px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>03b · Get started</small>User activation</div>
+    <div class="source">developer.chrome.com/docs/ai/get-started</div>
+    <p class="lead">When the state is <code>"downloadable"</code> or <code>"downloading"</code>, the user must <b>interact with the page</b> before <code>create()</code>.</p>
+    <pre class="code"><span class="k">if</span> (navigator.userActivation.isActive) {
+  <span class="c">// Create an instance of a built-in API</span>
+  <span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create();
+}</pre>
+    <div class="card box side"><span class="tag">For example</span><h3>Start on a click</h3><p>A button triggers <code>Summarizer.create()</code>, or creation starts on a <code>keydown</code>.</p><div class="chips"><span class="btn">Summarize</span></div></div>
+    <div class="caption">No silent multi-gigabyte downloads: <span class="underline-pink">the user starts it</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

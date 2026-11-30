@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · What is built-in AI</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "2. Cos'è la built-in AI" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The idea and the architecture: your page calls a task API of the browser, which runs a local model on the local hardware.
+  Source: https://developer.chrome.com/docs/ai/built-in/overview (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .flow { top: 380px; grid-template-columns: 1fr 70px 1fr 70px 1fr 70px 1fr; gap: 0; align-items: stretch; }
+  .flow .arrow { display: grid; place-items: center; font-family: var(--hand); font-size: 60px; color: var(--pink); }
+  .flow .box h3 { font-size: 40px; }
+  .back { top: 740px; }
+  .caption { top: 850px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>02 · Built-in AI</small>What is built-in AI</div>
+    <div class="source">developer.chrome.com/docs/ai/built-in/overview</div>
+    <p class="lead">AI-powered tasks that run <b>inside the browser</b>: no models to deploy, manage or self-host.</p>
+    <div class="grid flow">
+      <div class="card box"><span class="tag">1 · Your page</span><h3>Web app</h3><p>Calls a task API, e.g. <code>Summarizer</code></p></div>
+      <div class="arrow">→</div>
+      <div class="card box box--pink"><span class="tag">2 · Chrome</span><h3>Built-in AI APIs</h3><p>Task APIs of the web platform</p></div>
+      <div class="arrow">→</div>
+      <div class="card box"><span class="tag">3 · Local model</span><h3>Expert or foundation</h3><p>Provided and updated by the browser</p></div>
+      <div class="arrow">→</div>
+      <div class="card box"><span class="tag">4 · Your device</span><h3>GPU · NPU · CPU</h3><p>Hardware acceleration, CPU as fallback</p></div>
+    </div>
+    <div class="caption" style="top:740px">…and the response comes back to your page.</div>
+    <div class="caption" style="top:850px; font-family: var(--sans); font-size: 28px; color:#6b7280">The browser handles download, updates, storage and memory: no serving costs for you.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

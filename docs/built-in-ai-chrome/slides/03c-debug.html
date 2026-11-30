@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03c · Tools and troubleshooting</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "3. Per iniziare" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  What to do when the API is not available on localhost, and the tools the guide points to.
+  Source: https://developer.chrome.com/docs/ai/get-started (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 220px; }
+  .box ol { margin: 0; padding-left: 30px; }
+  .box ol li { margin-bottom: 14px; font-size: 26px; line-height: 1.4; color: #3b4252; }
+  .box ol li::marker { color: var(--pink); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>03c · Get started</small>Tools and troubleshooting</div>
+    <div class="source">developer.chrome.com/docs/ai/get-started</div>
+    <div class="grid grid--2">
+      <div class="card box box--pink"><span class="tag">Not working on localhost?</span><h3>Four steps</h3>
+        <ol><li>Restart Chrome</li><li>Open <code>chrome://on-device-internals</code></li><li>Tab <b>Broker State</b>: look for errors</li><li>In the DevTools console: <code>LanguageModel.availability()</code> should return <code>"available"</code></li></ol>
+        <p>If needed, wait and try again: the download may still be running.</p></div>
+      <div class="card box"><span class="tag">Tools</span><h3>Keep these at hand</h3>
+        <ul><li><code>chrome://on-device-internals</code>: model state and its exact size</li><li><b>Web AI Studio</b>: a DevTools extension to track models, inspect the APIs and check if the hardware qualifies</li><li><b>People + AI Guidebook</b>: read it before building with generative AI</li></ul></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

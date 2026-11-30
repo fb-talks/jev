@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05e · Languages</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The language options of create() with the example of the page, and the supported languages.
+  Source: https://developer.chrome.com/docs/ai/summarizer-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 1180px; }
+  .side { position: absolute; left: 1310px; right: 80px; top: 210px; }
+  .side .box h3 { font-size: 40px; }
+  .caption { top: 820px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05e · Summarizer API</small>Languages</div>
+    <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
+    <pre class="code"><span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create({
+  type: <span class="k">'key-points'</span>,
+  expectedInputLanguages: [<span class="k">'en'</span>, <span class="k">'ja'</span>, <span class="k">'es'</span>],
+  outputLanguage: <span class="k">'es'</span>,
+  expectedContextLanguages: [<span class="k">'en'</span>],
+  sharedContext: <span class="k">'These are requests to summarize articles'</span>
+    + <span class="k">' from a multilanguage newspaper.'</span>
+    + <span class="k">' The users expect a response in Spanish.'</span>,
+});</pre>
+    <div class="side card box box--pink"><span class="tag">Supported today</span><h3>Five languages</h3>
+      <div class="chips"><span class="chip">en</span><span class="chip">ja</span><span class="chip">es</span><span class="chip">de</span><span class="chip">fr</span></div>
+      <p style="margin-top:18px">More are in development.</p></div>
+    <div class="caption">Declare the languages: the browser <span class="underline-pink">rejects unsupported combinations</span> up front.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

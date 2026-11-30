@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05d · summarize() and summarizeStreaming()</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The two ways to get a summary, with the per-call context, and the tip on innerText.
+  Source: https://developer.chrome.com/docs/ai/summarizer-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 210px; align-items: start; }
+  .grid pre { font-size: 23px; padding: 26px 28px; }
+  .grid .tag { margin-bottom: 14px; }
+  .tip { position: absolute; left: 80px; right: 80px; top: 800px; padding: 26px 34px; font-size: 26px; }
+  .tip b { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05d · Summarizer API</small>summarize() and summarizeStreaming()</div>
+    <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
+    <div class="grid grid--2">
+      <div><span class="tag" style="display:block;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:14px">All at once</span>
+<pre><span class="k">const</span> longText =
+  document.querySelector(<span class="k">'article'</span>).innerText;
+
+<span class="k">const</span> summary = <span class="k">await</span> summarizer.summarize(
+  longText,
+  { context: <span class="k">'For a tech-savvy audience.'</span> },
+);</pre></div>
+      <div><span class="tag" style="display:block;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:14px">As it is written</span>
+<pre><span class="k">const</span> stream = summarizer.summarizeStreaming(
+  longText,
+  { context: <span class="k">'For junior developers.'</span> },
+);
+
+<span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> stream) {
+  console.log(chunk);
+}</pre></div>
+    </div>
+    <div class="card tip"><b>Tip:</b> clean the input first. Use <code>innerText</code> (only the rendered text), not the HTML markup. <code>context</code> is per call, <code>sharedContext</code> is for the whole summarizer.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

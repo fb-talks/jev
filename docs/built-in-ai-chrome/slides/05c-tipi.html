@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05c · Types and lengths</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The table of the page: what each type does and what short, medium and long mean for it (maximum values).
+  Source: https://developer.chrome.com/docs/ai/summarizer-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .tbl { position: absolute; left: 80px; right: 80px; top: 200px; padding: 26px 30px 14px; }
+  .tbl td { padding: 18px 24px; }
+  .tbl td:first-child { font-family: var(--mono); font-weight: 500; }
+  .tbl td.n { text-align: center; white-space: nowrap; font-weight: 700; }
+  .tbl th.n { text-align: center; }
+  .caption { top: 860px; font-family: var(--sans); font-size: 28px; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05c · Summarizer API</small>Types and lengths</div>
+    <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
+    <div class="card tbl"><table>
+      <tr><th>type</th><th>What the summary does</th><th class="n">short</th><th class="n">medium</th><th class="n">long</th></tr>
+      <tr><td>tldr</td><td>Short and to the point: a quick overview for a busy reader</td><td class="n">1 sentence</td><td class="n">3 sentences</td><td class="n">5 sentences</td></tr>
+      <tr><td>teaser</td><td>The most interesting parts, to make people read more</td><td class="n">1 sentence</td><td class="n">3 sentences</td><td class="n">5 sentences</td></tr>
+      <tr class="hl"><td>key-points</td><td>The most important points, as a bulleted list (default)</td><td class="n">3 bullets</td><td class="n">5 bullets</td><td class="n">7 bullets</td></tr>
+      <tr><td>headline</td><td>The main point in one sentence, as an article headline</td><td class="n">12 words</td><td class="n">17 words</td><td class="n">22 words</td></tr>
+    </table></div>
+    <div class="caption">These are maximum values: sometimes the result is shorter.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05h · The price of a summary of summaries</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The trade-offs listed by the page, and the demo with its source code.
+  Source: https://developer.chrome.com/docs/ai/scale-summarization (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 220px; }
+  .demo { position: absolute; left: 80px; right: 80px; top: 700px; padding: 26px 34px; font-size: 26px; line-height: 1.6; }
+  .demo b { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05h · Summarizer API</small>The price of a summary of summaries</div>
+    <div class="source">developer.chrome.com/docs/ai/scale-summarization</div>
+    <div class="grid grid--3">
+      <div class="card box"><span class="tag">Accuracy</span><h3>Further from the source</h3><p>Every round summarizes a summary: the result can get too shallow to be useful.</p></div>
+      <div class="card box"><span class="tag">Time</span><h3>Slower</h3><p>Each summary takes time: a large text can take several minutes.</p></div>
+      <div class="card box"><span class="tag">Calls</span><h3>Not known in advance</h3><p>You can't know how many times the summarizer will run.</p></div>
+    </div>
+    <div class="card demo"><b>Demo:</b> <code>chrome.dev/web-ai-demos/summary-of-summaries</code><br><b>Code:</b> <code>github.com/GoogleChromeLabs/web-ai-demos</code> → <code>summary-of-summaries/src/main.ts</code></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

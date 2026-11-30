@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05f · Where it runs</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  Permissions Policy for cross-origin iframes, no Web Workers, and the playground of the page.
+  Source: https://developer.chrome.com/docs/ai/summarizer-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 210px; }
+  .grid pre { font-size: 22px; padding: 22px 24px; margin-top: 16px; white-space: pre-wrap; }
+  .demo { position: absolute; left: 80px; right: 80px; top: 760px; padding: 26px 34px; display: flex; align-items: center; gap: 24px; font-size: 26px; }
+  .demo b { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05f · Summarizer API</small>Where it runs</div>
+    <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
+    <div class="grid grid--3">
+      <div class="card box"><span class="tag">By default</span><h3>Top-level windows</h3><p>…and their same-origin iframes.</p></div>
+      <div class="card box box--pink"><span class="tag">Cross-origin iframes</span><h3>Allow it explicitly</h3>
+<pre>&lt;iframe src="https://cross-origin.example.com/"
+        <span class="k">allow="summarizer"</span>&gt;&lt;/iframe&gt;</pre></div>
+      <div class="card box box--grey"><span class="tag">Web Workers</span><h3>Not for now</h3><p>Checking the Permissions Policy for each worker is too complex, for now.</p></div>
+    </div>
+    <div class="card demo"><b>Try it:</b> Summarizer API Playground · <code>chrome.dev/web-ai-demos/summarization-api-playground</code></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

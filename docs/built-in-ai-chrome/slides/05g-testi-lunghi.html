@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05g · Texts too long: a summary of summaries</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The problem (a small context window) and the technique of the page: split, summarize each part, join, repeat.
+  Source: https://developer.chrome.com/docs/ai/scale-summarization (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .lead { top: 200px; }
+  .flow { top: 380px; grid-template-columns: 1fr 60px 1fr 60px 1fr 60px 1fr; gap: 0; }
+  .flow .arrow { display: grid; place-items: center; font-family: var(--hand); font-size: 56px; color: var(--pink); }
+  .flow .box h3 { font-size: 38px; }
+  .flow .box p { font-size: 23px; }
+  .caption { top: 780px; }
+  .tl { position: absolute; left: 80px; right: 80px; top: 875px; text-align: center; font-size: 26px; color: #4a5263; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05g · Summarizer API</small>Texts too long: a summary of summaries</div>
+    <div class="source">developer.chrome.com/docs/ai/scale-summarization</div>
+    <p class="lead">An on-device model reads <b>thousands of tokens</b> at a time, a server model up to a million. A long document doesn't fit in one pass.</p>
+    <div class="grid flow">
+      <div class="card box"><span class="tag">1 · Split</span><h3>Into chunks</h3><p>At topic changes, never mid-sentence. <code>chunkSize</code> 3000 chars ≈ 750 tokens, plus a <code>chunkOverlap</code></p></div>
+      <div class="arrow">→</div>
+      <div class="card box"><span class="tag">2 · Summarize</span><h3>Each chunk</h3><p><code>type: 'tldr'</code>, <code>length: 'long'</code>, <code>format: 'plain-text'</code></p></div>
+      <div class="arrow">→</div>
+      <div class="card box"><span class="tag">3 · Join</span><h3>The summaries</h3><p>One after the other, a newline between them</p></div>
+      <div class="arrow">→</div>
+      <div class="card box box--pink"><span class="tag">4 · Repeat</span><h3>Still too long?</h3><p>Over 3000 characters: summarize the summaries again, until one is left</p></div>
+    </div>
+    <div class="caption">Example of the page: an RFC of <span class="underline-pink">110,030 characters → 309</span>.</div>
+    <div class="tl">The splitter of the page: LangChain.js Recursive Text Splitter. Today, size the chunks with <code>inputQuota</code> and <code>measureInputUsage()</code>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

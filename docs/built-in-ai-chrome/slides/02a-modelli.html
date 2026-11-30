@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02a · Expert models and a foundation model</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "2. Cos'è la built-in AI" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The two kinds of models behind the APIs, and which API uses which.
+  Source: https://developer.chrome.com/docs/ai/built-in/overview · get-started (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 230px; }
+  .caption { top: 860px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>02a · Built-in AI</small>Expert models and a foundation model</div>
+    <div class="source">developer.chrome.com/docs/ai/built-in/overview · get-started</div>
+    <div class="grid grid--2">
+      <div class="card box">
+        <span class="tag">Expert models</span><h3>One task, done well</h3>
+        <ul><li>Focused on a specific use case: higher performance and quality</li><li>Low hardware requirements</li><li>Chrome desktop only, not mobile</li></ul>
+        <div class="chips"><span class="chip">Translator</span><span class="chip">Language Detector</span></div>
+      </div>
+      <div class="card box box--pink">
+        <span class="tag">Foundation model</span><h3>A language model, on your device</h3>
+        <ul><li>Generative AI, meant to run locally on desktop and laptop</li><li>Text in, text out for most APIs</li><li>The Prompt API is also multimodal</li></ul>
+        <div class="chips"><span class="chip">Summarizer</span><span class="chip">Writer</span><span class="chip">Rewriter</span><span class="chip">Proofreader</span><span class="chip chip--pink">Prompt</span></div>
+      </div>
+    </div>
+    <div class="caption">You don't pick the model: each task API runs on <span class="underline-pink">the best one for the job</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

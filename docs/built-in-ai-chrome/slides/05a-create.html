@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05a · Check, download, create</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  Feature detection, availability() and create() with the download progress, put together from the snippets of the page.
+  Source: https://developer.chrome.com/docs/ai/summarizer-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 1060px; }
+  .steps { position: absolute; left: 1190px; right: 80px; top: 210px; display: grid; gap: 22px; }
+  .steps .box { padding: 24px 30px; }
+  .steps .box h3 { font-size: 36px; margin-bottom: 8px; }
+  .steps .box p { font-size: 24px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05a · Summarizer API</small>Check, download, create</div>
+    <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
+    <pre class="code"><span class="k">if</span> (<span class="k">'Summarizer'</span> <span class="k">in</span> self) {
+  <span class="k">const</span> availability = <span class="k">await</span> Summarizer.availability();
+  <span class="k">if</span> (availability === <span class="k">'unavailable'</span>) <span class="k">return</span>;
+
+  <span class="c">// 'downloadable': start only after a user gesture</span>
+  <span class="k">if</span> (navigator.userActivation.isActive) {
+    <span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create({
+      monitor(m) {
+        m.addEventListener(<span class="k">'downloadprogress'</span>, (e) => {
+          console.log(`Downloaded ${e.loaded * 100}%`);
+        });
+      },
+    });
+  }
+}</pre>
+    <div class="steps">
+      <div class="card box"><span class="tag">1</span><h3>Is it there?</h3><p><code>'Summarizer' in self</code></p></div>
+      <div class="card box"><span class="tag">2</span><h3>Is the model ready?</h3><p><code>availability()</code>: unavailable, downloadable, downloading, available</p></div>
+      <div class="card box box--pink"><span class="tag">3</span><h3>Create it</h3><p><code>create()</code> starts the download, <code>downloadprogress</code> tells you how far it is</p></div>
+    </div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

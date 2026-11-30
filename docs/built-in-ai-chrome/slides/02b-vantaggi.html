@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02b · Why run AI client-side</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "2. Cos'è la built-in AI" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The four benefits of running on the device, as listed by the overview.
+  Source: https://developer.chrome.com/docs/ai/built-in/overview (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .grid { top: 250px; }
+  .box h3 { font-size: 50px; }
+  .caption { top: 820px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>02b · Built-in AI</small>Why run AI client-side</div>
+    <div class="source">developer.chrome.com/docs/ai/built-in/overview</div>
+    <div class="grid grid--4">
+      <div class="card box box--pink"><span class="tag">1</span><h3>Privacy</h3><p>Sensitive data is processed locally: it can stay on the device, even with end-to-end encryption.</p></div>
+      <div class="card box"><span class="tag">2</span><h3>Latency</h3><p>A snappy experience: no round trip to a server, near-instant results in some cases.</p></div>
+      <div class="card box"><span class="tag">3</span><h3>Cost &amp; access</h3><p>The device does part of the work: fewer inference costs, AI features for more users.</p></div>
+      <div class="card box"><span class="tag">4</span><h3>Offline</h3><p>Features keep working with no connection, or a spotty one.</p></div>
+    </div>
+    <div class="caption">Same feature, <span class="underline-pink">no server in the loop</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

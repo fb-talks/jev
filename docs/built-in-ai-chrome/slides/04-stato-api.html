@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · The APIs, and where they are</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "4. Le API, una per una" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The API status table of the page (last updated September 2025, table with Chrome 148 rows), web and extensions.
+  Source: https://developer.chrome.com/docs/ai/built-in-apis (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .tbl { position: absolute; left: 80px; right: 80px; top: 200px; padding: 28px 30px 16px; }
+  .tbl td { padding: 13px 24px; }
+  .notes { position: absolute; left: 80px; right: 80px; top: 870px; display: flex; gap: 40px; font-size: 24px; color: #4a5263; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>04 · Built-in APIs</small>The APIs, and where they are</div>
+    <div class="source">developer.chrome.com/docs/ai/built-in-apis</div>
+    <div class="card tbl"><table>
+      <tr><th>API</th><th>What it does</th><th>Web</th><th>Extensions</th></tr>
+      <tr><td>Translator</td><td>Translates text on request</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr><td>Language Detector</td><td>Detects the language of a text</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr class="hl"><td>Summarizer</td><td>Condenses long content</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr><td>Writer</td><td>Writes new content for a task</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
+      <tr><td>Rewriter</td><td>Revises and restructures text</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
+      <tr><td>Prompt<small>sampling parameters: origin trial on the web, Chrome 148 in extensions</small></td><td>Natural-language requests to the model</td><td><span class="st st--ok">Chrome 148</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr><td>Proofreader</td><td>Interactive proofreading</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
+    </table></div>
+    <div class="notes"><span><b>TypeScript:</b> <code>@types/dom-chromium-ai</code></span><span><b>Early Preview Program:</b> not needed for stable APIs and origin trials</span></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05b · The options of create()</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "5. Summarizer API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  The create() options and their values (defaults marked), and the rule that they cannot change after creation.
+  Source: https://developer.chrome.com/docs/ai/summarizer-api (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .code { position: absolute; left: 80px; top: 210px; width: 760px; }
+  .tbl { position: absolute; left: 890px; right: 80px; top: 210px; padding: 24px 26px 10px; }
+  .tbl td { padding: 14px 20px; font-size: 24px; }
+  .tbl td:first-child { font-family: var(--mono); font-weight: 500; font-size: 23px; }
+  .tbl b { color: var(--pink); }
+  .caption { top: 860px; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>05b · Summarizer API</small>The options of create()</div>
+    <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
+    <pre class="code"><span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create({
+  sharedContext:
+    <span class="k">'This is a scientific article'</span>,
+  type: <span class="k">'key-points'</span>,
+  format: <span class="k">'markdown'</span>,
+  length: <span class="k">'short'</span>,
+  preference: <span class="k">'auto'</span>,
+});</pre>
+    <div class="card tbl"><table>
+      <tr><th>Option</th><th>Values (<b>default</b>)</th></tr>
+      <tr><td>sharedContext</td><td>Text that helps every summary of this summarizer</td></tr>
+      <tr><td>type</td><td><b>key-points</b> · tldr · teaser · headline</td></tr>
+      <tr><td>format</td><td><b>markdown</b> · plain-text</td></tr>
+      <tr><td>length</td><td><b>short</b> · medium · long (depends on the type)</td></tr>
+      <tr><td>preference</td><td><b>auto</b> · speed · capability</td></tr>
+    </table></div>
+    <div class="caption">Options are fixed: to change one, <span class="underline-pink">create a new summarizer</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

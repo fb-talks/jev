@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02c · Hybrid AI: client and server</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "2. Cos'è la built-in AI" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
+  everything is on screen from the start (class "static", styles in _shared/anim.css).
+  Client-side and server-side together: the three reasons the overview gives, and Firebase AI Logic as the hybrid option.
+  Source: https://developer.chrome.com/docs/ai/built-in/overview (read November 2026).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  .top { top: 220px; }
+  .why { top: 520px; }
+  .why .box h3 { font-size: 40px; }
+  .caption { top: 880px; font-family: var(--sans); font-size: 28px; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="frame static">
+  <div class="stage">
+    <div class="kicker"><small>02c · Built-in AI</small>Hybrid AI: client and server</div>
+    <div class="source">developer.chrome.com/docs/ai/built-in/overview</div>
+    <div class="grid grid--2 top">
+      <div class="card box box--pink"><span class="tag">On the device</span><h3>Built-in AI</h3><p>Private, fast, offline, no serving costs.</p></div>
+      <div class="card box box--grey"><span class="tag">On the server</span><h3>Cloud models</h3><p>Large models, a wider range of platforms and devices.</p></div>
+    </div>
+    <div class="grid grid--3 why">
+      <div class="card box"><span class="tag">Complexity</span><h3>Hard cases go to the server</h3><p>Simple tasks on the device, complex ones server-side.</p></div>
+      <div class="card box"><span class="tag">Resiliency</span><h3>Offline? Use the device</h3><p>Server by default, on-device when the connection drops.</p></div>
+      <div class="card box"><span class="tag">Graceful fallback</span><h3>Not every device can</h3><p>Some models may be unavailable, older devices may not meet the requirements.</p></div>
+    </div>
+    <div class="caption">A ready-made hybrid setup: <b>Firebase AI Logic</b>, on-device when possible, cloud otherwise.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>
