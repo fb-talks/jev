@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Speaker</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Speaker slide, right after the cover (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md, "01 · Speaker").
+  The photo inside a hand-drawn pink circle, "Hi, I'm" with an arrow to it; on the right the name written by hand,
+  then the job and a few skills. Same strokes as the speakers slide of the decision-models deck, one speaker only.
+  Photo: _shared/img/speaker.jpg (square, at least 400×400); if it is missing, the initials show.
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  :root { --loop: 10s; }
+
+  .stage { position: absolute; inset: 0; animation-name: stage; }
+
+  /* ---------- The photo ---------- */
+  .photo { position: absolute; left: 370px; top: 290px; width: 380px; height: 380px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-family: var(--hand); font-size: 130px; color: #fff; background: linear-gradient(135deg, #ff7ad9, var(--pink)); transform: scale(0); animation-name: photo; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Hand-drawn circle and arrow (SVG, drawn with the dash offset) ---------- */
+  /* :where keeps the weight at one element but stops these rules at the slide: the panel icons are svg too */
+  :where(.stage) svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+  :where(.stage) svg path { fill: none; stroke: var(--pink); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .ring { stroke-width: 9; animation-name: ring; }
+  .ring2 { stroke-width: 4; opacity: .55; animation-name: ring2; }
+  .arrow { stroke-width: 6; animation-name: arrow; }
+
+  .hi { position: absolute; left: 110px; top: 150px; font-family: var(--hand); font-size: 56px; color: var(--pink); opacity: 0; animation-name: hi; }
+
+  /* ---------- Name, written by hand: the pen draws the outline, a soft edge uncovers it left to right, then the ink fills it ---------- */
+  .name { position: absolute; left: 930px; top: 300px; width: 860px; height: 160px; overflow: visible;
+    -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 58%); mask-image: linear-gradient(90deg, #000 42%, transparent 58%);
+    -webkit-mask-size: 240% 100%; mask-size: 240% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0; animation-name: wipe; animation-timing-function: cubic-bezier(.45,.05,.55,.95); }
+  .name text { font-family: var(--hand); font-size: 120px; fill: var(--ink); fill-opacity: 0; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 900; stroke-dashoffset: 900; animation-name: pen, ink; animation-timing-function: ease-in-out, ease-out; }
+
+  /* ---------- Job and skills ---------- */
+  .job { position: absolute; left: 940px; top: 485px; font-family: var(--hand); font-size: 46px; line-height: 1.25; opacity: 0; animation-name: job; }
+  .job span { color: var(--pink); }
+  .skills { position: absolute; left: 940px; top: 640px; width: 820px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .skills .chip { font-size: 24px; border-color: var(--pink); opacity: 0; }
+  .k1 { animation-name: k1; } .k2 { animation-name: k2; } .k3 { animation-name: k3; } .k4 { animation-name: k4; }
+
+  /* ---------- Timeline (10s loop) ----------
+     0–4%    scene in             4–10%  the photo pops
+     10–28%  the circle is drawn (second pass 20–34%)
+     30–36%  "Hi, I'm"            34–46% its arrow is drawn
+     40–58%  the name is written (outline + left-to-right reveal), ink 50–60%
+     60–66%  job
+     68–80%  skills, one every 3%
+     94%     final frame (playback stops here)        96–100% fade out */
+  @keyframes stage { 0% { opacity: 0 } 4%, 96% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes photo { 0%, 4% { transform: scale(0) } 8% { transform: scale(1.08) } 10%, 100% { transform: scale(1) } }
+  @keyframes ring { 0%, 10% { stroke-dashoffset: 1 } 28%, 100% { stroke-dashoffset: 0 } }
+  @keyframes ring2 { 0%, 20% { stroke-dashoffset: 1 } 34%, 100% { stroke-dashoffset: 0 } }
+  @keyframes hi { 0%, 30% { opacity: 0; transform: rotate(-6deg) scale(.8) } 36%, 100% { opacity: 1; transform: rotate(-6deg) } }
+  @keyframes arrow { 0%, 34% { stroke-dashoffset: 1 } 46%, 100% { stroke-dashoffset: 0 } }
+  @keyframes wipe { 0%, 40% { -webkit-mask-position: 100% 0; mask-position: 100% 0 } 56%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0 } }
+  @keyframes pen { 0%, 40% { stroke-dashoffset: 900 } 58%, 100% { stroke-dashoffset: 0 } }
+  @keyframes ink { 0%, 50% { fill-opacity: 0; stroke-width: 3 } 60%, 100% { fill-opacity: 1; stroke-width: 0 } }
+  @keyframes job { 0%, 60% { opacity: 0; transform: translateY(14px) } 66%, 100% { opacity: 1; transform: none } }
+  @keyframes k1 { 0%, 68% { opacity: 0; transform: translateY(12px) scale(.9) } 71%, 100% { opacity: 1; transform: none } }
+  @keyframes k2 { 0%, 71% { opacity: 0; transform: translateY(12px) scale(.9) } 74%, 100% { opacity: 1; transform: none } }
+  @keyframes k3 { 0%, 74% { opacity: 0; transform: translateY(12px) scale(.9) } 77%, 100% { opacity: 1; transform: none } }
+  @keyframes k4 { 0%, 77% { opacity: 0; transform: translateY(12px) scale(.9) } 80%, 100% { opacity: 1; transform: none } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="stage">
+    <!-- Initials under the photo, shown if the image file is missing -->
+    <div class="photo">FB<img src="_shared/img/speaker.jpg" alt="" onerror="this.remove()"></div>
+
+    <!-- the circle around the photo (center 560,480), drawn twice like a pen, and the arrow from "Hi, I'm" -->
+    <svg viewBox="0 0 1920 1080">
+      <g transform="translate(0 60)">
+        <path class="ring" pathLength="1" d="M 640 208 C 765 240, 792 372, 770 456 C 748 560, 652 640, 546 636 C 430 632, 342 548, 342 428 C 342 306, 432 208, 560 202 C 614 200, 656 214, 694 236"/>
+        <path class="ring2" pathLength="1" d="M 470 220 C 560 186, 700 200, 752 300 C 800 392, 784 520, 700 590 C 610 664, 470 660, 400 580 C 330 500, 336 360, 410 270"/>
+        <path class="arrow" pathLength="1" d="M 210 180 C 230 250, 280 290, 372 300 M 372 300 L 336 280 M 372 300 L 342 326"/>
+      </g>
+    </svg>
+    <div class="hi">Hi, I'm</div>
+
+    <svg class="name" viewBox="0 0 860 160"><text x="0" y="120">Fabio Biondi</text></svg>
+
+    <div class="job"><span>Google Developer Expert</span><br>Freelance</div>
+    <div class="skills"><span class="chip k1">Web &amp; AI</span><span class="chip k2">Speaker</span><span class="chip k3">Developer</span><span class="chip k4">Instructor</span></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

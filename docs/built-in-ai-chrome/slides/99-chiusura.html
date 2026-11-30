@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>99 · Thank you</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Last slide of the talk (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md, "99 · Chiusura").
+  "Thank you!" written by hand, "Questions?" under it, then the speaker: photo, name, job, and the talk title as a reminder.
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  :root { --loop: 8s; }
+
+  .stage { position: absolute; inset: 0; animation-name: stage; }
+
+  /* ---------- "Thank you!", written by hand: outline drawn while a soft edge uncovers it, then the ink fills it ---------- */
+  .thanks { position: absolute; left: 360px; top: 150px; width: 1200px; height: 320px; overflow: visible;
+    -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 58%); mask-image: linear-gradient(90deg, #000 42%, transparent 58%);
+    -webkit-mask-size: 240% 100%; mask-size: 240% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation-name: wipe; animation-timing-function: cubic-bezier(.45,.05,.55,.95); }
+  .thanks text { font-family: var(--hand); font-size: 190px; fill: var(--ink); fill-opacity: 0; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 2400; stroke-dashoffset: 2400; animation-name: pen, ink; animation-timing-function: ease-in-out, ease-out; }
+
+  .questions { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-family: var(--hand); font-size: 80px; opacity: 0; animation-name: questions; }
+
+  /* ---------- The speaker ---------- */
+  .who { position: absolute; left: 0; right: 0; top: 680px; display: flex; justify-content: center; align-items: center; gap: 36px; opacity: 0; animation-name: who; }
+  .photo { position: relative; width: 170px; height: 170px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-family: var(--hand); font-size: 64px; color: #fff; background: linear-gradient(135deg, #ff7ad9, var(--pink)); box-shadow: 0 0 0 6px #fff, 0 0 0 10px var(--pink); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .who b { display: block; font-family: var(--hand); font-size: 60px; font-weight: 400; line-height: 1.1; }
+  .who span { display: block; margin-top: 8px; font-size: 26px; font-weight: 600; color: #8a93a6; }
+  .who span em { font-style: normal; color: var(--pink); }
+
+  .talk { position: absolute; left: 0; right: 0; top: 920px; text-align: center; font-size: 24px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0; animation-name: talk; }
+  .talk span { opacity: .45; }
+
+  /* ---------- Timeline (8s loop) ----------
+     0–4%    scene in        4–26%  "Thank you!" is written: outline drawn while it is uncovered left to right
+     18–30%  the ink fills the letters
+     32–40%  "Questions?" with the pink underline
+     46–54%  the speaker: photo, name, job
+     60–66%  the talk title
+     94%     final frame (playback stops here)        96–100% fade out */
+  @keyframes stage { 0% { opacity: 0 } 4%, 96% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes wipe { 0%, 4% { -webkit-mask-position: 100% 0; mask-position: 100% 0 } 26%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0 } }
+  @keyframes pen { 0%, 4% { stroke-dashoffset: 2400 } 28%, 100% { stroke-dashoffset: 0 } }
+  @keyframes ink { 0%, 18% { fill-opacity: 0; stroke-width: 5 } 30%, 100% { fill-opacity: 1; stroke-width: 0 } }
+  @keyframes questions { 0%, 32% { opacity: 0; transform: translateY(16px) } 40%, 100% { opacity: 1; transform: none } }
+  @keyframes who { 0%, 46% { opacity: 0; transform: translateY(16px) } 54%, 100% { opacity: 1; transform: none } }
+  @keyframes talk { 0%, 60% { opacity: 0 } 66%, 100% { opacity: 1 } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="stage">
+    <svg class="thanks" viewBox="0 0 1200 320"><text x="600" y="230" text-anchor="middle">Thank you!</text></svg>
+
+    <div class="questions"><span class="underline-pink">Questions?</span></div>
+
+    <div class="who">
+      <div class="photo">FB<img src="_shared/img/speaker.jpg" alt="" onerror="this.remove()"></div>
+      <div><b>Fabio Biondi</b><span><em>Google Developer Expert</em> · Freelance</span></div>
+    </div>
+
+    <div class="talk">Built-in AI in Chrome <span>· Gemini Nano, on-device</span></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>
