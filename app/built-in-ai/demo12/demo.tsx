@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getProofreader, type DownloadProgressEvent, type ProofreadResult, type Proofreader } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
 
 const samples = [
   "I seen him yesterday at the store, and he bought two loafs of bread.",
@@ -29,6 +29,12 @@ function Highlighted({ input, result }: { input: string; result: ProofreadResult
 
 // Create the proofreader on a click (its model may need a download), then proofread the text.
 export default function Demo({ code }: { code: React.ReactNode }) {
+  // the API is in developer trial: without its flag (or the origin trial) it is not there
+  const [supported, setSupported] = useState<boolean>();
+  useEffect(() => {
+    const ok = Boolean(getProofreader());
+    queueMicrotask(() => setSupported(ok));
+  }, []);
   const [text, setText] = useState(samples[0]);
   const [checked, setChecked] = useState("");
   const [result, setResult] = useState<ProofreadResult>();
@@ -68,6 +74,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       <DemoHeader title="Demo 12 · Proofreader" text="Write with some mistakes: the errors are highlighted (hover for the correction) and the corrected text is ready to replace yours." />
 
       {code}
+
+      {supported === false && <NotSupported api="Proofreader" flag="proofreader-api" />}
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">

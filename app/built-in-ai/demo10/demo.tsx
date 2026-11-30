@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { englishWriting, getWriter, readStream, type WriterOptions } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
 
 type Options = Required<Pick<WriterOptions, "tone" | "format" | "length">>;
 
@@ -20,6 +20,12 @@ const tasks = [
 
 // The task says what to write, the context gives the facts; tone, format and length are fixed at create().
 export default function Demo({ code }: { code: React.ReactNode }) {
+  // the API is in developer trial: without its flag (or the origin trial) it is not there
+  const [supported, setSupported] = useState<boolean>();
+  useEffect(() => {
+    const ok = Boolean(getWriter());
+    queueMicrotask(() => setSupported(ok));
+  }, []);
   const [options, setOptions] = useState<Options>({ tone: "formal", format: "plain-text", length: "short" });
   const [task, setTask] = useState(tasks[0].task);
   const [context, setContext] = useState(tasks[0].context);
@@ -56,6 +62,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
 
       {code}
 
+      {supported === false && <NotSupported api="Writer" flag="writer-api" />}
+
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
           {tasks.map((t) => (
@@ -65,11 +73,11 @@ export default function Demo({ code }: { code: React.ReactNode }) {
           ))}
         </div>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-mono text-zinc-500">task: what to write</span>
+          <span className="font-mono text-zinc-500">task: what to write · 1st argument of writeStreaming()</span>
           <textarea value={task} onChange={(e) => setTask(e.target.value)} rows={2} className={field} />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-mono text-zinc-500">context: the facts for this text</span>
+          <span className="font-mono text-zinc-500">context: the facts for this text · {"{ context }"}, 2nd argument</span>
           <input value={context} onChange={(e) => setContext(e.target.value)} className={field} />
         </label>
         <div className="grid gap-3 sm:grid-cols-3">

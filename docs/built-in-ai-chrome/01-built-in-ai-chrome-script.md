@@ -412,10 +412,10 @@ Fonti: [Writer API](https://developer.chrome.com/docs/ai/writer-api) e [Rewriter
 
 🎙️ **VOCE**:
 > Una cosa importante sullo stato. Le pagine dicono che Writer e Rewriter sono in "developer trial": per usarli in locale bisognerebbe attivare i flag, e in produzione c'è un origin trial da Chrome 137 a 148.
-> Ma su Chrome 158, a novembre 2026, rispondono "available" su una normale pagina web, senza nessun flag. La lezione: le tabelle di stato invecchiano in fretta, controllate sempre con `'Writer' in self`.
+> E su Chrome 158, a novembre 2026, è ancora così: in un profilo pulito `Writer` e `Rewriter` non ci sono. Bisogna attivare i flag, o iscrivere il sito all'origin trial. Per questo controllate sempre con `'Writer' in self`, e prevedete un'alternativa.
 > Per il resto, lo schema è quello che conosciamo: la versione in streaming, `writeStreaming()` e `rewriteStreaming()`, un `AbortController` per fermare e `destroy()` per liberare la memoria. E negli iframe serve `allow="writer"` o `allow="rewriter"`.
 
-✂️ Verificato su Chrome 158: Writer e Rewriter "available" senza flag; in `chrome://flags` non ci sono più flag "Gemini Nano".
+✂️ Verificato su Chrome 158 (novembre 2026): in un profilo pulito (`npm run chrome:zero`) Writer, Rewriter e Proofreader non ci sono; servono `chrome://flags/#writer-api`, `#rewriter-api`, `#proofreader-api` su Enabled. Nel Chrome principale funzionavano perché quei flag erano già attivi. Da verificare nel profilo pulito anche la Prompt API, che secondo la pagina è stabile sul web da Chrome 148.
 
 ---
 
@@ -430,7 +430,7 @@ Fonte: [Proofreader API](https://developer.chrome.com/docs/ai/proofreader-api) (
 🎙️ **VOCE**:
 > Ultima API: il **Proofreader**. Corregge grammatica, ortografia e punteggiatura, prima che l'utente prema "invia": un messaggio in un forum, un commento, un'email, o degli appunti mentre li scriviamo.
 > L'idea prevede tre funzioni: la correzione, un'etichetta con il tipo di errore, e una spiegazione. Per ora però le etichette e le spiegazioni non sono supportate: abbiamo la correzione.
-> Anche qui la pagina parla di developer trial e di un origin trial da Chrome 141 a 145. Su Chrome 158 c'è senza flag; al primo uso scarica un suo modello, a parte.
+> Anche qui siamo in developer trial: per provarlo in locale si attiva il flag `proofreader-api`, in produzione c'è l'origin trial. Al primo uso scarica un suo modello, a parte.
 
 ### 09a · proofread() e le correzioni
 

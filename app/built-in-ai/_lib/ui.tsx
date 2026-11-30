@@ -24,12 +24,20 @@ export function AvailabilityStates({ value }: { value?: Availability | "missing"
   );
 }
 
-// Shown when the browser has no such API (another browser, or Chrome without the requirements)
-export function NotSupported({ api }: { api: string }) {
+// Shown when the browser has no such API (another browser, or Chrome without the requirements).
+// flag: for the APIs still in developer trial (Writer, Rewriter, Proofreader), the chrome://flags entry that turns them on
+export function NotSupported({ api, flag }: { api: string; flag?: string }) {
   return (
     <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
-      <code>{api}</code> is not in this browser: it needs Chrome 138 or later on a desktop that meets the requirements
-      (22 GB free, a GPU with more than 4 GB of VRAM or 16 GB of RAM).
+      <code>{api}</code> is not in this browser.{" "}
+      {flag ? (
+        <>
+          It is in developer trial: open <code>chrome://flags/#{flag}</code>, set it to <b>Enabled</b> and relaunch Chrome
+          (or register the site for the origin trial).
+        </>
+      ) : (
+        <>It needs Chrome 138 or later on a desktop that meets the requirements (22 GB free, a GPU with more than 4 GB of VRAM or 16 GB of RAM).</>
+      )}
     </p>
   );
 }

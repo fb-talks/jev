@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { englishWriting, getRewriter, readStream, type RewriterOptions } from "../_lib/ai";
-import { DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, SourceText, box, button, errorText } from "../_lib/ui";
 
 type Options = Required<Pick<RewriterOptions, "tone" | "length" | "format">>;
 
@@ -22,6 +22,12 @@ type Result = { options: Options; text: string; ms?: number };
 
 // One text, many rewrites: every run is a new rewriter, because the options are fixed at create().
 export default function Demo({ code }: { code: React.ReactNode }) {
+  // the API is in developer trial: without its flag (or the origin trial) it is not there
+  const [supported, setSupported] = useState<boolean>();
+  useEffect(() => {
+    const ok = Boolean(getRewriter());
+    queueMicrotask(() => setSupported(ok));
+  }, []);
   const [text, setText] = useState(samples[0]);
   const [context, setContext] = useState("A message to a software vendor support team.");
   const [options, setOptions] = useState<Options>({ tone: "more-formal", length: "as-is", format: "plain-text" });
@@ -59,6 +65,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
 
       {code}
 
+      {supported === false && <NotSupported api="Rewriter" flag="rewriter-api" />}
+
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
           {samples.map((s) => (
@@ -67,9 +75,12 @@ export default function Demo({ code }: { code: React.ReactNode }) {
             </button>
           ))}
         </div>
-        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={field} />
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-mono text-zinc-500">context</span>
+          <span className="font-mono text-zinc-500">message: the text to rewrite · 1st argument of rewriteStreaming()</span>
+          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={field} />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-mono text-zinc-500">context: what the text is for · {"{ context }"}, 2nd argument</span>
           <input value={context} onChange={(e) => setContext(e.target.value)} className={field} />
         </label>
         <div className="grid gap-3 sm:grid-cols-3">

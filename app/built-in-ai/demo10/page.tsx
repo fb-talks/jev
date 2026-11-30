@@ -9,13 +9,18 @@ export default function Page() {
 const snippets: Snippet[] = [
   {
     title: "A writer for a tone, a format and a length",
-    code: `const writer = await Writer.create({
+    code: `// the two fields of the page
+const task = 'An inquiry to my bank about how to enable wire transfers on my account.';
+const context = "I'm a longstanding customer.";
+
+// the three selects: fixed at create()
+const writer = await Writer.create({
   tone: 'formal',        // formal | neutral | casual
   format: 'plain-text',  // markdown | plain-text
   length: 'short',       // short | medium | long
-  sharedContext: 'Emails written by the customers of an online shop.',
 });
 
+// task = what to write, context = the facts for this text
 for await (const chunk of writer.writeStreaming(task, { context })) {
   output.append(chunk);
 }`,

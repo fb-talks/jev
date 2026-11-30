@@ -9,14 +9,20 @@ export default function Page() {
 const snippets: Snippet[] = [
   {
     title: "The same text, revised",
-    code: `const rewriter = await Rewriter.create({
+    code: `// the two fields of the page
+const message = "hey, the app keeps crashing when i upload pics. fix it asap pls!!";
+const context = 'A message to a software vendor support team.';
+
+// the three selects: fixed at create()
+const rewriter = await Rewriter.create({
   tone: 'more-formal',  // more-formal | as-is | more-casual
   length: 'as-is',      // shorter | as-is | longer
   format: 'plain-text', // as-is | markdown | plain-text
 });
 
-const polite = await rewriter.rewrite(message, {
-  context: 'A message to a software vendor support team.',
-});`,
+// message = the text to rewrite, context = what it is for
+for await (const chunk of rewriter.rewriteStreaming(message, { context })) {
+  output.append(chunk);
+}`,
   },
 ];
