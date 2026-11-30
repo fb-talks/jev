@@ -17,6 +17,14 @@ export const groups = [
       { href: "/built-in-ai/demo6", title: "Demo 6 · Languages", text: "expectedInputLanguages and outputLanguage: availability() for each combination, Italian included (not supported). Slide 05e." },
     ],
   },
+  {
+    title: "Translator and Language Detector",
+    demos: [
+      { href: "/built-in-ai/demo7", title: "Demo 7 · Translator", text: "Pick a language pair: availability(), the language pack download, translate() and translateStreaming(). Slides 06a and 06b." },
+      { href: "/built-in-ai/demo8", title: "Demo 8 · Language Detector", text: "Type a text and see the ranked list of languages with their confidence; short texts are less sure. Slide 07a." },
+      { href: "/built-in-ai/demo9", title: "Demo 9 · Detect, then translate", text: "Messages in any language, detected and translated into Italian, with a confidence threshold. Slide 07b." },
+    ],
+  },
 ];
 
 // all the demos in a row, with the title of their section

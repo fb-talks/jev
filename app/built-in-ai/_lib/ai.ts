@@ -55,3 +55,54 @@ This changes the trade-offs of adding AI to a web app. Sensitive text, like a pr
 There are limits too. The models are small compared to the ones running in data centers, so they handle focused tasks better than open-ended reasoning. They need a desktop computer with enough storage and memory, and the first download is large. That is why Chrome exposes task APIs, such as the Summarizer, the Translator and the Writer, each built around one job and tuned for it.
 
 For many features, a hybrid approach works best: use the on-device model when it is available, and fall back to a server model when it is not.`;
+
+// ---------- Translator and Language Detector (expert models, Chrome desktop) ----------
+
+export interface Translator {
+  translate(input: string): Promise<string>;
+  translateStreaming(input: string): ReadableStream<string>;
+  destroy?(): void;
+}
+
+interface TranslatorConstructor {
+  availability(options: { sourceLanguage: string; targetLanguage: string }): Promise<Availability>;
+  create(options: { sourceLanguage: string; targetLanguage: string; monitor?: (m: DownloadMonitor) => void }): Promise<Translator>;
+}
+
+export type Detection = { detectedLanguage: string; confidence: number };
+
+export interface LanguageDetector {
+  detect(input: string): Promise<Detection[]>;
+  destroy?(): void;
+}
+
+interface LanguageDetectorConstructor {
+  availability(): Promise<Availability>;
+  create(options?: { monitor?: (m: DownloadMonitor) => void }): Promise<LanguageDetector>;
+}
+
+export const getTranslator = () => global()?.Translator as TranslatorConstructor | undefined;
+export const getLanguageDetector = () => global()?.LanguageDetector as LanguageDetectorConstructor | undefined;
+
+// The languages the Translator page lists for Chrome (subject to change): BCP 47 codes
+export const translatorLanguages = ["ar", "bg", "bn", "cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "lt", "mr", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "ta", "te", "th", "tr", "uk", "vi", "zh", "zh-Hant"];
+
+// The name of a language code, in English, from the browser (Intl): "it" → "Italian"
+export const languageName = (code: string) => {
+  try {
+    return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+};
+
+// Reads a streaming answer (summarizeStreaming, translateStreaming) and calls onText with the text so far.
+// Each chunk is the new text; if a Chrome build sends the whole text so far instead, it is taken as is.
+export async function readStream(stream: ReadableStream<string>, onText: (text: string) => void) {
+  let text = "";
+  for await (const chunk of stream as unknown as AsyncIterable<string>) {
+    text = text && chunk.startsWith(text) ? chunk : text + chunk;
+    onText(text);
+  }
+  return text;
+}
