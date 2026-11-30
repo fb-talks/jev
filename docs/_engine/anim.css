@@ -180,7 +180,9 @@ html:not(.notes-right) .notes-head { padding-left: max(12px, calc((100% - 1336px
 .notes-right .notes-body { padding: 4px 24px 32px; }
 
 /* Step indicator (slides with stops): one square per step, pink = on screen, grey = still to come */
-.anim-steps { position: fixed; right: calc(28px + var(--notes-w, 0px)); bottom: calc(66px + var(--notes-h, 0px)); z-index: 50; display: flex; gap: 6px; pointer-events: none; }
+.anim-steps { display: flex; align-items: center; gap: 6px; height: 28px; pointer-events: none; }
+.anim-steps:empty { display: none; }
+.dock.dock-right { align-items: center; }
 .anim-steps i { width: 12px; height: 12px; border-radius: 3px; background: #cfd6e3; }
 .anim-steps i.done { background: var(--pink); }
 
@@ -459,7 +461,6 @@ html:not(.notes-right) .notes-head { padding-left: max(12px, calc((100% - 1336px
   .dock { left: 8px; bottom: calc(8px + var(--notes-h, 0px)); gap: 4px; }
   .dock.dock-right { left: auto; right: 8px; }
   .dock button { padding: 4px 8px; font-size: 11px; background: rgba(255,255,255,.7); }
-  .anim-steps { right: 10px; bottom: calc(40px + var(--notes-h, 0px)); }
 }
 
 /* Color button: the current color; it opens the palette beside the toolbar */

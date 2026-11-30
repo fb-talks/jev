@@ -1189,7 +1189,8 @@ if (!still) {
 const steps = document.createElement("div");
 steps.className = "anim-steps";
 steps.setAttribute("aria-hidden", "true");
-document.body.append(steps);
+// Bottom right, in the same row as the slide number on the left (before the Notes button, when it shows)
+dockRight.prepend(steps);
 let stepsShown = "";
 const showSteps = (t) => {
   // A step starts when → takes the slide past its stop: waiting at a stop is still the step before (in an opening
