@@ -62,7 +62,7 @@ Legenda:
 
 🎬 **ANIMAZIONE**: [`slides/01b-speaker.html`](./slides/01b-speaker.html). Le due foto dentro cerchi disegnati a mano (rosa a sinistra, blu a destra), una "&" in mezzo, i nomi con una freccia a mano verso ogni cerchio, poi ruolo e competenze sotto le foto. Dura 12 s.
 
-✂️ 🚧 Segnaposto da completare: nomi, ruoli, competenze, e le foto in `slides/_shared/img/speaker-left.jpg` e `speaker-right.jpg` (quadrate, almeno 400×400). Finché mancano, nei cerchi compaiono le iniziali.
+✂️ Foto in `slides/_shared/img/speaker-left.jpg` (Zelda) e `speaker-right.jpg` (Fabio), quadrate, almeno 400×400; se una manca, nel cerchio compaiono le iniziali.
 
 🎙️ **VOCE**:
 > _da scrivere: chi siamo, in due frasi_
@@ -843,7 +843,7 @@ Le sette demo del gruppo `/2-jev-and-gemini`: per ognuna il flusso e il codice c
 
 - [ ] Crediti a pagamento attivi su Vercel AI Gateway (altrimenti le demo rispondono 403)
 - [ ] `npm run dev` avviato, tab aperte su `/1-jev/demo1` e `/1-jev/demo3`
-- [ ] Slide speaker (01b): nomi, ruoli, competenze e foto al posto dei segnaposto
+- [x] Slide speaker (01b): nomi, ruoli, competenze e foto al posto dei segnaposto
 - [ ] Prima di pubblicare: verificare la licenza dell'immagine degli oggetti di casa (09c, demo immagini)
 - [ ] Bonus immagini: tab aperta su `/3-jev-images/demo1`, ricontrollare "eye" sul cane, "A clock" e "a cat" sugli oggetti, "the white car" sulle auto
 - [ ] Ricontrollare in `/1-jev/demo3` "UGLY!!!" (Reject) e "you absolute muppet, great post 😂" (Needs review)

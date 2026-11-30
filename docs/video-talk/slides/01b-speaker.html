@@ -9,8 +9,8 @@
   Speakers slide, right after the title (docs/video-talk/01-intro-jev-video-script.md, "Apertura").
   Two photos inside hand-drawn circles (pink on the left, blue on the right); a hand-drawn arrow from
   each name to its circle; then the job and a few skills under each photo.
-  PLACEHOLDERS: names, jobs, skills and initials are to be replaced. Photos: _shared/img/speaker-left.jpg
-  and _shared/img/speaker-right.jpg (square, at least 400×400); until they exist the initials show.
+  Photos: _shared/img/speaker-left.jpg and _shared/img/speaker-right.jpg (square, at least 400×400);
+  if one is missing, its initials show.
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
@@ -25,8 +25,9 @@
   .p-right { left: 1170px; background: linear-gradient(135deg, #7cc4ff, var(--blue)); animation-name: pr; }
 
   /* ---------- Hand-drawn circles and arrows (SVG, drawn with the dash offset) ---------- */
-  svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
-  svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  /* :where keeps the old weight (one element) but stops these rules at the slide: the panel icons are svg too */
+  :where(.stage) svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+  :where(.stage) svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
   .ring { stroke-width: 9; }
   .ring2 { stroke-width: 4; opacity: .55; }
   .arrow { stroke-width: 6; }
@@ -50,12 +51,12 @@
   .amp { position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-family: var(--hand); font-size: 110px; opacity: 0; animation-name: amp; }
 
   /* ---------- Job and skills, under each photo ---------- */
-  .who { position: absolute; top: 690px; width: 700px; text-align: center; }
-  .w-left { left: 210px; } .w-right { left: 1010px; }
-  .job { font-family: var(--hand); font-size: 44px; opacity: 0; }
+  .who { position: absolute; top: 690px; width: 800px; text-align: center; }
+  .w-left { left: 160px; } .w-right { left: 960px; }
+  .job { font-family: var(--hand); font-size: 40px; line-height: 1.2; opacity: 0; }
   .w-left .job { animation-name: jobL; } .w-right .job { animation-name: jobR; }
   .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
-  .skills .chip { font-size: 24px; opacity: 0; }
+  .skills .chip { font-size: 22px; opacity: 0; }
   .w-left .chip { border-color: var(--pink); }
   .w-right .chip { border-color: var(--blue); }
   .k1 { animation-name: k1; } .k2 { animation-name: k2; } .k3 { animation-name: k3; } .k4 { animation-name: k4; }
@@ -101,7 +102,7 @@
 <body>
 <div class="frame">
   <div class="stage">
-    <!-- PLACEHOLDER: initials under the photo, shown until the image file exists -->
+    <!-- Initials under the photo, shown if the image file is missing -->
     <div class="photo p-left">ZL<img src="_shared/img/speaker-left.jpg" alt="" onerror="this.remove()"></div>
     <div class="photo p-right">FB<img src="_shared/img/speaker-right.jpg" alt="" onerror="this.remove()"></div>
 
@@ -120,20 +121,20 @@
       </g>
     </svg>
 
-    <!-- PLACEHOLDER: names -->
+    <!-- Names -->
     <svg class="name n-left" viewBox="0 0 800 110"><text x="0" y="78">Zelda Ailine Luconi</text></svg>
     <svg class="name n-right" viewBox="0 0 800 110"><text x="0" y="78">Fabio Biondi</text></svg>
 
     <div class="amp">&amp;</div>
 
-    <!-- PLACEHOLDER: jobs and skills -->
+    <!-- Jobs and skills -->
     <div class="who w-left">
-      <div class="job">Job title · Company</div>
-      <div class="skills"><span class="chip k1">Skill one</span><span class="chip k3">Skill two</span><span class="chip k5">Skill three</span><span class="chip k7">Skill four</span></div>
+      <div class="job">Senior Cloud Architect &amp; Data Engineer<br>@ Datwave</div>
+      <div class="skills"><span class="chip k1">Tech Speaker</span><span class="chip k3">Deep and Machine Learning</span><span class="chip k5">Google Cloud</span></div>
     </div>
     <div class="who w-right">
-      <div class="job">Job title · Company</div>
-      <div class="skills"><span class="chip k2">Skill one</span><span class="chip k4">Skill two</span><span class="chip k6">Skill three</span><span class="chip k8">Skill four</span></div>
+      <div class="job">Google Expert<br>Freelance</div>
+      <div class="skills"><span class="chip k2">Web &amp; AI</span><span class="chip k4">Speaker</span><span class="chip k6">Developer</span><span class="chip k8">Instructor</span></div>
     </div>
   </div>
 </div>
