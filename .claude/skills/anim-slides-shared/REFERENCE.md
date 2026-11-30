@@ -60,7 +60,7 @@ Runtime changes go in `docs/_engine/`, never in a deck's `_shared/`. `.github/pa
   The 🎬 line and `---` are not editable. The save is refused (409) if the section changed in the file meanwhile.
   Published decks (no such header) stay read-only.
 - `page.html#t=0.5` freezes the slide at 50% of its timeline (used by `snap.mjs`).
-- Click-through steps (video-talk deck only for now): `<div class="frame" data-stops="0.26,0.5">` makes the slide wait
+- Click-through steps (decision-models deck only for now): `<div class="frame" data-stops="0.26,0.5">` makes the slide wait
   at those fractions of the loop. → / PageDown or Space go on (a click on the slide does nothing: the mouse is for pointing and drawing);
   → while a step plays jumps to its stop. Pick stops at the start of each beat (from the Timeline comment).
   Stops only apply while playing, so `#t=`, `snap.mjs` and `export.mjs` are unaffected.
@@ -132,9 +132,9 @@ its card or is clipped, and that the 94% frame is a complete conclusion. Needs G
 ## Export (video and stills)
 
 ```bash
-npm run slides:export -- docs/video-talk/slides                          # whole deck: video/*.mp4 + png/*@50.png, *@94.png
-npm run slides:export -- docs/video-talk/slides/03e-noul.html --only png --t 0.3,0.6,0.94
-npm run slides:export -- docs/video-talk/slides --only video --fps 60 --hold 3 --scale 2   # 4K, 60 fps
+npm run slides:export -- docs/decision-models/slides                          # whole deck: video/*.mp4 + png/*@50.png, *@94.png
+npm run slides:export -- docs/decision-models/slides/03e-noul.html --only png --t 0.3,0.6,0.94
+npm run slides:export -- docs/decision-models/slides --only video --fps 60 --hold 3 --scale 2   # 4K, 60 fps
 ```
 
 `--t` fractions of the loop for the PNGs (default `0.5,0.94`) · `--fps` (30) · `--hold` seconds on the final

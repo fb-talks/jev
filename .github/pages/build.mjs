@@ -15,7 +15,7 @@ mkdirSync(OUT);
 // The shared engine (anim.js, anim.css, draw.js) that every deck's _shared/anim.js loads, at the same path
 cpSync(join(DOCS, "_engine"), join(OUT, "_engine"), { recursive: true });
 
-// e.g. docs/video-talk/slides/_shared/anim.js → the deck "video-talk/slides"
+// e.g. docs/decision-models/slides/_shared/anim.js → the deck "decision-models/slides"
 const decks = readdirSync(DOCS, { recursive: true })
   .filter((p) => p.endsWith(join("_shared", "anim.js")) && !p.includes("_export"))
   .map((p) => ({ name: dirname(dirname(p)) }))
