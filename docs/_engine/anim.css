@@ -172,6 +172,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #fafbff; }
 .notes-head-save { display: none; height: 30px; padding: 0 14px; }
 .notes-head-preview { display: none; height: 30px; padding: 0 12px; }
 .notes-head-edit { height: 30px; padding: 0 12px; margin-right: auto; }
+.notes-head-demo { height: 30px; padding: 0 12px; display: inline-flex; align-items: center; text-decoration: none; color: var(--pink); }
+.notes-head-demo[hidden] { display: none; }
 .notes.is-editing .notes-head-save, .notes.is-editing .notes-head-preview { display: block; }
 /* Notes at the bottom: the top row as wide as the notes below it (.notes-body: 1400px, 32px padding) */
 html:not(.notes-right) .notes-head { padding-left: max(12px, calc((100% - 1336px) / 2)); padding-right: max(12px, calc((100% - 1336px) / 2)); }
