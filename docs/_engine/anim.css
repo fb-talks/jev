@@ -153,6 +153,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #fafbff; }
 .presenter .notes-head { display: none; }
 .notes-head-save { display: none; height: 30px; padding: 0 14px; }
 .notes-head-preview { display: none; height: 30px; padding: 0 12px; }
+.notes-head-edit { height: 30px; padding: 0 12px; margin-right: auto; }
 .notes.is-editing .notes-head-save, .notes.is-editing .notes-head-preview { display: block; }
 /* Notes at the bottom: the top row as wide as the notes below it (.notes-body: 1400px, 32px padding) */
 html:not(.notes-right) .notes-head { padding-left: max(12px, calc((100% - 1336px) / 2)); padding-right: max(12px, calc((100% - 1336px) / 2)); }
@@ -233,8 +234,8 @@ html:not(.notes-right) .notes-head { padding-left: max(12px, calc((100% - 1336px
   font: 500 13px/1 var(--mono);
 }
 .notes-btn:hover { color: var(--pink); border-color: var(--pink); }
-.notes-edit { float: right; margin-left: 12px; }
 .notes-btn.save { background: var(--pink); border-color: var(--pink); color: #fff; }
+.notes-btn.save:disabled { opacity: .35; cursor: default; color: #fff; }
 .notes-form label { display: block; margin: 0 0 14px; font: 500 12px var(--mono); color: #6b7280; text-transform: uppercase; letter-spacing: .4px; }
 .notes-form textarea {
   display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px 12px; resize: vertical;

@@ -480,7 +480,10 @@ placeWrap.append(placeToggle, placeMenu);
 detailsWrap.append(detailsItem, details);
 const headPreview = Object.assign(document.createElement("button"), { className: "notes-btn notes-head-preview", textContent: "Preview", title: "Back to the notes as you read them while presenting (saves first)" });
 headPreview.addEventListener("click", () => { headPreview.blur(); previewEdit?.(); });
-notes.querySelector(".notes-head").append(headTimeline, headPreview, headSave, detailsWrap, placeWrap, sideToggle, headClose);
+// Edit (dev mode, reading the notes) sits where Preview sits while editing: first on the left
+const headEdit = Object.assign(document.createElement("button"), { className: "notes-btn notes-head-edit", textContent: "Edit", title: "Edit the notes of this slide", hidden: true });
+headEdit.addEventListener("click", () => { headEdit.blur(); editNotes(); });
+notes.querySelector(".notes-head").append(headEdit, headTimeline, headPreview, headSave, detailsWrap, placeWrap, sideToggle, headClose);
 // ⋮ → Export: the same panel as O and the toolbar's gear
 const exportItem = Object.assign(document.createElement("button"), { className: "notes-place-item" });
 exportItem.setAttribute("role", "menuitem");
@@ -665,12 +668,7 @@ const showNotes = () => {
     : parts.map((b, i) => (b.time > 0 && b.time !== parts[i - 1]?.time ? `<div class="notes-stop">→ ${secs(b.time)} s</div>` : "")
       + (blank(b.text) ? "" : `<div class="notes-part" data-step="${stepOf(b.time)}">${render(b.text)}</div>`)).join("");
   stepsShown = "";
-  if (!dev || !section) return;
-  const edit = document.createElement("button");
-  edit.className = "notes-btn notes-edit";
-  edit.textContent = "Edit";
-  edit.addEventListener("click", editNotes);
-  notesBody.prepend(edit);
+  headEdit.hidden = !dev || !section;
 };
 
 const loadNotes = () => fetch(SCRIPT, { cache: "no-store" })
@@ -796,6 +794,7 @@ const back = () => {
 const editNotes = ({ focus = true } = {}) => {
   editing = true;
   notes.classList.add("is-editing");
+  headEdit.hidden = true;
   keepEditing(true);
   const [heading, ...rest] = section.part.split("\n");
   const text = rest.join("\n");
@@ -810,15 +809,15 @@ const editNotes = ({ focus = true } = {}) => {
   timeline.className = "notes-timeline";
   timeline.innerHTML = '<button type="button" class="tl-play" aria-label="Play / pause"></button>'
     + `<div class="tl-track"><input type="range" min="0" max="${maxS}" step="0.1" aria-label="Slide time"><div class="tl-marks"></div></div>`
-    + '<span class="tl-now"></span><button type="button" class="notes-btn add-stop" title="New stop at this point, with an empty spoken part">+ Stop</button>';
+    + '<span class="tl-now"></span><button type="button" class="notes-btn add-stop" title="New marker at this point, with an empty note">+ Marker</button>';
   const slider = timeline.querySelector("input");
   const marks = timeline.querySelector(".tl-marks");
   const nowLabel = timeline.querySelector(".tl-now");
   const list = document.createElement("div");
   const actions = document.createElement("div");
   actions.className = "notes-actions";
-  actions.innerHTML = '<button type="submit" class="notes-btn save">Save</button><button type="button" class="notes-btn cancel">Back to notes</button>'
-    + '<button type="button" class="notes-btn add-quote">+ Spoken</button>'
+  // Save and Preview (back to the notes) are in the panel's top row; here only Add note and the status
+  actions.innerHTML = '<button type="button" class="notes-btn add-quote">Add note</button>'
     + '<span class="notes-status">⌘S save · Esc cancel · drag a marker to move its stop</span>';
   form.append(list, actions);
   // The timeline sits in the panel's top row, between the place buttons and Save / ✕
@@ -872,6 +871,9 @@ const editNotes = ({ focus = true } = {}) => {
   };
   // Spoken parts in time order (stable): they swap places among the slots the section has for them,
   // each slot keeping its separator; the textareas and the marker numbers follow
+  // Save (top of the panel) is on only when the section differs from what was loaded or last saved
+  let baseline = null;
+  const dirty = () => { if (baseline !== null) headSave.disabled = serialize() === baseline; };
   const order = () => {
     const slots = blocks.map((b, i) => (b.kind === "quote" ? i : -1)).filter((i) => i !== -1);
     const seps = slots.map((i) => blocks[i].sep);
@@ -881,6 +883,7 @@ const editNotes = ({ focus = true } = {}) => {
       list.append(b.label);
       b.num.textContent = b.mark.textContent = k + 1;
     });
+    dirty();
   };
   const quote = (value, time, sep) => {
     const label = document.createElement("label");
@@ -983,7 +986,6 @@ const editNotes = ({ focus = true } = {}) => {
   timeline.querySelector(".add-stop").addEventListener("click", () => addQuote(Number(slider.value)));
   actions.querySelector(".add-quote").addEventListener("click", () => addQuote(0));
   const stopEditing = () => { keepEditing(false); leaveEdit = saveEdit = previewEdit = null; loadNotes().then(showNotes); };
-  actions.querySelector(".cancel").addEventListener("click", stopEditing);
   const status = actions.querySelector(".notes-status");
 
   const serialize = () => {
@@ -1028,7 +1030,10 @@ const editNotes = ({ focus = true } = {}) => {
     });
   };
   // Leaving the slide (← / →): unsaved changes are saved first; if that fails, the slide does not change
-  const baseline = serialize();
+  baseline = serialize();
+  headSave.disabled = true;
+  form.addEventListener("input", dirty);
+  form.addEventListener("change", dirty);
   leaveEdit = () => (serialize() === baseline ? Promise.resolve(true) : save());
   saveEdit = save;
   previewEdit = () => leaveEdit().then((ok) => ok && stopEditing());
