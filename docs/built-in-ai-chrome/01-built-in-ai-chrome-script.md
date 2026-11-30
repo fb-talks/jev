@@ -415,7 +415,7 @@ Fonti: [Writer API](https://developer.chrome.com/docs/ai/writer-api) e [Rewriter
 > E su Chrome 158, a novembre 2026, è ancora così: in un profilo pulito `Writer` e `Rewriter` non ci sono. Bisogna attivare i flag, o iscrivere il sito all'origin trial. Per questo controllate sempre con `'Writer' in self`, e prevedete un'alternativa.
 > Per il resto, lo schema è quello che conosciamo: la versione in streaming, `writeStreaming()` e `rewriteStreaming()`, un `AbortController` per fermare e `destroy()` per liberare la memoria. E negli iframe serve `allow="writer"` o `allow="rewriter"`.
 
-✂️ Verificato su Chrome 158 (novembre 2026): in un profilo pulito (`npm run chrome:zero`) Writer, Rewriter e Proofreader non ci sono; servono `chrome://flags/#writer-api`, `#rewriter-api`, `#proofreader-api` su Enabled. Nel Chrome principale funzionavano perché quei flag erano già attivi. Da verificare nel profilo pulito anche la Prompt API, che secondo la pagina è stabile sul web da Chrome 148.
+✂️ Verificato su Chrome 158 (novembre 2026): in un profilo pulito (`npm run chrome:zero`) Writer, Rewriter e Proofreader non ci sono; servono `chrome://flags/#writer-api`, `#rewriter-api`, `#proofreader-api` su Enabled. Nel Chrome principale invece funzionavano: o per un flag attivato in passato, o per una sperimentazione di Chrome (field trial) che le accende per una parte degli utenti, con il flag su "Default". In ogni caso non sono garantite per tutti. Da verificare nel profilo pulito anche la Prompt API, che secondo la pagina è stabile sul web da Chrome 148.
 
 ---
 
