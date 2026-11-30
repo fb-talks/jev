@@ -5,6 +5,39 @@ Demos and talk material about Jev, TypeSafe AI's decision model, alone and toget
 - **Slides:** https://fb-talks.github.io/jev/
 - **Demos:** https://jev-eight-mu.vercel.app/
 
+## Structure: one folder per talk
+
+```
+docs/                          everything that is not code, one folder per talk
+  _engine/                     the slide engine shared by every deck
+  decision-models/             Jev + Gemini Decision API
+    01-intro-jev-video-script.md   script and speaker notes
+    01-intro-jev.md                notes, facts and sources
+    articles/                      blog articles
+    video-course/                  texts of the video course landing page
+    slides/                        animated slides
+  digital-assembly-line/       speaker-notes.md + slides/
+  built-in-ai-chrome/          01-built-in-ai-chrome-script.md + slides/
+app/                           the Next.js demo app (one app, deployed on Vercel)
+  page.tsx, talks.ts           start page: pick a talk
+  dm/                          /dm: demos of the decision-models talk (/dm/1-jev/demo1…)
+  built-in-ai/                 /built-in-ai: demos of the built-in-ai-chrome talk
+  _components/, layout.tsx     shared by every demo
+lib/                           server helpers shared by the demos (keys, Gemini)
+```
+
+A new talk gets its folder in `docs/<talk>/`; if it has demos, they go in `app/<short-name>/` (its URL) and the talk is
+added to `app/talks.ts`. The old addresses of the decision-models demos (`/1-jev/demo1`…) redirect to `/dm/…` (next.config.ts).
+
+## Commands
+
+```bash
+npm run dev             # demos, in development: http://localhost:3100 (talk menu; /dm, /built-in-ai)
+npm run build && npm run start   # demos, production build: http://localhost:3100
+npm run slides          # every deck: http://localhost:3210 (index with a preview of each talk)
+npm run slides:export -- docs/<talk>/slides   # MP4 and PNG of a deck, in docs/<talk>/slides/_export/
+```
+
 ---
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

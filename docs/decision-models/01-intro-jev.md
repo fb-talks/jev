@@ -112,7 +112,7 @@ const { answers } = await client.systemOne({
 answers.offensive.noul; // 0.80: probabilità del "sì"
 ```
 
-Uno state, una domanda, un numero. È la stessa domanda di `/1-jev/demo1` (valore reale a ottobre 2026: 0.79–0.81).
+Uno state, una domanda, un numero. È la stessa domanda di `/dm/1-jev/demo1` (valore reale a ottobre 2026: 0.79–0.81).
 
 ### Esempio: un ticket di supporto
 
@@ -286,7 +286,7 @@ Qui entra la parte specifica di TypeSafe: **solo dati sintetici** (generati arti
   3 Insulti         █████████████████ 86%
 ```
 
-Valori reali (ottobre 2026, domanda di tossicità di `/1-jev/demo3`). Un insulto diretto come "you're ugly" o "SEI BRUTTO" dà **100%** su Insulti: Jev è sicurissimo. "UGLY!!!", senza un destinatario esplicito, lascia un po' di margine ed è l'esempio usato nelle slide.
+Valori reali (ottobre 2026, domanda di tossicità di `/dm/1-jev/demo3`). Un insulto diretto come "you're ugly" o "SEI BRUTTO" dà **100%** su Insulti: Jev è sicurissimo. "UGLY!!!", senza un destinatario esplicito, lascia un po' di margine ed è l'esempio usato nelle slide.
 
 ### E quando sbaglia?
 
@@ -298,7 +298,7 @@ Proprio perché ha imparato dai contesti, va in difficoltà quando il contesto �
 - ironia o dialetto;
 - un insulto "pulito", senza parole offensive.
 
-Esempio reale (ottobre 2026), con la policy di `/1-jev/demo3`:
+Esempio reale (ottobre 2026), con la policy di `/dm/1-jev/demo3`:
 
 | Commento | Polite · Critical · Combative · Insults | Confidenza | Decisione |
 |---|---|---|---|
@@ -395,7 +395,7 @@ La domanda `box` restituisce il rettangolo più piccolo che contiene l'oggetto: 
 
 ## 10. In pratica: Jev + Gemini
 
-Le sette demo del gruppo `/2-jev-and-gemini`, con il flusso e il codice affiancati (versione per il talk del codice in `page.tsx` di ogni demo):
+Le sette demo del gruppo `/dm/2-jev-and-gemini`, con il flusso e il codice affiancati (versione per il talk del codice in `page.tsx` di ogni demo):
 
 - **Gemini riscrive, Jev conferma** (`demo1`): Jev misura `noul("offensive")` sul commento (0.78), Gemini lo riscrive in tono educato, Jev rifà la stessa domanda sulla riscrittura (0.11). Il calo di probabilità è la prova che la riscrittura ha funzionato. 🎬 [`slides/10a-riscrive.html`](./slides/10a-riscrive.html)
 - **Gemini risponde, Jev valuta** (`demo2`): Gemini scrive una risposta di supporto, Jev la valuta con una `choice` (pertinenza) e uno `score` (tono). Lo state contiene sia il messaggio del cliente sia la risposta, perché la pertinenza ha senso solo rispetto alla richiesta. 🎬 [`slides/10b-risponde.html`](./slides/10b-risponde.html)

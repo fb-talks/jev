@@ -45,7 +45,7 @@ Legenda:
 > È un modello che vi risponde con un numero: offensivo, all'ottanta per cento. In pochi millisecondi anziché secondi, e con zero token in output.
 > Tra i più noti troviamo **Jev** e **Gemini Decision API**, e oggi vediamo cosa sono, come si usano e, soprattutto, come fanno a "sapere" che una frase è un insulto.
 
-✂️ Nel video, sulla demo `/1-jev/demo1`: Jev circa 250 ms contro 3.140 ms dell'LLM, 96 token in output contro 0. Sono numeri di una singola esecuzione: se li citi dal vivo, leggili dalla demo.
+✂️ Nel video, sulla demo `/dm/1-jev/demo1`: Jev circa 250 ms contro 3.140 ms dell'LLM, 96 token in output contro 0. Sono numeri di una singola esecuzione: se li citi dal vivo, leggili dalla demo.
 
 ⏸ 1.9s
 >
@@ -237,7 +237,7 @@ Legenda:
 
 🎬 **ANIMAZIONE**: [`slides/03c-noul-base.html`](./slides/03c-noul-base.html). Il client più semplice possibile: si evidenziano import e client, lo state (il commento della hook), l'unica domanda `noul`, poi `console.log` e a destra la risposta `0.80` con la barra. Finale: "One state, one question, one number." Dura 16 s.
 
-🖥️ **SCHERMO**: editor con il codice minimo (è la stessa domanda di `/1-jev/demo1`).
+🖥️ **SCHERMO**: editor con il codice minimo (è la stessa domanda di `/dm/1-jev/demo1`).
 
 ```ts
 import { noul, TypeSafeClient } from "@typesafe-ai/sdk";
@@ -270,7 +270,7 @@ console.log(answers.offensive.noul); // 0.80
 > E `answers.offensive` è tipizzato: `offensive` è il nome che ho dato io alla domanda.
 > Tutto qui: uno state, una domanda, un numero. Adesso vediamo cosa succede con più domande insieme.
 
-✂️ Valore verificato a ottobre 2026 su `/1-jev/demo1` (0.79–0.81): ricontrollarlo prima di registrare.
+✂️ Valore verificato a ottobre 2026 su `/dm/1-jev/demo1` (0.79–0.81): ricontrollarlo prima di registrare.
 
 ### 03d · Il codice del ticket
 
@@ -403,7 +403,7 @@ else                          codaManuale();  // o escalation a un LLM più gran
 ⏸ 0.1s
 > Se è sicuro, agite in automatico. Se è incerto, suggerite e lasciate che una persona confermi con un click la decisione proposta. Se è molto incerto, lo mandate in coda manuale, a una persona, o a un LLM più grande, di quelli che usiamo tutti i giorni, che analizza meglio il testo.
 
-🖥️ **SCHERMO**: `/1-jev/demo3`. Esempio 2 (il commento sarcastico sulla "ultimate guide"). Analizzo, poi muovo lentamente lo slider "Review from": il badge passa da **Needs review** a **Publish** e viceversa.
+🖥️ **SCHERMO**: `/dm/1-jev/demo3`. Esempio 2 (il commento sarcastico sulla "ultimate guide"). Analizzo, poi muovo lentamente lo slider "Review from": il badge passa da **Needs review** a **Publish** e viceversa.
 
 🎙️ **VOCE**:
 ⏸ 6.4s
@@ -532,7 +532,7 @@ else                          codaManuale();  // o escalation a un LLM più gran
 
 🎬 **ANIMAZIONE**: [`slides/06g-quando-sbaglia.html`](./slides/06g-quando-sbaglia.html)
 
-🖥️ **SCHERMO**: `/1-jev/demo3`. Prima "UGLY!!!": Insults 86%, badge **Reject**. Poi "you absolute muppet, great post 😂": le barre si distribuiscono (6 · 7 · 34 · 53), confidenza 0.32, badge **Needs review**.
+🖥️ **SCHERMO**: `/dm/1-jev/demo3`. Prima "UGLY!!!": Insults 86%, badge **Reject**. Poi "you absolute muppet, great post 😂": le barre si distribuiscono (6 · 7 · 34 · 53), confidenza 0.32, badge **Needs review**.
 
 ✂️ Valori verificati a ottobre 2026: ricontrollarli prima di registrare. Da evitare "you're ugly lol, love you": Jev lo legge come insulto (77%) e la demo lo rifiuta.
 
@@ -622,13 +622,13 @@ else                          codaManuale();  // o escalation a un LLM più gran
 
 ## 9. Bonus: Jev guarda le immagini (10:45 – 13:15)
 
-Sezione bonus, dopo la chiusura. Demo: `/3-jev-images/demo1`. Valori verificati a ottobre 2026: ricontrollarli prima di registrare.
+Sezione bonus, dopo la chiusura. Demo: `/dm/3-jev-images/demo1`. Valori verificati a ottobre 2026: ricontrollarli prima di registrare.
 
 ### 09 · Prompt vuoto: cos'è, e dov'è?
 
 🎬 **ANIMAZIONE**: [`slides/09-soggetto.html`](./slides/09-soggetto.html). Il codice della route della demo (tre domande sulla stessa foto: `found`, `where`, `what`) e la risposta di Jev sulla foto del cane: il box sul cane, "dog" con probabilità 1 e tutte le altre etichette a 0. Dura 16 s.
 
-🖥️ **SCHERMO**: `/3-jev-images/demo1`, foto del cane, campo vuoto, **Find it**: compare "dog · 100%" sul box.
+🖥️ **SCHERMO**: `/dm/3-jev-images/demo1`, foto del cane, campo vuoto, **Find it**: compare "dog · 100%" sul box.
 
 🎙️ **VOCE**:
 > I decision model non leggono solo testo ma anche immagini. In Jev è sperimentale; Gemini Decision le supporta già nella sua API, e con le immagini Google lavora da tempo.
@@ -645,7 +645,7 @@ Sezione bonus, dopo la chiusura. Demo: `/3-jev-images/demo1`. Valori verificati 
 
 🎬 **ANIMAZIONE**: [`slides/09a-immagini.html`](./slides/09a-immagini.html). La foto del cane e la chiamata: l'header sperimentale, `state: image(photo)`, poi la domanda nuova `box`; il box si posa sull'occhio. Dura 14 s.
 
-🖥️ **SCHERMO**: `/3-jev-images/demo1`, clicco la foto del cane, scrivo "eye" e premo **Find it**.
+🖥️ **SCHERMO**: `/dm/3-jev-images/demo1`, clicco la foto del cane, scrivo "eye" e premo **Find it**.
 
 🎙️ **VOCE**:
 > Vediamo la chiamata. È la stessa di sempre. Cambiano due cose: un header, perché le immagini sono ancora sperimentali, e lo state, che adesso è una foto.
@@ -701,7 +701,7 @@ Sezione bonus, dopo la chiusura. Demo: `/3-jev-images/demo1`. Valori verificati 
 
 ## 10. In pratica: Jev + Gemini
 
-Le sette demo del gruppo `/2-jev-and-gemini`: per ognuna il flusso e il codice che lo realizza. Ogni passo del diagramma illumina il blocco di codice corrispondente. Due impaginazioni alternate: orizzontale (diagramma a sinistra, codice a destra: 10a, 10d, 10f) e verticale (diagramma sopra, codice sotto: 10b, 10c, 10e, 10g).
+Le sette demo del gruppo `/dm/2-jev-and-gemini`: per ognuna il flusso e il codice che lo realizza. Ogni passo del diagramma illumina il blocco di codice corrispondente. Due impaginazioni alternate: orizzontale (diagramma a sinistra, codice a destra: 10a, 10d, 10f) e verticale (diagramma sopra, codice sotto: 10b, 10c, 10e, 10g).
 
 ### 10 · Come combinare Decision Models + LLM
 
@@ -714,7 +714,7 @@ Le sette demo del gruppo `/2-jev-and-gemini`: per ognuna il flusso e il codice c
 
 ### 10a · Gemini riscrive, Jev conferma
 
-🎬 **ANIMAZIONE**: [`slides/10a-riscrive.html`](./slides/10a-riscrive.html). A sinistra il flusso dall'alto in basso: commento → Jev misura (0.78) → Gemini riscrive → Jev misura di nuovo (0.11) → prima e dopo. Una freccia tratteggiata torna da "Jev misura di nuovo" a "Gemini riscrive" ("still high? rewrite again"): è il loop possibile, non è nel codice della demo. A destra il codice di `/2-jev-and-gemini/demo1`, un blocco per passo. Dura 18 s.
+🎬 **ANIMAZIONE**: [`slides/10a-riscrive.html`](./slides/10a-riscrive.html). A sinistra il flusso dall'alto in basso: commento → Jev misura (0.78) → Gemini riscrive → Jev misura di nuovo (0.11) → prima e dopo. Una freccia tratteggiata torna da "Jev misura di nuovo" a "Gemini riscrive" ("still high? rewrite again"): è il loop possibile, non è nel codice della demo. A destra il codice di `/dm/2-jev-and-gemini/demo1`, un blocco per passo. Dura 18 s.
 
 🎙️ **VOCE**:
 > Primo esempio: un commento maleducato, "Chi ti ha insegnato a programmare? Questo post è inutile."
@@ -736,7 +736,7 @@ Le sette demo del gruppo `/2-jev-and-gemini`: per ognuna il flusso e il codice c
 
 ### 10b · Gemini risponde, Jev valuta
 
-🎬 **ANIMAZIONE**: [`slides/10b-risponde.html`](./slides/10b-risponde.html). In alto il flusso da sinistra a destra: messaggio del cliente → Gemini scrive → Jev valuta → verdetto "hold it". Sotto, a sinistra le domande per Jev (una choice e uno score), a destra le due chiamate di `/2-jev-and-gemini/demo2`. Dura 18 s.
+🎬 **ANIMAZIONE**: [`slides/10b-risponde.html`](./slides/10b-risponde.html). In alto il flusso da sinistra a destra: messaggio del cliente → Gemini scrive → Jev valuta → verdetto "hold it". Sotto, a sinistra le domande per Jev (una choice e uno score), a destra le due chiamate di `/dm/2-jev-and-gemini/demo2`. Dura 18 s.
 
 🎙️ **VOCE**:
 > Secondo esempio: un cliente scrive al supporto
@@ -791,7 +791,7 @@ Le sette demo del gruppo `/2-jev-and-gemini`: per ognuna il flusso e il codice c
 > Partono insieme, ognuno con il suo cronometro. L'unica differenza è il modello: chi è più veloce, e quanto sono d'accordo?
 > Nelle mie prove Jev decide in tre-otto decimi di secondo per sito, l'LLM in qualche secondo, a volte dieci o venti. E i costi seguono: frazioni di centesimo da una parte, molto di più dall'altra.
 
-✂️ Tempi dal video, non misurati in modo sistematico: se li citi, rileggili dalla demo `/2-jev-and-gemini/demo5`. Nel video dici anche che sull'animazione "ho accelerato troppo l'LLM": la barra resta illustrativa.
+✂️ Tempi dal video, non misurati in modo sistematico: se li citi, rileggili dalla demo `/dm/2-jev-and-gemini/demo5`. Nel video dici anche che sull'animazione "ho accelerato troppo l'LLM": la barra resta illustrativa.
 
 ### 10f · Valutazione di un CSV: Jev contro Gemini
 
@@ -803,7 +803,7 @@ Le sette demo del gruppo `/2-jev-and-gemini`: per ognuna il flusso e il codice c
 > E la **policy sta nel nostro codice**, non nel modello: ogni risposta diventa un rischio da zero a uno, e le soglie decidono pubblica, rivedi o rifiuta. Le regole le scrivete voi. La stessa policy per tutti e due i modelli: chi è d'accordo più spesso con l'umano?
 > Sulle venti righe che ho scritto io, il decision model è d'accordo con me circa nove volte su dieci. E dove era incerto Jev, ero incerto anch'io: lì la strada giusta è la revisione umana.
 
-✂️ "Nove volte su dieci" è dal video: verificarlo sulla demo `/2-jev-and-gemini/demo6` prima di citarlo dal vivo.
+✂️ "Nove volte su dieci" è dal video: verificarlo sulla demo `/dm/2-jev-and-gemini/demo6` prima di citarlo dal vivo.
 
 ### 10g · Smart router: Jev smista, Gemini solo quando serve
 
@@ -844,11 +844,11 @@ Le sette demo del gruppo `/2-jev-and-gemini`: per ognuna il flusso e il codice c
 ## Checklist per la registrazione
 
 - [ ] Crediti a pagamento attivi su Vercel AI Gateway (altrimenti le demo rispondono 403)
-- [ ] `npm run dev` avviato, tab aperte su `/1-jev/demo1` e `/1-jev/demo3`
+- [ ] `npm run dev` avviato, tab aperte su `/dm/1-jev/demo1` e `/dm/1-jev/demo3`
 - [x] Slide speaker (01b): nomi, ruoli, competenze e foto al posto dei segnaposto
 - [ ] Prima di pubblicare: verificare la licenza dell'immagine degli oggetti di casa (09c, demo immagini)
-- [ ] Bonus immagini: tab aperta su `/3-jev-images/demo1`, ricontrollare "eye" sul cane, "A clock" e "a cat" sugli oggetti, "the white car" sulle auto
-- [ ] Ricontrollare in `/1-jev/demo3` "UGLY!!!" (Reject) e "you absolute muppet, great post 😂" (Needs review)
-- [x] Il valore dell'hook è quello reale di `/1-jev/demo1` (0.79–0.81, ottobre 2026): ricontrollarlo prima di registrare
+- [ ] Bonus immagini: tab aperta su `/dm/3-jev-images/demo1`, ricontrollare "eye" sul cane, "A clock" e "a cat" sugli oggetti, "the white car" sulle auto
+- [ ] Ricontrollare in `/dm/1-jev/demo3` "UGLY!!!" (Reject) e "you absolute muppet, great post 😂" (Needs review)
+- [x] Il valore dell'hook è quello reale di `/dm/1-jev/demo1` (0.79–0.81, ottobre 2026): ricontrollarlo prima di registrare
 - [ ] Slide: tabella LLM vs Jev, tre tipi di domanda, pattern a tre fasce, limiti, costi
 - [ ] Animazioni per i passi 2–5 (punti nello spazio, attention, barre)

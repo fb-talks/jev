@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Decision Models vs LLM demo",
-  description: "Comment moderation demo with TypeSafe Jev",
+  title: "Talk demos",
+  description: "The demos of the talks: Decision Models, Built-in AI in Chrome",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

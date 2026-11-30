@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { allDemos } from "../demos";
+import { allDemos } from "@/app/dm/demos";
 
 // Arrows on the sides of every demo, vertically centered, to the previous and the next demo in talk order.
 export function DemoNav() {
