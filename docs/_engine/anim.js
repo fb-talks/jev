@@ -226,7 +226,9 @@ const showFullscreen = () => { fullscreen.innerHTML = document.fullscreenElement
 showFullscreen();
 document.addEventListener("fullscreenchange", showFullscreen);
 fullscreen.addEventListener("click", () => { fullscreen.blur(); toggleFullscreen(); });
-dockRight.append(notesToggle, notesBack);
+// Demo: when the slide's section has a "🧪 **DEMO**: [label](https://…)" line, "Demo N ↗" opens it in a new tab
+const dockDemo = Object.assign(document.createElement("a"), { className: "dock-demo", target: "_blank", rel: "noopener", hidden: true });
+dockRight.append(dockDemo, notesToggle, notesBack);
 document.body.append(fullscreen);
 
 const menu = document.createElement("nav");
@@ -514,8 +516,6 @@ headPreview.addEventListener("click", () => { headPreview.blur(); previewEdit?.(
 // Edit (dev mode, reading the notes) sits where Preview sits while editing: first on the left
 const headEdit = Object.assign(document.createElement("button"), { className: "notes-btn notes-head-edit", textContent: "Edit", title: "Edit the notes of this slide", hidden: true });
 headEdit.addEventListener("click", () => { headEdit.blur(); editNotes(); });
-// Demo: when the slide's section has a "🧪 **DEMO**: [label](https://…)" line, a button that opens that demo in a new tab
-const headDemo = Object.assign(document.createElement("a"), { className: "notes-btn notes-head-demo", target: "_blank", rel: "noopener", hidden: true });
 // Author (dev mode, two or more speakers): who presents this slide; a dropdown with each speaker, both, nobody
 const authorWrap = Object.assign(document.createElement("div"), { className: "notes-more notes-author", hidden: true });
 const authorToggle = Object.assign(document.createElement("button"), { className: "notes-place notes-author-btn" });
@@ -599,7 +599,7 @@ const exportItem = Object.assign(document.createElement("button"), { className: 
 exportItem.setAttribute("aria-label", "Export");
 exportItem.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 exportItem.addEventListener("click", () => { exportItem.blur(); placeMenu.hidden = true; details.hidden = true; showOptions(true); });
-notes.querySelector(".notes-head").append(headDemo, headEdit, headTimeline, headPreview, headSave, authorWrap, placeWrap, detailsWrap, exportItem, notesWindow, sideToggle, headClose);
+notes.querySelector(".notes-head").append(headEdit, headTimeline, headPreview, headSave, authorWrap, placeWrap, detailsWrap, exportItem, notesWindow, sideToggle, headClose);
 // Status (with npm run slides): Normal, Draft, To remove or Hidden for this slide, the same as ⋮ in the slide list
 const statusGroup = Object.assign(document.createElement("div"), { className: "status-group", hidden: true });
 placeMenu.append(statusGroup);
@@ -794,8 +794,8 @@ const showNotes = () => {
   stepsShown = "";
   headEdit.hidden = !dev || !section;
   const demo = section?.body.match(/^🧪.*?\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/m);
-  headDemo.hidden = !demo;
-  if (demo) Object.assign(headDemo, { href: demo[2], textContent: `Demo ${demo[1].match(/demo-?(\d+)\W*$/i)?.[1] ?? ""} ↗`.replace("  ", " "), title: `Open ${demo[1].replace(/`/g, "")} in a new tab` });
+  dockDemo.hidden = !demo;
+  if (demo) Object.assign(dockDemo, { href: demo[2], textContent: `Demo ${demo[1].match(/demo-?(\d+)\W*$/i)?.[1] ?? ""} ↗`.replace("  ", " "), title: `Open ${demo[1].replace(/`/g, "")} in a new tab` });
 };
 
 const loadNotes = () => fetch(SCRIPT, { cache: "no-store" })

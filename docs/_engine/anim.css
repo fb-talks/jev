@@ -98,6 +98,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #fafbff; }
 }
 .dock button:hover { color: var(--pink); border-color: var(--pink); }
 .dock .notes-toggle { display: grid; place-items: center; padding: 4px 8px; }
+/* Demo N ↗ (from the 🧪 DEMO line of the slide's section), left of the notes button */
+.dock .dock-demo { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,.85); border: 1px solid var(--pink); color: var(--pink); font: 600 14px/1 var(--mono); text-decoration: none; }
+.dock .dock-demo:hover { background: var(--pink); color: #fff; }
+.dock .dock-demo[hidden] { display: none; }
 /* Next to the slide number: one dot per speaker of the slide (decks with two or more speakers) */
 .slide-author { display: flex; align-items: center; gap: 4px; padding: 0 2px; }
 .slide-author[hidden] { display: none; }
@@ -172,8 +176,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #fafbff; }
 .notes-head-save { display: none; height: 30px; padding: 0 14px; }
 .notes-head-preview { display: none; height: 30px; padding: 0 12px; }
 .notes-head-edit { height: 30px; padding: 0 12px; margin-right: auto; }
-.notes-head-demo { height: 30px; padding: 0 12px; display: inline-flex; align-items: center; text-decoration: none; color: var(--pink); }
-.notes-head-demo[hidden] { display: none; }
 .notes.is-editing .notes-head-save, .notes.is-editing .notes-head-preview { display: block; }
 /* Notes at the bottom: the top row as wide as the notes below it (.notes-body: 1400px, 32px padding) */
 html:not(.notes-right) .notes-head { padding-left: max(12px, calc((100% - 1336px) / 2)); padding-right: max(12px, calc((100% - 1336px) / 2)); }

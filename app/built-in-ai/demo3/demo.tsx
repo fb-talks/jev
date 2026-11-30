@@ -43,7 +43,12 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       const summarizer = await Summarizer.create({
         ...english,
         monitor(m) {
-          m.addEventListener("downloadprogress", (e) => setProgress((e as DownloadProgressEvent).loaded));
+          m.addEventListener("downloadprogress", (e) => {
+            const loaded = (e as DownloadProgressEvent).loaded;
+            setProgress(loaded);
+            // at 100% create() still waits while Chrome loads the model into memory (slow the first time)
+            if (loaded === 1) set(2, { detail: "Downloaded, loading the model into memory…" });
+          });
         },
       });
       set(2, { status: "done", detail: `Ready in ${Math.round(performance.now() - t0)} ms` });

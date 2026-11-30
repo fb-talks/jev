@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { english, getSummarizer, type Availability, type DownloadProgressEvent } from "../_lib/ai";
 import { AvailabilityStates, DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
 
-type Attempt = { when: string; active: boolean; state?: Availability; status: "waiting" | "ok" | "error"; result?: string; progress?: number };
+type Attempt = { when: string; active: boolean; state?: Availability; status: "waiting" | "ok" | "error"; result?: string; progress?: number; startedAt: number; seconds?: number };
 
 // navigator.userActivation, live, and create() on a click: the click is the gesture that lets the download start.
 // Each attempt shows the state it started from, the download progress while it waits, and how it ended.
@@ -14,6 +14,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   const [active, setActive] = useState(false);
   const [beenActive, setBeenActive] = useState(false);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
+  const [now, setNow] = useState(0);
   const waiting = attempts.some((a) => a.status === "waiting");
 
   // isActive is true for a few seconds after a click or a key press: poll it to show it changing
@@ -21,6 +22,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
     const id = setInterval(() => {
       setActive(navigator.userActivation.isActive);
       setBeenActive(navigator.userActivation.hasBeenActive);
+      setNow(Date.now()); // the seconds counter of a create() that is still waiting
     }, 100);
     return () => clearInterval(id);
   }, []);
@@ -46,7 +48,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
     let index = 0;
     setAttempts((a) => {
       index = a.length;
-      return [...a, { when, active: isActive, state: start, status: "waiting" }];
+      return [...a, { when, active: isActive, state: start, status: "waiting", startedAt: Date.now() }];
     });
     const update = (patch: Partial<Attempt>) => setAttempts((a) => a.map((x, i) => (i === index ? { ...x, ...patch } : x)));
 
@@ -59,6 +61,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       });
       summarizer.destroy?.();
       update({ status: "ok", result: "create() worked" });
+      setAttempts((all) => all.map((x, i) => (i === index ? { ...x, seconds: Math.round((Date.now() - x.startedAt) / 1000) } : x)));
     } catch (e) {
       update({ status: "error", result: errorText(e) });
     }
@@ -105,7 +108,14 @@ export default function Demo({ code }: { code: React.ReactNode }) {
                 <strong>{a.when}</strong>
                 <span className="font-mono text-zinc-500">isActive: {String(a.active)}</span>
                 <span className="font-mono text-zinc-500">from &quot;{a.state}&quot;</span>
-                {a.status === "waiting" && <span className="text-indigo-500">create() is waiting…</span>}
+                {a.status === "waiting" && (
+                  <span className="text-indigo-500">
+                    {/* after the download, create() still waits while Chrome loads the model into memory (slow the first time) */}
+                    {a.progress === 1 || a.state === "available" ? "model downloaded, loading it into memory…" : "create() is waiting for the download…"}{" "}
+                    <span className="font-mono">{Math.max(0, Math.round((now - a.startedAt) / 1000))} s</span>
+                  </span>
+                )}
+                {a.seconds !== undefined && <span className="font-mono text-zinc-500">{a.seconds} s</span>}
                 {a.result && <span className={a.status === "ok" ? "text-emerald-600" : "text-red-600"}>{a.result}</span>}
               </div>
               {a.progress !== undefined && (
