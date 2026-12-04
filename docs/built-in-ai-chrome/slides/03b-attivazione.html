@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .lead { top: 200px; font-size: 30px; }
   .code { position: absolute; left: 80px; top: 370px; width: 900px; }
   .side { position: absolute; left: 1030px; right: 80px; top: 370px; }
@@ -22,17 +24,17 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>03b · Get started</small>User activation</div>
     <div class="source">developer.chrome.com/docs/ai/get-started</div>
     <p class="lead">When the state is <code>"downloadable"</code> or <code>"downloading"</code>, the user must <b>interact with the page</b> before <code>create()</code>.</p>
-    <pre class="code"><span class="k">if</span> (navigator.userActivation.isActive) {
+    <pre class="code s1"><span class="k">if</span> (navigator.userActivation.isActive) {
   <span class="c">// Create an instance of a built-in API</span>
   <span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create();
 }</pre>
-    <div class="card box side"><span class="tag">For example</span><h3>Start on a click</h3><p>A button triggers <code>Summarizer.create()</code>, or creation starts on a <code>keydown</code>.</p><div class="chips"><span class="btn">Summarize</span></div></div>
-    <div class="caption">No silent multi-gigabyte downloads: <span class="underline-pink">the user starts it</span>.</div>
+    <div class="card box side s2"><span class="tag">For example</span><h3>Start on a click</h3><p>A button triggers <code>Summarizer.create()</code>, or creation starts on a <code>keydown</code>.</p><div class="chips"><span class="btn">Summarize</span></div></div>
+    <div class="caption s3">No silent multi-gigabyte downloads: <span class="underline-pink">the user starts it</span>.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

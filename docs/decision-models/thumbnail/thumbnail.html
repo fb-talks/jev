@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YouTube thumbnail · Decision Models</title>
+<!--
+  YouTube thumbnail of the decision-models video, 1280×720. Export: see README in this folder (Chrome headless screenshot).
+  Same palette and fonts as the deck (docs/_engine/anim.css): pink #FF00BF, Architects Daughter, Inter, JetBrains Mono.
+  Left: the title, huge, readable even at the small size YouTube shows it.
+  Right: the essence of the talk, a text becomes a decision with a probability (0.92 is illustrative, as on the cover slide).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #141414; --pink: #FF00BF; --muted: #9aa3b5; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; }
+  .thumb {
+    position: relative; width: 1280px; height: 720px; overflow: hidden; color: var(--ink); font-family: "Inter", sans-serif;
+    background-color: #fafbff;
+    background-image: radial-gradient(circle, rgba(0,0,0,.08) 1.4px, transparent 1.7px);
+    background-size: 26px 26px;
+  }
+  /* pink glow behind the card, top right */
+  .glow { position: absolute; right: -220px; top: -260px; width: 760px; height: 760px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,0,191,.28), rgba(255,0,191,0) 65%); }
+
+  /* ---------- Title ---------- */
+  .title { position: absolute; left: 60px; top: 62px; font-weight: 900; font-size: 150px; line-height: .9; letter-spacing: -5px; text-transform: uppercase; }
+  .title span { display: block; }
+  .title .pink { color: var(--pink); }
+  .sub { position: absolute; left: 60px; top: 368px; font-family: "Architects Daughter", cursive; font-size: 112px; line-height: 1; white-space: nowrap; }
+  .sub em { font-style: normal; color: var(--pink); }
+  /* hand-drawn strokes (underline, arrow): one SVG over the whole thumb, coordinates = pixels */
+  .ink { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ink .underline { fill: var(--pink); stroke: none; }
+  .ink .arrow { stroke: var(--ink); stroke-width: 6; }
+
+
+  /* ---------- Author, bottom left ---------- */
+  .author { position: absolute; left: 66px; bottom: 58px; display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 34px; }
+  .author img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--pink); }
+
+  /* ---------- Decision card ---------- */
+  .card { position: absolute; left: 905px; top: 78px; width: 300px; padding: 14px 24px 24px; rotate: 4deg;
+    background: #fff; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 10px 10px 0 var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr 78px; align-items: center; gap: 12px; margin-top: 10px; }
+  .row span { grid-column: 1 / -1; font-weight: 800; font-size: 18px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: -6px; }
+  .bar { height: 18px; border-radius: 9px; background: #eef1f7; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 9px; background: var(--muted); }
+  .row b { text-align: right; font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 24px; color: var(--muted); }
+  .win span { color: var(--ink); }
+  .win .bar i { background: var(--pink); }
+  .win b { color: var(--pink); font-size: 34px; }
+
+  .stamp { position: absolute; left: 860px; top: 590px; white-space: nowrap; rotate: -6deg; padding: 12px 26px; border-radius: 18px; background: var(--pink); color: #fff;
+    font-weight: 900; font-size: 34px; letter-spacing: 1px; text-transform: uppercase; box-shadow: 8px 8px 0 var(--ink); }
+</style>
+</head>
+<body>
+<div class="thumb">
+  <div class="glow"></div>
+
+  <h1 class="title"><span>Decision</span><span class="pink">Models</span></h1>
+  <div class="sub">Jev <em>&amp;</em> Gemini Decision</div>
+
+
+  <svg class="ink" viewBox="0 0 1280 720" aria-hidden="true">
+    <!-- underline: a brush stroke, thicker in the middle, slightly wavy, thin at the ends -->
+    <path class="underline" d="M62 506 C 120 497, 200 499, 280 496 C 340 494, 390 497, 418 492 C 423 491, 425 497, 420 499 C 380 507, 330 505, 270 508 C 190 511, 120 512, 66 515 C 58 515, 56 507, 62 506 Z"/>
+    <!-- arrow: from the title to the card, drawn by hand -->
+    <path class="arrow" d="M705 268 C 760 280, 820 262, 850 222 C 862 206, 872 194, 888 186"/>
+    <path class="arrow" d="M862 177 L 890 185 L 872 210"/>
+  </svg>
+
+  <div class="author"><img src="../slides/_shared/img/speaker-right.jpg" alt=""><div>Fabio Biondi</div></div>
+
+  <div class="card">
+    <div class="row win"><span>yes</span><div class="bar"><i style="width:92%"></i></div><b>0.92</b></div>
+    <div class="row"><span>no</span><div class="bar"><i style="width:8%"></i></div><b>0.08</b></div>
+  </div>
+
+  <div class="stamp">Text → Decision</div>
+</div>
+</body>
+</html>

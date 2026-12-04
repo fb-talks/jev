@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { getLanguageModel, readStream, samplingModes, textIO, type LanguageModelSession, type SamplingMode } from "../_lib/ai";
-import { DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText, chip, field, page } from "../_lib/ui";
 
 type Message = { role: "user" | "assistant"; text: string; ms?: number };
 
@@ -57,10 +57,10 @@ export default function Demo({ code }: { code: React.ReactNode }) {
     }
   }
 
-  const select = "rounded-lg border border-zinc-300 bg-transparent p-2 text-sm dark:border-zinc-700";
+  const select = field;
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 13 · A chat with Gemini Nano"
         text="One session, many messages: the session remembers the conversation. The system prompt and the sampling mode are fixed at create(): change them and a new session starts."
@@ -78,7 +78,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
           </label>
           <div className="flex flex-wrap gap-2">
             {presets.map((p) => (
-              <button key={p} onClick={() => { setSystem(p); reset(); }} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
+              <button key={p} onClick={() => { setSystem(p); reset(); }} className={chip}>
                 {p.slice(0, 40)}…
               </button>
             ))}

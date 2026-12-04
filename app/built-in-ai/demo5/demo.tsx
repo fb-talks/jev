@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { english, getSummarizer, readStream, sampleText, type Summarizer } from "../_lib/ai";
-import { DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, SourceText, box, button, errorText, field, page } from "../_lib/ui";
 
 // started: when the call started; first: ms to the first words on screen; total: ms to the end
 type Run = { text: string; started?: number; first?: number; total?: number; running: boolean; preparing?: boolean; error?: string };
@@ -74,7 +74,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   const scale = Math.max(elapsed(whole), elapsed(stream), 1);
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 5 · summarize() vs summarizeStreaming()"
         text="The same summary, two ways. The total time is about the same: what changes is how long the user looks at an empty box. Grey = waiting with nothing on screen, pink = text on screen."
@@ -90,7 +90,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
         <input
           value={context}
           onChange={(e) => setContext(e.target.value)}
-          className="rounded-lg border border-zinc-300 bg-transparent p-2 dark:border-zinc-700"
+          className={field}
         />
       </label>
 

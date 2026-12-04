@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getLanguageModel, textIO } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, box, button, errorText, page } from "../_lib/ui";
 
 // Reviews written for the demo
 const reviews = [
@@ -67,7 +67,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   const color = (s?: string) => (s === "positive" ? "text-emerald-600" : s === "negative" ? "text-red-600" : "text-amber-600");
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 14 · Structured output"
         text="Five reviews, one JSON Schema: the model must answer with JSON that matches it, so JSON.parse never fails and the values are always one of the allowed ones."

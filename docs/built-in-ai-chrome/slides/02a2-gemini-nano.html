@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02a2 · One model, two ways to use it</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Content slide for "2. Cos'è la built-in AI" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md),
+  right after 02a-modelli.html. Same model (Gemini Nano) behind both columns: the difference is how much of the work
+  Chrome does for you.
+  Source (read December 2026):
+  - get-started: "All other APIs use a language model"; "The Summarizer API, Writer API, Rewriter API, and Proofreader API,
+    only support text-to-text modality."
+  - prompt-api: "The Prompt API uses the Gemini Nano model in Chrome." "The Prompt API has multimodal capabilities";
+    image and audio inputs; "For expectedOutputs, the Prompt API allows text only."
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
+  .model { position: absolute; left: 50%; top: 205px; transform: translateX(-50%); padding: 10px 30px; border-radius: 999px;
+           border: 3px solid var(--pink); color: var(--pink); font-size: 28px; font-weight: 700; background: #fff; }
+  .grid { top: 290px; }
+  .box pre { margin: 16px 0; font-size: 21px; padding: 20px 24px; }
+  .box ul { margin-top: 4px; }
+  .box li { font-size: 24px; }
+  .caption { top: 900px; }
+</style>
+</head>
+<body>
+<div class="frame static beats" style="--loop: 10s">
+  <div class="stage">
+    <div class="kicker"><small>02a · Built-in AI</small>One model, two ways to use it</div>
+    <div class="source">developer.chrome.com/docs/ai/get-started · prompt-api</div>
+    <div class="model">Same model underneath: Gemini Nano</div>
+    <div class="grid grid--2">
+      <div class="card box s1">
+        <span class="tag">Task APIs · Summarizer, Writer, Rewriter, Proofreader</span><h3>A ready-made tool</h3>
+<pre><span class="k">const</span> s = <span class="k">await</span> Summarizer.create({
+  type: <span class="k">'key-points'</span>, length: <span class="k">'short'</span>,
+});
+<span class="k">await</span> s.summarize(article);</pre>
+        <ul><li>One job, with a fixed set of options</li><li>No prompt to write: you pass your text</li><li>Text in, text out</li></ul>
+      </div>
+      <div class="card box box--pink s2">
+        <span class="tag">Prompt API</span><h3>The model itself</h3>
+<pre><span class="k">const</span> session = <span class="k">await</span> LanguageModel.create({
+  initialPrompts: [{ role: <span class="k">'system'</span>, content: rules }],
+});
+<span class="k">await</span> session.prompt(question);</pre>
+        <ul><li>Any task: you write the prompt</li><li>Multimodal input: text, images, audio</li><li>Output is text (JSON with a schema too)</li></ul>
+      </div>
+    </div>
+    <div class="caption s3">A task API fits your job? Use it. <span class="underline-pink">Nothing fits? Prompt API.</span></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

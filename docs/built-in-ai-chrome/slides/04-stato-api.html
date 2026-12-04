@@ -13,27 +13,30 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (11s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s, 7.5s, 9.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .tbl { position: absolute; left: 80px; right: 80px; top: 200px; padding: 28px 30px 16px; }
   .tbl td { padding: 13px 24px; }
-  .notes { position: absolute; left: 80px; right: 80px; top: 870px; display: flex; gap: 40px; font-size: 24px; color: #4a5263; }
+  .extras { position: absolute; left: 80px; right: 80px; top: 935px; display: flex; gap: 40px; font-size: 24px; color: #4a5263; }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 11s">
   <div class="stage">
     <div class="kicker"><small>04 · Built-in APIs</small>The APIs, and where they are</div>
-    <div class="source">developer.chrome.com/docs/ai/built-in-apis</div>
+    <div class="source">developer.chrome.com/docs/ai/built-in-apis · Decisions: web-ai.studio/docs/decisions</div>
     <div class="card tbl"><table>
       <tr><th>API</th><th>What it does</th><th>Web</th><th>Extensions</th></tr>
-      <tr><td>Translator</td><td>Translates text on request</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
-      <tr><td>Language Detector</td><td>Detects the language of a text</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
-      <tr class="hl"><td>Summarizer</td><td>Condenses long content</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
-      <tr><td>Writer</td><td>Writes new content for a task</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
-      <tr><td>Rewriter</td><td>Revises and restructures text</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
-      <tr><td>Prompt<small>sampling parameters: origin trial on the web, Chrome 148 in extensions</small></td><td>Natural-language requests to the model</td><td><span class="st st--ok">Chrome 148</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
-      <tr><td>Proofreader</td><td>Interactive proofreading</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
+      <tr class="s1"><td>Translator</td><td>Translates text on request</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr class="s1" style="--d:0.15s"><td>Language Detector</td><td>Detects the language of a text</td><td><span class="st st--ok">Chrome 138</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr class="hl s1" style="--d:0.3s"><td class="mark s6">Summarizer</td><td class="mark s6">Condenses long content</td><td class="mark s6"><span class="st st--ok">Chrome 138</span></td><td class="mark s6"><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr class="s2"><td>Writer</td><td>Writes new content for a task</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
+      <tr class="s2" style="--d:0.15s"><td>Rewriter</td><td>Revises and restructures text</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
+      <tr class="s3"><td>Prompt<small>sampling parameters: origin trial on the web, Chrome 148 in extensions</small></td><td>Natural-language requests to the model</td><td><span class="st st--ok">Chrome 148</span></td><td><span class="st st--ok">Chrome 138</span></td></tr>
+      <tr class="s2" style="--d:0.3s"><td>Proofreader</td><td>Interactive proofreading</td><td><span class="st st--trial">Developer trial</span></td><td><span class="st st--trial">Developer trial</span></td></tr>
+      <tr class="s4"><td>Decisions<small>window.DecisionModel · explainer, not in these docs yet</small></td><td>Picks one of your options, with odds</td><td><span class="st st--trial">Dev trial</span></td><td><span class="st st--no">not stated</span></td></tr>
     </table></div>
-    <div class="notes"><span><b>TypeScript:</b> <code>@types/dom-chromium-ai</code></span><span><b>Early Preview Program:</b> not needed for stable APIs and origin trials</span></div>
+    <div class="extras s5"><span><b>TypeScript:</b> <code>@types/dom-chromium-ai</code></span><span><b>Early Preview Program:</b> not needed for stable APIs and origin trials</span></div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

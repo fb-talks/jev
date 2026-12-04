@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 1060px; font-size: 23px; }
   .side { position: absolute; left: 1190px; right: 80px; top: 210px; display: grid; gap: 20px; }
   .side .box { padding: 24px 28px; }
@@ -21,7 +23,7 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>10c · Prompt API</small>Images and audio</div>
     <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
@@ -40,9 +42,9 @@
   ],
 }]);</pre>
     <div class="side">
-      <div class="card box box--pink"><span class="tag">Images</span><h3>Many types</h3><p><code>HTMLImageElement</code>, canvas, <code>ImageBitmap</code>, <code>VideoFrame</code>, <code>Blob</code>, <code>ImageData</code>…</p></div>
-      <div class="card box"><span class="tag">Audio (needs a GPU)</span><h3>Blob, buffers</h3><p><code>AudioBuffer</code>, <code>ArrayBuffer</code>, <code>Blob</code>…</p></div>
-      <div class="card box"><span class="tag">append()</span><h3>Context first</h3><p>Add messages without asking anything yet, e.g. to pre-process an image.</p></div>
+      <div class="card box box--pink s1"><span class="tag">Images</span><h3>Many types</h3><p><code>HTMLImageElement</code>, canvas, <code>ImageBitmap</code>, <code>VideoFrame</code>, <code>Blob</code>, <code>ImageData</code>…</p></div>
+      <div class="card box s1" style="--d:0.3s"><span class="tag">Audio (needs a GPU)</span><h3>Blob, buffers</h3><p><code>AudioBuffer</code>, <code>ArrayBuffer</code>, <code>Blob</code>…</p></div>
+      <div class="card box s2"><span class="tag">append()</span><h3>Context first</h3><p>Add messages without asking anything yet, e.g. to pre-process an image.</p></div>
     </div>
   </div>
 </div>

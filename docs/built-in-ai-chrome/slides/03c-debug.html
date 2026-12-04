@@ -13,23 +13,27 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .grid { top: 220px; }
   .box ol { margin: 0; padding-left: 30px; }
   .box ol li { margin-bottom: 14px; font-size: 26px; line-height: 1.4; color: #3b4252; }
   .box ol li::marker { color: var(--pink); font-weight: 700; }
+  .link { display: block; width: fit-content; margin-top: 4px; font-family: var(--mono); font-size: 22px; color: var(--pink); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>03c · Get started</small>Tools and troubleshooting</div>
     <div class="source">developer.chrome.com/docs/ai/get-started</div>
     <div class="grid grid--2">
-      <div class="card box box--pink"><span class="tag">Not working on localhost?</span><h3>Four steps</h3>
+      <div class="card box box--pink s1"><span class="tag">Not working on localhost?</span><h3>Four steps</h3>
         <ol><li>Restart Chrome</li><li>Open <code>chrome://on-device-internals</code></li><li>Tab <b>Broker State</b>: look for errors</li><li>In the DevTools console: <code>LanguageModel.availability()</code> should return <code>"available"</code></li></ol>
         <p>If needed, wait and try again: the download may still be running.</p></div>
-      <div class="card box"><span class="tag">Tools</span><h3>Keep these at hand</h3>
-        <ul><li><code>chrome://on-device-internals</code>: model state and its exact size</li><li><b>Web AI Studio</b>: a DevTools extension to track models, inspect the APIs and check if the hardware qualifies</li><li><b>People + AI Guidebook</b>: read it before building with generative AI</li></ul></div>
+      <div class="card box s2"><span class="tag">Tools</span><h3>Keep these at hand</h3>
+        <ul><li><code>chrome://on-device-internals</code>: model state and its exact size</li><li><b>Web AI Studio</b>: a DevTools extension to track models, inspect the APIs and check if the hardware qualifies<a class="link" href="https://web-ai.studio/extension" target="_blank" rel="noopener">web-ai.studio/extension</a></li><li><b>People + AI Guidebook</b>: read it before building with generative AI<a class="link" href="https://pair.withgoogle.com/guidebook/" target="_blank" rel="noopener">pair.withgoogle.com/guidebook</a></li></ul></div>
     </div>
   </div>
 </div>

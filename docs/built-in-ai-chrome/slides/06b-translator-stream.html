@@ -8,21 +8,28 @@
 <!--
   Content slide for "6. Translator API" in the script (docs/built-in-ai-chrome/01-built-in-ai-chrome-script.md), no animation:
   everything is on screen from the start (class "static", styles in _shared/anim.css).
-  translateStreaming() for longer texts, the sequential processing (one translation at a time), and where the API runs (iframes, no Web Workers), with the playground.
+  translateStreaming() for longer texts, and the sequential processing: every translation (streaming or not) waits in a queue,
+  so a very long text holds back the others. Where the API runs is in 06c.
   Source: https://developer.chrome.com/docs/ai/translator-api (read November 2026).
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .grid { top: 210px; }
   .grid pre { font-size: 23px; padding: 24px 26px; margin-top: 16px; }
-  .row2 { top: 600px; }
-  .row2 pre { font-size: 21px; padding: 18px 22px; margin-top: 12px; white-space: pre-wrap; }
-  .demo { position: absolute; left: 80px; right: 80px; top: 880px; font-size: 24px; color: #4a5263; }
-  .demo b { color: var(--pink); }
+  .queue { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+  .queue li { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 12px; background: var(--stage); font-size: 23px; }
+  .queue li code { background: none; padding: 0; flex: 1; }
+  .queue .st { flex: none; }
+  .queue li.run { outline: 2px solid var(--pink); }
+  .st--run { background: var(--pink-bg); color: var(--pink); }
+  .st--wait { background: #eef0f4; color: #6b7280; }
+  .caption { top: 800px; }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>06b · Translator API</small>Long texts, one at a time</div>
     <div class="source">developer.chrome.com/docs/ai/translator-api</div>
@@ -31,16 +38,17 @@
 <pre><span class="k">const</span> stream = translator.translateStreaming(longText);
 <span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> stream) {
   console.log(chunk);
-}</pre></div>
-      <div class="card box box--pink"><span class="tag">Sequential</span><h3>One translation at a time</h3><p>Each translation waits for the ones before it. Split long texts into chunks and show a loading state.</p></div>
+}</pre>
+        <p style="margin-top:18px">The text shows up while it is being translated.</p></div>
+      <div class="card box box--pink s1"><span class="tag">Sequential</span><h3>Translations wait in line</h3>
+        <ul class="queue">
+          <li class="run"><code>translateStreaming(longText)</code><span class="st st--run">running</span></li>
+          <li><code>translate("Ciao")</code><span class="st st--wait">waiting</span></li>
+          <li><code>translate("Grazie")</code><span class="st st--wait">waiting</span></li>
+        </ul>
+        <p style="margin-top:18px">Streaming too: a very long text holds back the others.</p></div>
     </div>
-    <div class="grid grid--2 row2">
-      <div class="card box"><span class="tag">Cross-origin iframes</span>
-<pre>&lt;iframe src="https://cross-origin.example.com/"
-        <span class="k">allow="translator"</span>&gt;&lt;/iframe&gt;</pre></div>
-      <div class="card box box--grey"><span class="tag">Web Workers</span><h3>Not available</h3><p>Same reason as the Summarizer: the Permissions Policy check per worker.</p></div>
-    </div>
-    <div class="demo"><b>Try it:</b> <code>chrome.dev/web-ai-demos/translation-language-detection-api-playground</code></div>
+    <div class="caption s2">Split long texts into <span class="underline-pink">chunks</span> and show a loading state.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

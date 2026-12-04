@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { englishWriting, getWriter, readStream, type WriterOptions } from "../_lib/ai";
-import { DemoHeader, NotSupported, box, button, errorText, TrialNotice } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText, TrialNotice, chip, field, page } from "../_lib/ui";
 
 type Options = Required<Pick<WriterOptions, "tone" | "format" | "length">>;
 
@@ -54,10 +54,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
     }
   }
 
-  const field = "rounded-lg border border-zinc-300 bg-transparent p-2 text-sm dark:border-zinc-700";
-
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader title="Demo 10 · Writer" text="Describe what to write and give the facts as context: the Writer drafts it, in the tone, format and length you pick." />
 
       <TrialNotice flag="writer-api" />
@@ -67,34 +65,37 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       {supported === false && <NotSupported api="Writer" flag="writer-api" />}
 
       <section className="flex flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
-          {tasks.map((t) => (
-            <button key={t.task} onClick={() => { setTask(t.task); setContext(t.context); }} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
-              {t.task.slice(0, 45)}…
-            </button>
-          ))}
+        {/* the inputs, in one card */}
+        <div className={`${box} flex flex-col gap-4`}>
+          <div className="flex flex-wrap gap-2">
+            {tasks.map((t) => (
+              <button key={t.task} onClick={() => { setTask(t.task); setContext(t.context); }} className={chip}>
+                {t.task.slice(0, 45)}…
+              </button>
+            ))}
+          </div>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-mono text-zinc-500">task: what to write · 1st argument of writeStreaming()</span>
+            <textarea value={task} onChange={(e) => setTask(e.target.value)} rows={2} className={field} />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-mono text-zinc-500">context: the facts for this text · {"{ context }"}, 2nd argument</span>
+            <input value={context} onChange={(e) => setContext(e.target.value)} className={field} />
+          </label>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {(Object.keys(choices) as (keyof typeof choices)[]).map((k) => (
+              <label key={k} className="flex flex-col gap-1 text-sm">
+                <span className="font-mono text-zinc-500">{k}</span>
+                <select value={options[k]} onChange={(e) => setOptions({ ...options, [k]: e.target.value })} className={field}>
+                  {choices[k].map((v) => <option key={v}>{v}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          <button className={`${button} self-start`} onClick={write} disabled={busy || !task.trim()}>
+            {busy ? "Writing…" : "Write"}
+          </button>
         </div>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-mono text-zinc-500">task: what to write · 1st argument of writeStreaming()</span>
-          <textarea value={task} onChange={(e) => setTask(e.target.value)} rows={2} className={field} />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-mono text-zinc-500">context: the facts for this text · {"{ context }"}, 2nd argument</span>
-          <input value={context} onChange={(e) => setContext(e.target.value)} className={field} />
-        </label>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {(Object.keys(choices) as (keyof typeof choices)[]).map((k) => (
-            <label key={k} className="flex flex-col gap-1 text-sm">
-              <span className="font-mono text-zinc-500">{k}</span>
-              <select value={options[k]} onChange={(e) => setOptions({ ...options, [k]: e.target.value })} className={field}>
-                {choices[k].map((v) => <option key={v}>{v}</option>)}
-              </select>
-            </label>
-          ))}
-        </div>
-        <button className={`${button} self-start`} onClick={write} disabled={busy || !task.trim()}>
-          {busy ? "Writing…" : "Write"}
-        </button>
         {error && <p className="text-sm text-red-600">{error}</p>}
         {(output || busy) && (
           <pre className={`${box} whitespace-pre-wrap font-sans text-sm`}>

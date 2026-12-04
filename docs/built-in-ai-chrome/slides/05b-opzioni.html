@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (11s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s, 7.5s, 9.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 760px; }
   .tbl { position: absolute; left: 890px; right: 80px; top: 210px; padding: 24px 26px 10px; }
   .tbl td { padding: 14px 20px; font-size: 24px; }
@@ -22,27 +24,27 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 11s">
   <div class="stage">
     <div class="kicker"><small>05b · Summarizer API</small>The options of create()</div>
     <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
     <pre class="code"><span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create({
-  sharedContext:
-    <span class="k">'This is a scientific article'</span>,
-  type: <span class="k">'key-points'</span>,
-  format: <span class="k">'markdown'</span>,
-  length: <span class="k">'short'</span>,
-  preference: <span class="k">'auto'</span>,
+<span class="s1">  sharedContext:
+    <span class="k">'This is a scientific article'</span>,</span>
+<span class="s2">  type: <span class="k">'key-points'</span>,</span>
+<span class="s3">  format: <span class="k">'markdown'</span>,</span>
+<span class="s4">  length: <span class="k">'short'</span>,</span>
+<span class="s5">  preference: <span class="k">'auto'</span>,</span>
 });</pre>
     <div class="card tbl"><table>
       <tr><th>Option</th><th>Values (<b>default</b>)</th></tr>
-      <tr><td>sharedContext</td><td>Text that helps every summary of this summarizer</td></tr>
-      <tr><td>type</td><td><b>key-points</b> · tldr · teaser · headline</td></tr>
-      <tr><td>format</td><td><b>markdown</b> · plain-text</td></tr>
-      <tr><td>length</td><td><b>short</b> · medium · long (depends on the type)</td></tr>
-      <tr><td>preference</td><td><b>auto</b> · speed · capability</td></tr>
+      <tr class="s1"><td>sharedContext</td><td>Text that helps every summary of this summarizer</td></tr>
+      <tr class="s2"><td>type</td><td><b>key-points</b> · tldr · teaser · headline</td></tr>
+      <tr class="s3"><td>format</td><td><b>markdown</b> · plain-text</td></tr>
+      <tr class="s4"><td>length</td><td><b>short</b> · medium · long (depends on the type)</td></tr>
+      <tr class="s5"><td>preference</td><td><b>auto</b> · speed · capability</td></tr>
     </table></div>
-    <div class="caption">Options are fixed: to change one, <span class="underline-pink">create a new summarizer</span>.</div>
+    <div class="caption s6">Options are fixed: to change one, <span class="underline-pink">create a new summarizer</span>.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

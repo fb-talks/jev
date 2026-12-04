@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .lead { top: 200px; font-size: 32px; }
   .code { position: absolute; left: 80px; top: 300px; width: 1000px; font-size: 22px; }
   .tbl { position: absolute; left: 1130px; right: 80px; top: 300px; padding: 22px 24px 8px; }
@@ -25,7 +27,7 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>08a · Rewriter API</small>Rewriter API</div>
     <div class="source">developer.chrome.com/docs/ai/rewriter-api</div>
@@ -46,8 +48,8 @@
       <tr><td>length</td><td>shorter · <b>as-is</b> · longer</td></tr>
     </table></div>
     <div class="grid grid--2 ba">
-      <div class="card box box--grey"><span class="tag">Before</span><p>"hey, the app keeps crashing when i upload pics. fix it asap pls!!"</p></div>
-      <div class="card box box--pink"><span class="tag">After (Chrome 158)</span><p>"I am experiencing persistent application crashes when attempting to upload images. This issue necessitates prompt attention and resolution."</p></div>
+      <div class="card box box--grey s1"><span class="tag">Before</span><p>"hey, the app keeps crashing when i upload pics. fix it asap pls!!"</p></div>
+      <div class="card box box--pink s2"><span class="tag">After (Chrome 158)</span><p>"I am experiencing persistent application crashes when attempting to upload images. This issue necessitates prompt attention and resolution."</p></div>
     </div>
   </div>
 </div>

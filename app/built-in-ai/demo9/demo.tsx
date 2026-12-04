@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { getLanguageDetector, getTranslator, languageName, translatorLanguages, type LanguageDetector, type Translator } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, box, button, errorText, page } from "../_lib/ui";
 
 // A support inbox in many languages (written for the demo)
 const messages = [
@@ -116,7 +116,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 9 · Detect, then translate"
         text="A support inbox in many languages, translated into Italian on the device. The detected language becomes the sourceLanguage of the translator."

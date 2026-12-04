@@ -170,3 +170,47 @@ export const getProofreader = () => global()?.Proofreader as WritingConstructor<
 
 // English in, context and output: the languages of the writing demos
 export const englishWriting = { expectedInputLanguages: ["en"], expectedContextLanguages: ["en"], outputLanguage: "en" };
+
+// ---------- Decisions API (window.DecisionModel): an explainer of the Chrome Built-in AI team, in Dev Trial ----------
+// Not in the Chrome docs yet: github.com/explainers-by-googlers/decisions-api and web-ai.studio/docs/decisions.
+// chrome://flags/#decisions-api turns it on; the Web AI Studio extension adds it to every page (a polyfill).
+
+export type DecisionQuestion =
+  | { id: string; type: "boolean"; prompt: string }
+  | { id: string; type: "choice" | "score"; prompt: string; options: { label: string; description?: string }[] };
+
+export type DecisionSchema = {
+  expectedInputs?: { type: "text"; languages?: string[] }[];
+  questions: DecisionQuestion[];
+};
+
+// One answer per question. The explainer and the web-ai.studio docs differ on two details, so both are allowed:
+// probabilities as an object { label: p } or a list [{ label, probability }], and score or expectedScore.
+export type Decision = {
+  id: string;
+  label: string;
+  confidence: number;
+  probability?: number;
+  score?: number;
+  expectedScore?: number;
+  probabilities?: Record<string, number> | { label: string; probability: number }[];
+};
+
+export interface DecisionModel {
+  decide(input: string, options?: { signal?: AbortSignal }): Promise<Record<string, Decision>>;
+  destroy(): void;
+}
+
+interface DecisionModelConstructor {
+  availability(schema?: DecisionSchema): Promise<Availability>;
+  create(schema: DecisionSchema & { signal?: AbortSignal; monitor?: (m: DownloadMonitor) => void }): Promise<DecisionModel>;
+}
+
+export const getDecisionModel = () => global()?.DecisionModel as DecisionModelConstructor | undefined;
+
+// The probabilities of a decision as [label, p] pairs, most likely first, whatever their shape
+export const decisionProbabilities = (d: Decision): [string, number][] => {
+  const p = d.probabilities;
+  const pairs: [string, number][] = Array.isArray(p) ? p.map((x) => [x.label, x.probability]) : Object.entries(p ?? {});
+  return pairs.sort((a, b) => b[1] - a[1]);
+};

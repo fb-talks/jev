@@ -10,7 +10,7 @@ import {
   type DownloadProgressEvent,
   type Translator,
 } from "../_lib/ai";
-import { AvailabilityStates, DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
+import { AvailabilityStates, DemoHeader, NotSupported, box, button, errorText, field, page } from "../_lib/ui";
 
 const sample = "Hi! My order arrived yesterday, but the box was damaged and one of the cups is broken. Can you send me a replacement, or should I return the whole set?";
 
@@ -85,7 +85,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       value={value}
       onChange={(e) => onChange(e.target.value)}
       disabled={busy}
-      className="rounded-lg border border-zinc-300 bg-transparent p-2 dark:border-zinc-700"
+      className={field}
     >
       {translatorLanguages.map((l) => (
         <option key={l} value={l}>
@@ -96,7 +96,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 7 · Translator"
         text='One translator per language pair. Every pair reports "downloadable" until a site creates a translator for it: a page cannot learn which language packs you already have.'
@@ -137,7 +137,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={4}
-          className="rounded-xl border border-zinc-300 bg-transparent p-3 text-sm dark:border-zinc-700"
+          className={field}
         />
 
         <div className="flex flex-wrap items-center gap-3">

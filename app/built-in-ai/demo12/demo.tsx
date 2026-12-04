@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getProofreader, type DownloadProgressEvent, type ProofreadResult, type Proofreader } from "../_lib/ai";
-import { DemoHeader, NotSupported, box, button, errorText, TrialNotice } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText, TrialNotice, chip, field, page } from "../_lib/ui";
 
 const samples = [
   "I seen him yesterday at the store, and he bought two loafs of bread.",
@@ -70,7 +70,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader title="Demo 12 · Proofreader" text="Write with some mistakes: the errors are highlighted (hover for the correction) and the corrected text is ready to replace yours." />
 
       <TrialNotice flag="proofreader-api" />
@@ -80,19 +80,22 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       {supported === false && <NotSupported api="Proofreader" flag="proofreader-api" />}
 
       <section className="flex flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
-          {samples.map((s) => (
-            <button key={s} onClick={() => setText(s)} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
-              {s.slice(0, 40)}…
+        {/* the inputs, in one card */}
+        <div className={`${box} flex flex-col gap-4`}>
+          <div className="flex flex-wrap gap-2">
+            {samples.map((s) => (
+              <button key={s} onClick={() => setText(s)} className={chip}>
+                {s.slice(0, 40)}…
+              </button>
+            ))}
+          </div>
+          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={field} />
+          <div className="flex flex-wrap items-center gap-3">
+            <button className={button} onClick={proofread} disabled={busy || !text.trim()}>
+              {busy ? (progress !== undefined && progress < 1 ? `Downloading ${Math.round(progress * 100)}%…` : "Proofreading…") : "Proofread"}
             </button>
-          ))}
-        </div>
-        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className="rounded-xl border border-zinc-300 bg-transparent p-3 dark:border-zinc-700" />
-        <div className="flex flex-wrap items-center gap-3">
-          <button className={button} onClick={proofread} disabled={busy || !text.trim()}>
-            {busy ? (progress !== undefined && progress < 1 ? `Downloading ${Math.round(progress * 100)}%…` : "Proofreading…") : "Proofread"}
-          </button>
-          {ms !== undefined && <span className="text-sm text-zinc-500">{ms} ms</span>}
+            {ms !== undefined && <span className="text-sm text-zinc-500">{ms} ms</span>}
+          </div>
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
 

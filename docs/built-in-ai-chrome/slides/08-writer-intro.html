@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Writer and Rewriter</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Opening of "8. Writer e Rewriter API" in the script (01-built-in-ai-chrome-script.md, "08 · Writer e Rewriter in un'immagine").
+  Writer: a task becomes a new email. Rewriter: a rude message becomes a polite one. Both texts come from slides 08 and 08a (Chrome 158).
+  Layout and timeline: the section openers in _shared/anim.css (class "intro": 12 s, stops at 1.5 s, 4.5 s, 6.6 s).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline: see "Section openers" in _shared/anim.css */
+  .in, .out { min-height: 0; height: 400px; }
+  .part + .part { margin-top: 26px; }
+  .part .text { margin-top: 8px; font-size: 24px; line-height: 1.4; }
+  .part .text.rude { color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="frame intro">
+  <div class="stage">
+    <div class="hero"><span class="hero-n">Built-in AI APIs · 4 / 7</span><h1>Writer and Rewriter</h1><p>New text, or <b>your text, revised</b>.</p></div>
+    <div class="kicker"><small>08 · Writer and Rewriter</small>Writer and Rewriter</div>
+    <div class="lead">New text, or <b>your text, revised</b>.</div>
+
+    <div class="card in">
+      <div class="part r1"><span class="label">Writer · a task</span><p class="text">"An inquiry to my bank about how to enable wire transfers."</p></div>
+      <div class="part r3"><span class="label">Rewriter · a text</span><p class="text rude">"hey, the app keeps crashing when i upload pics. fix it asap pls!!"</p></div>
+    </div>
+
+    <div class="wire wire--in"></div>
+    <div class="dot dot--in"></div>
+    <div class="model"><b>Writer<br>Rewriter</b><small>the foundation<br>model</small></div>
+    <div class="wire wire--out"></div>
+    <div class="dot dot--out"></div>
+
+    <div class="card out">
+      <div class="part o1"><span class="label">A new email</span><p class="text">"Dear Customer Service, I am writing to inquire about enabling wire transfers on my account…"</p></div>
+      <div class="part o3"><span class="label">More formal</span><p class="text">"I am experiencing persistent application crashes when attempting to upload images…"</p></div>
+    </div>
+
+    <div class="caption">Writer <b>creates</b>, Rewriter <span class="underline-pink">revises</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

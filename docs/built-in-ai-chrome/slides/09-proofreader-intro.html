@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Proofreader API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Opening of "9. Proofreader API" in the script (01-built-in-ai-chrome-script.md, "09 · Il Proofreader in un'immagine").
+  "I seen him… two loafs of bread" (the example of the Chrome page): the errors are marked, then fixed.
+  Layout and timeline: the section openers in _shared/anim.css (class "intro": 12 s, stops at 1.5 s, 4.5 s, 6.6 s).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline: see "Section openers" in _shared/anim.css */
+  .in .text, .out .text { font-size: 32px; line-height: 1.5; margin-top: 24px; }
+  .err { color: var(--red); text-decoration: underline wavy var(--red); text-underline-offset: 6px; }
+  .fix { color: var(--pink); font-weight: 700; }
+  .count { margin-top: 26px; font-family: var(--mono); font-size: 24px; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="frame intro">
+  <div class="stage">
+    <div class="hero"><span class="hero-n">Built-in AI APIs · 5 / 7</span><h1>Proofreader API</h1><p>Errors fixed <b>before Send</b>.</p></div>
+    <div class="kicker"><small>09 · Proofreader API</small>Proofreader API</div>
+    <div class="lead">Errors fixed <b>before Send</b>.</div>
+
+    <div class="card in">
+      <span class="label">The user writes</span>
+      <p class="text r1">I <span class="err">seen</span> him yesterday at the store, and he bought two <span class="err">loafs</span> of bread.</p>
+    </div>
+
+    <div class="wire wire--in"></div>
+    <div class="dot dot--in"></div>
+    <div class="model"><b>Proofreader</b><small>its own model<br>on the device</small></div>
+    <div class="wire wire--out"></div>
+    <div class="dot dot--out"></div>
+
+    <div class="card out">
+      <span class="label">correctedInput</span>
+      <p class="text o1">I <span class="fix">saw</span> him yesterday at the store, and he bought two <span class="fix">loaves</span> of bread.</p>
+      <p class="count o2">corrections: 2 · startIndex, endIndex</p>
+    </div>
+
+    <div class="caption">Grammar, spelling, punctuation: <span class="underline-pink">on the device</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { english, getSummarizer, type Availability, type DownloadProgressEvent } from "../_lib/ai";
-import { AvailabilityStates, DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
+import { AvailabilityStates, DemoHeader, NotSupported, box, button, errorText, page } from "../_lib/ui";
 
 type Attempt = { when: string; active: boolean; state?: Availability; status: "waiting" | "ok" | "error"; result?: string; progress?: number; startedAt: number; seconds?: number };
 
@@ -75,7 +75,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   }, []);
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 2 · User activation"
         text='"downloadable": without a gesture create() is refused. "downloading": create() waits for the download to end. "available": it works anyway.'

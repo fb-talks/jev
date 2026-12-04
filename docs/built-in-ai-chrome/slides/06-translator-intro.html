@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Translator API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Opening of "6. Translator API" in the script (01-built-in-ai-chrome-script.md, "06 · Il Translator in un'immagine").
+  A support message in Japanese goes into the Translator (ja → it, a language pack) and comes out in Italian. The translation is illustrative, not measured.
+  Layout and timeline: the section openers in _shared/anim.css (class "intro": 12 s, stops at 1.5 s, 4.5 s, 6.6 s).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline: see "Section openers" in _shared/anim.css */
+  .in .text, .out .text { font-size: 30px; }
+</style>
+</head>
+<body>
+<div class="frame intro">
+  <div class="stage">
+    <div class="hero"><span class="hero-n">Built-in AI APIs · 2 / 7</span><h1>Translator API</h1><p>Any language in, <b>yours</b> out.</p></div>
+    <div class="kicker"><small>06 · Translator API</small>Translator API</div>
+    <div class="lead">Any language in, <b>yours</b> out.</div>
+
+    <div class="card in">
+      <span class="label">A customer writes · ja</span>
+      <p class="text r1">アプリで写真をアップロードすると落ちます。</p>
+      <p class="text r2">今日中に直せますか？</p>
+    </div>
+
+    <div class="wire wire--in"></div>
+    <div class="dot dot--in"></div>
+    <div class="model"><b>Translator</b><small>ja → it<br>language pack</small></div>
+    <div class="wire wire--out"></div>
+    <div class="dot dot--out"></div>
+
+    <div class="card out">
+      <span class="label">The agent reads · it</span>
+      <p class="text o1">L'app si blocca quando carico le foto.</p>
+      <p class="text o2">Potete sistemarlo oggi?</p>
+    </div>
+
+    <div class="caption">Two languages, one chat, <span class="underline-pink">no server</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getLanguageDetector, languageName, type Detection, type DownloadProgressEvent, type LanguageDetector } from "../_lib/ai";
-import { DemoHeader, NotSupported, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, NotSupported, box, button, errorText, chip, field, page } from "../_lib/ui";
 
 // Texts to try: a long one, short ones, a single word, two languages mixed
 const examples = [
@@ -64,7 +64,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   const sure = top && top.confidence >= threshold;
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 8 · Language Detector"
         text="Type, or pick an example: the top 5 languages with their confidence. Try a single word to see why short texts need a threshold."
@@ -89,7 +89,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
             <button
               key={e}
               onClick={() => detect(e)}
-              className="rounded-full border border-zinc-300 px-3 py-1 text-sm hover:border-indigo-500 dark:border-zinc-700"
+              className={chip}
             >
               {e}
             </button>
@@ -100,7 +100,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
           value={text}
           onChange={(e) => detect(e.target.value)}
           rows={3}
-          className="rounded-xl border border-zinc-300 bg-transparent p-3 dark:border-zinc-700"
+          className={field}
         />
 
         <label className="flex items-center gap-3 text-sm">

@@ -1199,17 +1199,23 @@ steps.setAttribute("aria-hidden", "true");
 // Bottom right, in the same row as the slide number on the left (before the Notes button, when it shows)
 dockRight.prepend(steps);
 let stepsShown = "";
+// The step on screen in the slides window (sent over the channel): the notes window highlights that one, not the step
+// of its own copy of the slide, which never gets past the first stop
+let stepNow = 0;
+let remoteStep = null;
 const showSteps = (t) => {
   // A step starts when → takes the slide past its stop: waiting at a stop is still the step before (in an opening
   // transition, before the first stop is passed: none yet)
   const total = stops.length + (leadStep ? 1 : 0);
   const done = stops.filter((x) => x * loop < t - 1).length + (leadStep ? 1 : 0);
-  const key = stops.length ? `${done}/${total}` : "";
+  if (!presenter && done !== stepNow) { stepNow = done; send({ step: done, tab: tabId }); }
+  const lit = presenter && remoteStep !== null ? remoteStep : done;
+  const key = stops.length ? `${done}/${total}/${lit}` : "";
   if (key === stepsShown) return;
   stepsShown = key;
   steps.innerHTML = stops.length ? Array.from({ length: total }, (_, i) => `<i class="${i < done ? "done" : ""}"></i>`).join("") : "";
   // In the notes, the spoken parts of the step on screen stand out (slides with stops only)
-  notesBody.querySelectorAll(".notes-part").forEach((p) => p.classList.toggle("current", stops.length > 0 && +p.dataset.step === done - 1));
+  notesBody.querySelectorAll(".notes-part").forEach((p) => p.classList.toggle("current", stops.length > 0 && +p.dataset.step === lit - 1));
 };
 
 const watch = () => {
@@ -1239,7 +1245,7 @@ if (!tabId) {
   try { sessionStorage.setItem("anim-tab", tabId); } catch {}
 }
 let usedAt = document.hasFocus() ? Date.now() : 0;
-const announce = () => send({ slide: file, tab: tabId, at: usedAt });
+const announce = () => send({ slide: file, tab: tabId, at: usedAt, step: stepNow });
 let leader = null;
 try { leader = JSON.parse(sessionStorage.getItem("anim-leader")); } catch {}
 const follow = (data) => {
@@ -1247,6 +1253,7 @@ const follow = (data) => {
   leader = { tab: data.tab, at: Math.max(data.at, leader?.tab === data.tab ? leader.at : 0) };
   try { sessionStorage.setItem("anim-leader", JSON.stringify(leader)); } catch {}
   if (data.slide !== file) location.replace(`${data.slide}?notes`);
+  else if (data.step !== undefined) remoteStep = data.step;
 };
 const mine = (data) => !data.tab || data.tab === tabId;
 if (channel) channel.onmessage = ({ data }) => {
@@ -1255,6 +1262,7 @@ if (channel) channel.onmessage = ({ data }) => {
   if (data.author) applyAuthor(data.author);
   if (presenter) {
     if (data.slide && data.tab) follow(data);
+    else if (data.step !== undefined && (!leader || data.tab === leader.tab)) remoteStep = data.step;
     return;
   }
   if (data.hello) announce();

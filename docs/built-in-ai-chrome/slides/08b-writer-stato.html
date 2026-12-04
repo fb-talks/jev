@@ -13,27 +13,29 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .grid { top: 220px; }
   .grid pre { font-size: 21px; padding: 20px 24px; margin-top: 12px; }
   .row2 { top: 620px; }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>08b · Writer & Rewriter</small>Status, streaming and stopping</div>
     <div class="source">writer-api · rewriter-api</div>
     <div class="grid grid--2">
       <div class="card box"><span class="tag">The pages</span><h3>Developer trial</h3><ul><li>Origin trial: Chrome 137 to 148 (Writer and Rewriter together)</li><li>On localhost: <code>chrome://flags/#writer-api</code>, <code>#rewriter-api</code></li></ul></div>
-      <div class="card box box--pink"><span class="tag">Chrome 158, November 2026</span><h3>Still behind a flag</h3><p>A clean Chrome profile has no <code>Writer</code> and no <code>Rewriter</code>: turn on the flags (or join the origin trial), and always check <code>'Writer' in self</code>.</p></div>
+      <div class="card box box--pink s1"><span class="tag">Chrome 158, November 2026</span><h3>Still behind a flag</h3><p>A clean Chrome profile has no <code>Writer</code> and no <code>Rewriter</code>: turn on the flags (or join the origin trial), and always check <code>'Writer' in self</code>.</p></div>
     </div>
     <div class="grid grid--2 row2">
-      <div class="card box"><span class="tag">As it is written</span>
+      <div class="card box s2"><span class="tag">As it is written</span>
 <pre><span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> writer.writeStreaming(task)) {
   box.append(chunk);
 }
 <span class="c">// rewriter.rewriteStreaming(text)</span></pre></div>
-      <div class="card box"><span class="tag">Stop and free</span>
+      <div class="card box s2" style="--d:0.3s"><span class="tag">Stop and free</span>
 <pre>Writer.create({ signal: controller.signal });
 writer.write(task, { signal: controller.signal });
 writer.destroy();</pre><p style="margin-top:12px">iframes: <code>allow="writer"</code>, <code>allow="rewriter"</code> · not in Web Workers</p></div>

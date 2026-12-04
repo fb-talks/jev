@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Decisions API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Opening of "11. Decisions API" in the script (01-built-in-ai-chrome-script.md, "11 · La Decisions API in un'immagine").
+  A support message goes into DecisionModel with three questions and comes out as three values, each with its
+  confidence. The values are illustrative, not measured (the API is in Dev Trial).
+  Layout and timeline: the section openers in _shared/anim.css (class "intro": 12 s, stops at 1.5 s, 4.5 s, 6.6 s).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline: see "Section openers" in _shared/anim.css */
+  .intro .model b { font-size: 34px; }
+  .in .text { font-size: 30px; line-height: 1.45; }
+  .qs { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .qs code { font-family: var(--mono); font-size: 20px; padding: 6px 12px; border-radius: 10px; background: var(--stage); }
+  .ans { display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; gap: 16px; margin-top: 22px; }
+  .ans code { font-family: var(--mono); font-size: 22px; color: #6b7280; }
+  .ans b { font-family: var(--hand); font-size: 44px; font-weight: 400; color: var(--pink); }
+  .ans span { font-family: var(--mono); font-size: 22px; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="frame intro">
+  <div class="stage">
+    <div class="hero"><span class="hero-n">Built-in AI APIs · 7 / 7</span><h1>Decisions API</h1><p>A text in, <b>a decision</b> out.</p></div>
+    <div class="kicker"><small>11 · Decisions API</small>Decisions API</div>
+    <div class="lead">A text in, <b>a decision</b> out.</div>
+
+    <div class="card in">
+      <span class="label">A support message</span>
+      <p class="text r1">"Urgent: our production database crashes and customers cannot sign in!"</p>
+      <div class="qs r3"><code>category?</code><code>urgency 1–4?</code><code>contains secrets?</code></div>
+    </div>
+
+    <div class="wire wire--in"></div>
+    <div class="dot dot--in"></div>
+    <div class="model"><b>DecisionModel</b><small>dev trial<br>one pass, no text</small></div>
+    <div class="wire wire--out"></div>
+    <div class="dot dot--out"></div>
+
+    <div class="card out">
+      <span class="label">Values for your code</span>
+      <div class="ans o1"><code>category</code><b>bug</b><span>0.92</span></div>
+      <div class="ans o2"><code>urgency</code><b>4</b><span>0.88</span></div>
+      <div class="ans o3"><code>contains_secrets</code><b>false</b><span>0.97</span></div>
+    </div>
+
+    <div class="caption">No paragraph to parse: <span class="underline-pink">a value your code can use</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

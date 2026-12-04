@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Language Detector API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Opening of "7. Language Detector API" in the script (01-built-in-ai-chrome-script.md, "07 · Il Language Detector in un'immagine").
+  "Hallo und herzlich willkommen!" goes into the Language Detector and comes out as a ranked list: de 0.9994, en 0.0004, nl 0.0001 (the example of the Chrome page).
+  Layout and timeline: the section openers in _shared/anim.css (class "intro": 12 s, stops at 1.5 s, 4.5 s, 6.6 s).
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline: see "Section openers" in _shared/anim.css */
+  .in .text { font-size: 40px; font-family: var(--hand); margin-top: 60px; }
+  .row { display: grid; grid-template-columns: 60px 1fr 110px; align-items: center; gap: 18px; margin-top: 26px; font-family: var(--mono); font-size: 28px; }
+  .row .bar { height: 20px; }
+  .row span:last-child { text-align: right; color: #6b7280; }
+  .row:first-of-type span:last-child { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="frame intro">
+  <div class="stage">
+    <div class="hero"><span class="hero-n">Built-in AI APIs · 3 / 7</span><h1>Language Detector API</h1><p>A text in, <b>its language</b> out.</p></div>
+    <div class="kicker"><small>07 · Language Detector API</small>Language Detector API</div>
+    <div class="lead">A text in, <b>its language</b> out.</div>
+
+    <div class="card in">
+      <span class="label">Some text</span>
+      <p class="text r1">"Hallo und herzlich willkommen!"</p>
+    </div>
+
+    <div class="wire wire--in"></div>
+    <div class="dot dot--in"></div>
+    <div class="model"><b>Language Detector</b><small>a very small<br>expert model</small></div>
+    <div class="wire wire--out"></div>
+    <div class="dot dot--out"></div>
+
+    <div class="card out">
+      <span class="label">Ranked, with a confidence</span>
+      <div class="row o1"><span>de</span><div class="bar"><i style="--w:99.9%"></i></div><span>0.9994</span></div>
+      <div class="row o2"><span>en</span><div class="bar bar--grey"><i style="--w:1%"></i></div><span>0.0004</span></div>
+      <div class="row o3"><span>nl</span><div class="bar bar--grey"><i style="--w:1%"></i></div><span>0.0001</span></div>
+    </div>
+
+    <div class="caption">Before translating: <span class="underline-pink">which language is it?</span></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

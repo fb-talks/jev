@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { english, getSummarizer, sampleText, type Availability, type DownloadProgressEvent } from "../_lib/ai";
-import { DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, SourceText, box, button, errorText, page } from "../_lib/ui";
 
 type Step = { label: string; detail?: string; status: "todo" | "running" | "done" | "stop" };
 
@@ -66,7 +66,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 3 · Check, download, create"
         text="Is the API there, is the model ready, create the summarizer (downloading the model if needed), then a first summary."

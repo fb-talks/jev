@@ -13,37 +13,50 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s (sN classes, see _shared/anim.css);
+     step 3 also fills the download bar, 4.8–5.9s.
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 1060px; }
   .steps { position: absolute; left: 1190px; right: 80px; top: 210px; display: grid; gap: 22px; }
   .steps .box { padding: 24px 30px; }
   .steps .box h3 { font-size: 36px; margin-bottom: 8px; }
   .steps .box p { font-size: 24px; margin: 0; }
+  /* Step 3: a simulated model download, 0 → 100% between 4.8 s and 5.9 s (before the stop at 6.0 s) */
+  @property --p { syntax: "<integer>"; inherits: false; initial-value: 0; }
+  .dl { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+  .dl .bar { flex: 1; height: 18px; }
+  .dl .bar > i { width: 0; animation-name: dl-fill; animation-delay: 4.8s; animation-fill-mode: backwards; }
+  .dl .pct { width: 150px; font-family: var(--mono); font-size: 22px; color: var(--pink); animation-name: dl-count; animation-delay: 4.8s; animation-fill-mode: backwards; counter-reset: p var(--p); }
+  .dl .pct::before { content: counter(p) "%"; }
+  @keyframes dl-fill { 0% { width: 0 } 11%, 100% { width: 100% } }
+  @keyframes dl-count { 0% { --p: 0 } 11%, 100% { --p: 100 } }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>05a · Summarizer API</small>Check, download, create</div>
     <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
-    <pre class="code"><span class="k">if</span> (<span class="k">'Summarizer'</span> <span class="k">in</span> self) {
-  <span class="k">const</span> availability = <span class="k">await</span> Summarizer.availability();
-  <span class="k">if</span> (availability === <span class="k">'unavailable'</span>) <span class="k">return</span>;
+    <pre class="code"><span class="s1"><span class="k">if</span> (<span class="k">'Summarizer'</span> <span class="k">in</span> self) {</span>
+<span class="s2">  <span class="k">const</span> availability = <span class="k">await</span> Summarizer.availability();
+  <span class="k">if</span> (availability === <span class="k">'unavailable'</span>) <span class="k">return</span>;</span>
 
-  <span class="c">// 'downloadable': start only after a user gesture</span>
+<span class="s3">  <span class="c">// 'downloadable': start only after a user gesture</span>
   <span class="k">if</span> (navigator.userActivation.isActive) {
-    <span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create({
-      monitor(m) {
+    <span class="k">const</span> summarizer = <span class="k">await</span> Summarizer.create({</span>
+<span class="s4">      monitor(m) {
         m.addEventListener(<span class="k">'downloadprogress'</span>, (e) => {
           console.log(`Downloaded ${e.loaded * 100}%`);
         });
-      },
-    });
-  }
-}</pre>
+      },</span>
+<span class="s3">    });
+  }</span>
+<span class="s1">}</span></pre>
     <div class="steps">
-      <div class="card box"><span class="tag">1</span><h3>Is it there?</h3><p><code>'Summarizer' in self</code></p></div>
-      <div class="card box"><span class="tag">2</span><h3>Is the model ready?</h3><p><code>availability()</code>: unavailable, downloadable, downloading, available</p></div>
-      <div class="card box box--pink"><span class="tag">3</span><h3>Create it</h3><p><code>create()</code> starts the download, <code>downloadprogress</code> tells you how far it is</p></div>
+      <div class="card box s1"><span class="tag">1</span><h3>Is it there?</h3><p><code>'Summarizer' in self</code></p></div>
+      <div class="card box s2"><span class="tag">2</span><h3>Is the model ready?</h3><p><code>availability()</code>: unavailable, downloadable, downloading, available</p></div>
+      <div class="card box box--pink s3"><span class="tag">3</span><h3>Create it</h3><p><code>create()</code> starts the download, <code>downloadprogress</code> tells you how far it is</p>
+        <div class="dl"><div class="bar"><i></i></div><span class="pct"></span></div></div>
     </div>
   </div>
 </div>

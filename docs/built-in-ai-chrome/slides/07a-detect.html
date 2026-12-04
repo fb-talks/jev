@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 1000px; font-size: 24px; }
   .out { position: absolute; left: 1130px; right: 80px; top: 210px; padding: 28px 32px; }
   .out .row { display: grid; grid-template-columns: 60px 1fr 120px; align-items: center; gap: 16px; height: 56px; font-family: var(--mono); font-size: 24px; }
@@ -25,7 +27,7 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>07a · Language Detector API</small>detect()</div>
     <div class="source">developer.chrome.com/docs/ai/language-detection</div>
@@ -39,13 +41,13 @@
   <span class="c">// ranked: most likely first</span>
   console.log(result.detectedLanguage, result.confidence);
 }</pre>
-    <div class="card out"><span class="tag" style="display:block;font-size:18px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:10px">Output of the page</span>
+    <div class="card out s1"><span class="tag" style="display:block;font-size:18px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:10px">Output of the page</span>
       <div class="row row--top"><span>de</span><div class="bar"><i style="width:99.9%"></i></div><span>0.9994</span></div>
       <div class="row"><span>en</span><div class="bar"><i style="width:1%"></i></div><span>0.0004</span></div>
       <div class="row"><span>nl</span><div class="bar"><i style="width:1%"></i></div><span>0.0001</span></div>
       <div class="row"><span>…</span><span></span><span></span></div>
     </div>
-    <div class="card warn"><b>Careful with short texts:</b> single words and very short phrases are not accurate. Check the confidence, and below your threshold answer "unknown".</div>
+    <div class="card warn s2"><b>Careful with short texts:</b> single words and very short phrases are not accurate. Check the confidence, and below your threshold answer "unknown".</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

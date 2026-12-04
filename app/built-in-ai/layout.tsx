@@ -14,7 +14,14 @@ export default function Layout({ children }: LayoutProps<"/built-in-ai">) {
         ←
       </Link>
       <DemoNav />
-      {children}
+      {/* Geist (globals.css sets Arial on the body) and a soft glow behind the page */}
+      <div className="relative flex flex-1 flex-col font-sans">
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgb(99_102_241/0.12),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgb(99_102_241/0.18),transparent)]"
+        />
+        {children}
+      </div>
     </>
   );
 }

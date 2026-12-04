@@ -13,24 +13,26 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .lead { top: 200px; }
   .grid { top: 370px; grid-template-columns: 1.15fr 1fr; }
   .note { position: absolute; left: 80px; right: 80px; top: 850px; font-size: 26px; color: #4a5263; }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>10 · Prompt API</small>Prompt API</div>
     <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
     <p class="lead">Summarizer, Translator, Writer… each does <b>one job</b>. The Prompt API is for everything else: your own prompts to Gemini Nano.</p>
     <div class="grid">
-      <div class="card box"><span class="tag">Use cases on the page</span><h3>For everything else</h3>
+      <div class="card box s1"><span class="tag">Use cases on the page</span><h3>For everything else</h3>
         <ul><li>AI search over the content of a page</li><li>A news feed classified by topic</li><li>Custom content filters</li><li>In extensions: calendar events, contacts from a page</li></ul></div>
-      <div class="card box box--pink"><span class="tag">Status</span><h3>Web: Chrome 148</h3>
-        <ul><li>Extensions: Chrome 138</li><li>Text, image and audio in; text out</li><li>Languages: en, ja, es, de, fr</li><li>Context window: <b>9,216 tokens</b> (Chrome 158)</li></ul></div>
+      <div class="card box box--pink s2"><span class="tag">Status</span><h3>Web: Chrome 148</h3>
+        <ul><li>Extensions: Chrome 138</li><li>Text, image and audio in; text out</li><li>Languages: en, ja, es, de, fr</li><li class="s3">Context window: <b>9,216 tokens</b> (Chrome 158)</li></ul></div>
     </div>
-    <div class="note">Same requirements as the other APIs on the foundation model. Audio input needs a GPU.</div>
+    <div class="note s2" style="--d:0.4s">Same requirements as the other APIs on the foundation model. Audio input needs a GPU.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

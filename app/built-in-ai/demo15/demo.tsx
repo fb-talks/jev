@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { getLanguageModel, readStream } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, box, button, errorText, chip, field, page } from "../_lib/ui";
 
 // The photos of the project (public/samples), or one of yours
 const samples = ["/samples/dog.jpg", "/samples/pug.jpg", "/samples/cars.jpg", "/samples/objects.jpg"];
@@ -46,7 +46,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader title="Demo 15 · Ask about an image" text="Pick a photo (or upload one) and ask a question: the image never leaves the device." />
 
       {code}
@@ -70,12 +70,12 @@ export default function Demo({ code }: { code: React.ReactNode }) {
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             {questions.map((q) => (
-              <button key={q} onClick={() => setQuestion(q)} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
+              <button key={q} onClick={() => setQuestion(q)} className={chip}>
                 {q}
               </button>
             ))}
           </div>
-          <textarea value={question} onChange={(e) => setQuestion(e.target.value)} rows={2} className="rounded-lg border border-zinc-300 bg-transparent p-2 text-sm dark:border-zinc-700" />
+          <textarea value={question} onChange={(e) => setQuestion(e.target.value)} rows={2} className={field} />
           <button className={`${button} self-start`} onClick={ask} disabled={busy || !question.trim()}>
             {busy ? "Looking…" : "Ask"}
           </button>

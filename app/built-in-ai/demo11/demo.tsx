@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { englishWriting, getRewriter, readStream, type RewriterOptions } from "../_lib/ai";
-import { DemoHeader, NotSupported, SourceText, box, button, errorText, TrialNotice } from "../_lib/ui";
+import { DemoHeader, NotSupported, SourceText, box, button, errorText, TrialNotice, chip, field, page } from "../_lib/ui";
 
 type Options = Required<Pick<RewriterOptions, "tone" | "length" | "format">>;
 
@@ -57,10 +57,8 @@ export default function Demo({ code }: { code: React.ReactNode }) {
     }
   }
 
-  const field = "rounded-lg border border-zinc-300 bg-transparent p-2 text-sm dark:border-zinc-700";
-
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader title="Demo 11 · Rewriter" text="The same message, rewritten with different options. The newest result is on top: compare it with the original." />
 
       <TrialNotice flag="rewriter-api" />
@@ -70,34 +68,37 @@ export default function Demo({ code }: { code: React.ReactNode }) {
       {supported === false && <NotSupported api="Rewriter" flag="rewriter-api" />}
 
       <section className="flex flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
-          {samples.map((s) => (
-            <button key={s} onClick={() => setText(s)} className="rounded-full border border-zinc-300 px-3 py-1 text-xs hover:border-indigo-500 dark:border-zinc-700">
-              {s.slice(0, 40)}…
-            </button>
-          ))}
+        {/* the inputs, in one card */}
+        <div className={`${box} flex flex-col gap-4`}>
+          <div className="flex flex-wrap gap-2">
+            {samples.map((s) => (
+              <button key={s} onClick={() => setText(s)} className={chip}>
+                {s.slice(0, 40)}…
+              </button>
+            ))}
+          </div>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-mono text-zinc-500">message: the text to rewrite · 1st argument of rewriteStreaming()</span>
+            <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={field} />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-mono text-zinc-500">context: what the text is for · {"{ context }"}, 2nd argument</span>
+            <input value={context} onChange={(e) => setContext(e.target.value)} className={field} />
+          </label>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {(Object.keys(choices) as (keyof typeof choices)[]).map((k) => (
+              <label key={k} className="flex flex-col gap-1 text-sm">
+                <span className="font-mono text-zinc-500">{k}</span>
+                <select value={options[k]} onChange={(e) => setOptions({ ...options, [k]: e.target.value })} className={field}>
+                  {choices[k].map((v) => <option key={v}>{v}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          <button className={`${button} self-start`} onClick={rewrite} disabled={busy || !text.trim()}>
+            {busy ? "Rewriting…" : "Rewrite"}
+          </button>
         </div>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-mono text-zinc-500">message: the text to rewrite · 1st argument of rewriteStreaming()</span>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={field} />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-mono text-zinc-500">context: what the text is for · {"{ context }"}, 2nd argument</span>
-          <input value={context} onChange={(e) => setContext(e.target.value)} className={field} />
-        </label>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {(Object.keys(choices) as (keyof typeof choices)[]).map((k) => (
-            <label key={k} className="flex flex-col gap-1 text-sm">
-              <span className="font-mono text-zinc-500">{k}</span>
-              <select value={options[k]} onChange={(e) => setOptions({ ...options, [k]: e.target.value })} className={field}>
-                {choices[k].map((v) => <option key={v}>{v}</option>)}
-              </select>
-            </label>
-          ))}
-        </div>
-        <button className={`${button} self-start`} onClick={rewrite} disabled={busy || !text.trim()}>
-          {busy ? "Rewriting…" : "Rewrite"}
-        </button>
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         {results.length > 0 && <SourceText text={text} label="Original" />}

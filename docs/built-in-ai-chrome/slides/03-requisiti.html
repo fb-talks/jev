@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (11s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s, 7.5s, 9.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .lead { top: 200px; font-size: 30px; }
   .grid { top: 330px; }
   .box h3 { font-size: 40px; }
@@ -22,19 +24,19 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 11s">
   <div class="stage">
     <div class="kicker"><small>03 · Get started</small>What you need</div>
     <div class="source">developer.chrome.com/docs/ai/get-started</div>
     <p class="lead">For the APIs on the foundation model: <code>Prompt</code> <code>Summarizer</code> <code>Writer</code> <code>Rewriter</code> <code>Proofreader</code></p>
     <div class="grid grid--4">
-      <div class="card box"><span class="tag">OS</span><h3>Desktop</h3><ul><li>Windows 10 / 11</li><li>macOS 13+</li><li>Linux</li><li>ChromeOS on Chromebook Plus</li></ul></div>
-      <div class="card box"><span class="tag">Storage</span><h3>22 GB free</h3><p>On the volume of the Chrome profile. The model is smaller, but below 10 GB free it is removed.</p></div>
-      <div class="card box box--pink"><span class="tag">GPU or CPU</span><h3>&gt; 4 GB VRAM</h3><p>or a CPU with 16 GB of RAM and 4+ cores. Audio input in the Prompt API needs a GPU.</p></div>
-      <div class="card box"><span class="tag">Network</span><h3>Unmetered</h3><p>Only for the first download. Using the model sends no data to Google.</p></div>
+      <div class="card box s1"><span class="tag">OS</span><h3>Desktop</h3><ul><li>Windows 10 / 11</li><li>macOS 13+</li><li>Linux</li><li>ChromeOS on Chromebook Plus</li></ul></div>
+      <div class="card box s2"><span class="tag">Storage</span><h3>22 GB free</h3><p>On the volume of the Chrome profile. The model is smaller, but below 10 GB free it is removed.</p></div>
+      <div class="card box box--pink s3"><span class="tag">GPU or CPU</span><h3>&gt; 4 GB VRAM</h3><p>or a CPU with 16 GB of RAM and 4+ cores. Audio input in the Prompt API needs a GPU.</p></div>
+      <div class="card box s4"><span class="tag">Network</span><h3>Unmetered</h3><p>Only for the first download. Using the model sends no data to Google.</p></div>
     </div>
-    <div class="langs"><b>Languages (from Chrome 149):</b><span class="chip">English</span><span class="chip">Spanish</span><span class="chip">Japanese</span><span class="chip">German</span><span class="chip">French</span></div>
-    <div class="no">Not on Android, iOS or ChromeOS without Chromebook Plus. Translator and Language Detector: Chrome desktop.</div>
+    <div class="langs s5"><b>Languages (from Chrome 149):</b><span class="chip">English</span><span class="chip">Spanish</span><span class="chip">Japanese</span><span class="chip">German</span><span class="chip">French</span></div>
+    <div class="no s6">Not on Android, iOS or ChromeOS without Chromebook Plus. Translator and Language Detector: Chrome desktop.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

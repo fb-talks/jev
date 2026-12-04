@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getLanguageModel, getSummarizer, type Availability } from "../_lib/ai";
-import { AvailabilityStates, DemoHeader, box, button, errorText } from "../_lib/ui";
+import { AvailabilityStates, DemoHeader, box, button, errorText, page } from "../_lib/ui";
 
 type Check = { state?: Availability | "missing"; ms?: number; error?: string };
 
@@ -35,7 +35,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
     );
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 1 · Is the model ready?"
         text="availability() tells you if the model can be used, has to be downloaded, is downloading or is ready. It never starts the download."

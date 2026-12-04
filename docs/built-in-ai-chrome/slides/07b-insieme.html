@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 1120px; font-size: 24px; }
   .side { position: absolute; left: 1250px; right: 80px; top: 210px; display: grid; gap: 22px; }
   .side .box { padding: 26px 30px; }
@@ -22,11 +24,11 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>07b · Language Detector API</small>Detect, then translate</div>
     <div class="source">translator-api · language-detection</div>
-    <pre class="code"><span class="k">const</span> detector = <span class="k">await</span> LanguageDetector.create();
+    <pre class="code s1"><span class="k">const</span> detector = <span class="k">await</span> LanguageDetector.create();
 <span class="k">const</span> [top] = <span class="k">await</span> detector.detect(text);
 
 <span class="k">if</span> (top.confidence &lt; 0.7) {
@@ -40,11 +42,11 @@
 
 <span class="k">const</span> italian = <span class="k">await</span> translator.translate(text);</pre>
     <div class="side">
-      <div class="card box"><span class="tag">1</span><h3>Detect</h3><p>The first result is the most likely language</p></div>
-      <div class="card box"><span class="tag">2</span><h3>Check</h3><p>Too unsure? Don't guess</p></div>
-      <div class="card box box--pink"><span class="tag">3</span><h3>Translate</h3><p>The detected language is the <code>sourceLanguage</code></p></div>
+      <div class="card box s1"><span class="tag">1</span><h3>Detect</h3><p>The first result is the most likely language</p></div>
+      <div class="card box s1" style="--d:0.3s"><span class="tag">2</span><h3>Check</h3><p>Too unsure? Don't guess</p></div>
+      <div class="card box box--pink s1" style="--d:0.6s"><span class="tag">3</span><h3>Translate</h3><p>The detected language is the <code>sourceLanguage</code></p></div>
     </div>
-    <div class="caption">Two expert models, <span class="underline-pink">no server</span>: a support chat in any language.</div>
+    <div class="caption s2">Two expert models, <span class="underline-pink">no server</span>: a support chat in any language.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

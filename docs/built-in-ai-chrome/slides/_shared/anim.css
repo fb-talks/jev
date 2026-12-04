@@ -49,3 +49,84 @@
 /* APIs in developer trial: the flag to enable, top right under the source */
 .static .flag { position: absolute; right: 80px; top: 108px; padding: 8px 18px; border-radius: 999px; background: var(--amber-bg); color: #b54708; font-size: 21px; font-weight: 700; }
 .static .flag code { background: transparent; color: inherit; font-size: 20px; padding: 0; }
+
+/* ---------- Slides built step by step (class "beats" on .frame, next to "static") ----------
+   What has no sN class is on screen from the start (with the scene, 0–4%). An element with class sN appears at
+   N × --step (1.5 s): 1.5 s, 3 s, 4.5 s… and the script has a "⏸ 1.5s", "⏸ 3.0s"… line above the spoken part of
+   that step, so the slide waits right before each step. --d (inline) staggers elements within a step.
+   --loop is set on each slide (inline on .frame): long enough for the last step to be in by 94%. */
+.beats { --step: 1.5s; }
+.beats :is(.s1, .s2, .s3, .s4, .s5, .s6, .s7, .s8, .s9) {
+  animation-name: beat-in; animation-fill-mode: backwards;
+  animation-delay: calc(var(--k) * var(--step) + var(--d, 0s));
+}
+.beats .s1 { --k: 1 } .beats .s2 { --k: 2 } .beats .s3 { --k: 3 } .beats .s4 { --k: 4 } .beats .s5 { --k: 5 }
+.beats .s6 { --k: 6 } .beats .s7 { --k: 7 } .beats .s8 { --k: 8 } .beats .s9 { --k: 9 }
+@keyframes beat-in { 0% { opacity: 0; transform: translateY(16px) } 4%, 100% { opacity: 1; transform: none } }
+/* A highlight that comes in at a step (e.g. the next API in a table): class "mark" + an sN class on the cells */
+.beats td.mark { animation-name: mark-in; }
+@keyframes mark-in { 0% { background: transparent } 4%, 100% { background: var(--pink-bg) } }
+
+/* ---------- Section openers (class "intro" on .frame): input → model in the browser → output ----------
+   Same diagram as 05-summarizer-intro, for each API. 12 s loop, stops (⏸ in the script) at 1.5 s, 4.5 s, 6.6 s:
+     0–4%    scene in               4–10%  lead line                          stop 1.5 s (12.5%)
+     13–17%  input card             18–34% its items (.r1….r4) come in       stop 4.5 s (37.5%)
+     38–40%  wire in                39–44% the dot goes into the model
+     40–44%  model appears          46–50% it turns pink                     stop 6.6 s (55%)
+     55–57%  wire out               56–60% the dot comes out
+     58–62%  output card            63–76% its items (.o1….o4) come in
+     80–86%  caption                94%    final frame                        96–100% fade out */
+.intro { --loop: 12s; }
+.intro .stage { position: absolute; inset: 0; animation-name: stage-in; }
+@keyframes stage-in { 0% { opacity: 0 } 4%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.intro .label { display: block; font-size: 20px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #8a93a6; }
+.intro .lead { position: absolute; left: 135px; top: 205px; font-family: var(--hand); font-size: 52px; opacity: 0; animation-name: i-lead; }
+.intro .lead b { font-weight: 400; color: var(--pink); }
+.intro .in { position: absolute; left: 135px; top: 380px; width: 560px; min-height: 370px; padding: 26px 32px; opacity: 0; animation-name: i-in; }
+.intro .out { position: absolute; left: 1245px; top: 380px; width: 540px; min-height: 370px; padding: 26px 32px; border: 3px solid var(--pink); opacity: 0; animation-name: i-out; }
+.intro .wire { position: absolute; top: 565px; height: 0; border-top: 3px dashed #cfd6e3; opacity: 0; }
+.intro .wire--in { left: 715px; width: 140px; animation-name: i-wire-in; }
+.intro .wire--out { left: 1155px; width: 90px; animation-name: i-wire-out; }
+.intro .dot { position: absolute; top: 554px; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); opacity: 0; }
+.intro .dot--in { left: 715px; animation-name: i-dot-in; }
+.intro .dot--out { left: 1155px; animation-name: i-dot-out; }
+.intro .model { position: absolute; left: 855px; top: 455px; width: 300px; height: 220px; display: grid; place-items: center; align-content: center; gap: 6px; padding: 0 16px;
+  border: 3px solid var(--ink); border-radius: 26px; background: #fff; text-align: center; opacity: 0; animation-name: i-model; }
+.intro .model b { font-family: var(--hand); font-size: 44px; font-weight: 400; line-height: 1.1; }
+.intro .model small { font-size: 18px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #8a93a6; line-height: 1.4; }
+.intro .caption { position: absolute; left: 0; right: 0; top: 870px; text-align: center; font-family: var(--hand); font-size: 56px; opacity: 0; animation-name: i-caption; }
+.intro .text { margin: 16px 0 0; font-size: 28px; line-height: 1.45; }
+.intro .r1, .intro .r2, .intro .r3, .intro .r4, .intro .o1, .intro .o2, .intro .o3, .intro .o4 { opacity: 0; }
+.intro .r1 { animation-name: i-r1; } .intro .r2 { animation-name: i-r2; } .intro .r3 { animation-name: i-r3; } .intro .r4 { animation-name: i-r4; }
+.intro .o1 { animation-name: i-o1; } .intro .o2 { animation-name: i-o2; } .intro .o3 { animation-name: i-o3; } .intro .o4 { animation-name: i-o4; }
+@keyframes i-lead { 0%, 4% { opacity: 0; transform: translateY(16px) } 10%, 100% { opacity: 1; transform: none } }
+@keyframes i-in { 0%, 13% { opacity: 0; transform: translateY(20px) } 17%, 100% { opacity: 1; transform: none } }
+@keyframes i-r1 { 0%, 18% { opacity: 0; transform: translateY(10px) } 21%, 100% { opacity: 1; transform: none } }
+@keyframes i-r2 { 0%, 22% { opacity: 0; transform: translateY(10px) } 25%, 100% { opacity: 1; transform: none } }
+@keyframes i-r3 { 0%, 26% { opacity: 0; transform: translateY(10px) } 29%, 100% { opacity: 1; transform: none } }
+@keyframes i-r4 { 0%, 30% { opacity: 0; transform: translateY(10px) } 34%, 100% { opacity: 1; transform: none } }
+@keyframes i-wire-in { 0%, 38% { opacity: 0 } 40%, 100% { opacity: 1 } }
+@keyframes i-dot-in { 0%, 39% { opacity: 0; transform: none } 40% { opacity: 1; transform: none } 44% { opacity: 1; transform: translateX(130px) } 45%, 100% { opacity: 0; transform: translateX(130px) } }
+@keyframes i-model { 0%, 40% { opacity: 0; transform: scale(.85) } 44% { opacity: 1; transform: none; border-color: var(--ink) }
+  48% { transform: scale(1.06); border-color: var(--pink) } 50%, 100% { opacity: 1; transform: none; border-color: var(--pink) } }
+@keyframes i-wire-out { 0%, 55% { opacity: 0 } 57%, 100% { opacity: 1 } }
+@keyframes i-dot-out { 0%, 56% { opacity: 0; transform: none } 57% { opacity: 1; transform: none } 60% { opacity: 1; transform: translateX(75px) } 61%, 100% { opacity: 0; transform: translateX(75px) } }
+@keyframes i-out { 0%, 58% { opacity: 0; transform: translateY(16px) } 62%, 100% { opacity: 1; transform: none } }
+@keyframes i-o1 { 0%, 63% { opacity: 0; transform: translateX(-12px) } 66%, 100% { opacity: 1; transform: none } }
+@keyframes i-o2 { 0%, 66% { opacity: 0; transform: translateX(-12px) } 69%, 100% { opacity: 1; transform: none } }
+@keyframes i-o3 { 0%, 69% { opacity: 0; transform: translateX(-12px) } 72%, 100% { opacity: 1; transform: none } }
+@keyframes i-o4 { 0%, 72% { opacity: 0; transform: translateX(-12px) } 76%, 100% { opacity: 1; transform: none } }
+@keyframes i-caption { 0%, 80% { opacity: 0; transform: translateY(14px) } 86%, 100% { opacity: 1; transform: none } }
+
+/* ---------- Section openers: the title screen (.hero) ----------
+   Step 0 is a section title: "Built-in AI APIs · N / 6", the API name very large, the lead line under it.
+   At the first → (stop 1.5 s) it fades out and the diagram starts, with the usual kicker and lead on top. */
+.hero { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px; text-align: center; animation-name: i-hero; }
+.hero .hero-n { padding: 10px 26px; border-radius: 999px; background: var(--pink-bg); color: var(--pink); font-size: 26px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.hero h1 { margin: 0; font-family: var(--hand); font-size: 170px; font-weight: 400; line-height: 1.05; }
+.hero h1::after { content: ""; display: block; height: 14px; margin: 18px auto 0; border-radius: 7px; background: var(--pink); width: 42%; }
+.hero p { margin: 10px 0 0; font-family: var(--hand); font-size: 56px; color: #4a5263; }
+.hero p b { font-weight: 400; color: var(--pink); }
+.intro .kicker, .intro .lead { opacity: 0; animation-name: i-after; }
+@keyframes i-hero { 0% { opacity: 0; transform: scale(.96) } 4%, 13% { opacity: 1; transform: none } 16%, 100% { opacity: 0; transform: scale(.92); visibility: hidden } }
+@keyframes i-after { 0%, 13% { opacity: 0; transform: translateY(12px) } 17%, 100% { opacity: 1; transform: none } }

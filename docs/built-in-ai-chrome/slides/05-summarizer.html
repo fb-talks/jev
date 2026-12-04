@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .lead { top: 200px; }
   .grid { top: 330px; grid-template-columns: 1.2fr 1fr; }
   .types { position: absolute; left: 80px; right: 80px; top: 790px; display: flex; align-items: center; gap: 14px; font-size: 26px; }
@@ -21,19 +23,19 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>05 · Summarizer API</small>Summarizer API</div>
     <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
     <p class="lead">Long text in, <b>a short summary</b> out: articles, documents, chat conversations.</p>
     <div class="grid">
-      <div class="card box"><span class="tag">Use cases</span><h3>What it's for</h3>
+      <div class="card box s1"><span class="tag">Use cases</span><h3>What it's for</h3>
         <ul><li>The key points of an article or a chat</li><li>Titles and headings for an article</li><li>A concise summary of a long text</li><li>A teaser for a book, from a book review</li></ul></div>
-      <div class="card box box--pink"><span class="tag">Availability</span><h3>Chrome 138 stable</h3>
+      <div class="card box box--pink s2"><span class="tag">Availability</span><h3>Chrome 138 stable</h3>
         <p><span class="st st--ok">Chrome 138</span> <span class="st st--ok">Edge 138</span> <span class="st st--no">Firefox: no</span> <span class="st st--no">Safari: no</span></p>
         <p>Runs on the foundation model: desktop only, same hardware requirements.</p></div>
     </div>
-    <div class="types"><b>Four types of summary:</b><code>key-points</code><code>tldr</code><code>teaser</code><code>headline</code></div>
+    <div class="types s3"><b>Four types of summary:</b><code>key-points</code><code>tldr</code><code>teaser</code><code>headline</code></div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

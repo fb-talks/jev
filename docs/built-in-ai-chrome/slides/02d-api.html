@@ -13,27 +13,30 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s, 7.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .grid { top: 220px; }
   .stages { position: absolute; left: 80px; right: 80px; top: 790px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 26px; }
   .stages b { margin-right: 6px; }
   .w3c { position: absolute; left: 80px; right: 80px; top: 870px; font-size: 26px; color: #4a5263; }
+  .chip--trial { border: 2px dashed #b54708; color: #b54708; background: var(--amber-bg); }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>02d · Built-in AI</small>The task APIs</div>
     <div class="source">developer.chrome.com/docs/ai/built-in/overview · get-started</div>
     <div class="grid grid--3">
-      <div class="card box"><span class="tag">Content consumption</span><h3>Understand</h3><p>Summarization, translation, categorization, characterization, knowledge provider.</p>
-        <div class="chips"><span class="chip">Summarizer</span><span class="chip">Translator</span><span class="chip">Language Detector</span></div></div>
-      <div class="card box"><span class="tag">Content creation</span><h3>Write</h3><p>Writing assistance, proofreading, grammar correction, rephrasing.</p>
+      <div class="card box s1"><span class="tag">Content consumption</span><h3>Understand</h3><p>Summarization, translation, categorization, characterization, knowledge provider.</p>
+        <div class="chips"><span class="chip">Summarizer</span><span class="chip">Translator</span><span class="chip">Language Detector</span><span class="chip chip--trial s1" style="--d:0.5s">Decisions · dev trial</span></div></div>
+      <div class="card box s2"><span class="tag">Content creation</span><h3>Write</h3><p>Writing assistance, proofreading, grammar correction, rephrasing.</p>
         <div class="chips"><span class="chip">Writer</span><span class="chip">Rewriter</span><span class="chip">Proofreader</span></div></div>
-      <div class="card box box--pink"><span class="tag">General purpose</span><h3>Prompt</h3><p>Your own prompts to the language model, with text, image and audio input.</p>
+      <div class="card box box--pink s3"><span class="tag">General purpose</span><h3>Prompt</h3><p>Your own prompts to the language model, with text, image and audio input.</p>
         <div class="chips"><span class="chip chip--pink">Prompt API</span></div></div>
     </div>
-    <div class="stages"><b>Each API is at one of three stages:</b><span class="chip">Chrome stable</span><span class="chip">Origin trial</span><span class="chip">Early Preview Program</span></div>
-    <div class="w3c">Translator, Language Detector and Summarizer are adopted by the <b>W3C WebML Working Group</b>: the goal is a web standard, not a Chrome-only feature.</div>
+    <div class="stages s4"><b>Each API is at one of three stages:</b><span class="chip">Chrome stable</span><span class="chip">Origin trial</span><span class="chip">Early Preview Program</span></div>
+    <div class="w3c s5">Translator, Language Detector and Summarizer are adopted by the <b>W3C WebML Working Group</b>: the goal is a web standard, not a Chrome-only feature.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

@@ -13,25 +13,30 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .grid { top: 210px; }
   .grid pre { font-size: 22px; padding: 22px 24px; margin-top: 16px; white-space: pre-wrap; }
   .demo { position: absolute; left: 80px; right: 80px; top: 760px; padding: 26px 34px; display: flex; align-items: center; gap: 24px; font-size: 26px; }
   .demo b { color: var(--pink); }
+  .demo a { color: var(--pink); text-decoration: none; }
+  .demo a:hover { text-decoration: underline; }
+  .demo a code { color: inherit; }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>05f · Summarizer API</small>Where it runs</div>
     <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
     <div class="grid grid--3">
       <div class="card box"><span class="tag">By default</span><h3>Top-level windows</h3><p>…and their same-origin iframes.</p></div>
-      <div class="card box box--pink"><span class="tag">Cross-origin iframes</span><h3>Allow it explicitly</h3>
+      <div class="card box box--pink s1"><span class="tag">Cross-origin iframes</span><h3>Allow it explicitly</h3>
 <pre>&lt;iframe src="https://cross-origin.example.com/"
         <span class="k">allow="summarizer"</span>&gt;&lt;/iframe&gt;</pre></div>
-      <div class="card box box--grey"><span class="tag">Web Workers</span><h3>Not for now</h3><p>Checking the Permissions Policy for each worker is too complex, for now.</p></div>
+      <div class="card box box--grey s2"><span class="tag">Web Workers</span><h3>Not for now</h3><p>Checking the Permissions Policy for each worker is too complex, for now.</p></div>
     </div>
-    <div class="card demo"><b>Try it:</b> Summarizer API Playground · <code>chrome.dev/web-ai-demos/summarization-api-playground</code></div>
+    <div class="card demo s3"><b>Try it:</b> Summarizer API Playground · <a href="https://chrome.dev/web-ai-demos/summarization-api-playground/" target="_blank" rel="noopener"><code>chrome.dev/web-ai-demos/summarization-api-playground</code></a></div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

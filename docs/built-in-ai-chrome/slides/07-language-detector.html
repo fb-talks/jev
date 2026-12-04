@@ -13,20 +13,22 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .lead { top: 200px; }
   .grid { top: 320px; grid-template-columns: 1.2fr 1fr; }
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>07 · Language Detector API</small>Language Detector API</div>
     <div class="source">developer.chrome.com/docs/ai/language-detection</div>
     <p class="lead">Which language is this text in? A <b>ranked list</b> of languages, each with a confidence.</p>
     <div class="grid">
-      <div class="card box"><span class="tag">Use cases</span><h3>Before something else</h3>
+      <div class="card box s1"><span class="tag">Use cases</span><h3>Before something else</h3>
         <ul><li>Before translating: what is the source language?</li><li>Load the right model for a language, e.g. toxicity detection</li><li>Label content correctly, e.g. on a social network</li><li>Adapt the UI, e.g. French or Dutch on a Belgian site</li></ul></div>
-      <div class="card box box--pink"><span class="tag">The model</span><h3>Very small</h3>
+      <div class="card box box--pink s2"><span class="tag">The model</span><h3>Very small</h3>
         <ul><li>Fine-tuned only to detect languages, it ranks them</li><li>Downloaded on demand, maybe already there: other Chrome features use it</li><li>Chrome 138 · Edge 148, desktop only</li></ul></div>
     </div>
   </div>

@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s, 7.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .tbl { position: absolute; left: 80px; right: 80px; top: 200px; padding: 26px 30px 14px; }
   .tbl td { padding: 18px 24px; }
   .tbl td:first-child { font-family: var(--mono); font-weight: 500; }
@@ -22,18 +24,18 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>05c · Summarizer API</small>Types and lengths</div>
     <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
     <div class="card tbl"><table>
       <tr><th>type</th><th>What the summary does</th><th class="n">short</th><th class="n">medium</th><th class="n">long</th></tr>
-      <tr><td>tldr</td><td>Short and to the point: a quick overview for a busy reader</td><td class="n">1 sentence</td><td class="n">3 sentences</td><td class="n">5 sentences</td></tr>
-      <tr><td>teaser</td><td>The most interesting parts, to make people read more</td><td class="n">1 sentence</td><td class="n">3 sentences</td><td class="n">5 sentences</td></tr>
-      <tr class="hl"><td>key-points</td><td>The most important points, as a bulleted list (default)</td><td class="n">3 bullets</td><td class="n">5 bullets</td><td class="n">7 bullets</td></tr>
-      <tr><td>headline</td><td>The main point in one sentence, as an article headline</td><td class="n">12 words</td><td class="n">17 words</td><td class="n">22 words</td></tr>
+      <tr class="s1"><td>tldr</td><td>Short and to the point: a quick overview for a busy reader</td><td class="n">1 sentence</td><td class="n">3 sentences</td><td class="n">5 sentences</td></tr>
+      <tr class="s2"><td>teaser</td><td>The most interesting parts, to make people read more</td><td class="n">1 sentence</td><td class="n">3 sentences</td><td class="n">5 sentences</td></tr>
+      <tr class="hl s3"><td>key-points</td><td>The most important points, as a bulleted list (default)</td><td class="n">3 bullets</td><td class="n">5 bullets</td><td class="n">7 bullets</td></tr>
+      <tr class="s4"><td>headline</td><td>The main point in one sentence, as an article headline</td><td class="n">12 words</td><td class="n">17 words</td><td class="n">22 words</td></tr>
     </table></div>
-    <div class="caption">These are maximum values: sometimes the result is shorter.</div>
+    <div class="caption s5">These are maximum values: sometimes the result is shorter.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

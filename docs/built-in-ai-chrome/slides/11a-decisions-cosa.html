@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11a · A choice, not a paragraph</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  "11a · Tre tipi di domanda" in the script (01-built-in-ai-chrome-script.md). Built step by step (class "beats").
+  Sources: the explainer github.com/explainers-by-googlers/decisions-api and web-ai.studio/docs/decisions.
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
+  .lead { top: 200px; }
+  .grid { top: 330px; }
+  .box h3 { font-size: 44px; }
+  .box .q { font-style: italic; color: #4a5263; }
+  .box .a { margin-top: 18px; font-family: var(--mono); font-size: 22px; color: var(--pink); }
+  .status { position: absolute; left: 80px; right: 80px; top: 790px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 26px; }
+  .status b { margin-right: 4px; }
+  .status .chip--trial { border: 2px dashed #b54708; color: #b54708; background: var(--amber-bg); }
+  .status small { flex-basis: 100%; margin-top: 10px; font-size: 22px; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="frame static beats" style="--loop: 10s">
+  <div class="stage">
+    <div class="kicker"><small>11a · Decisions API</small>A choice, not a paragraph</div>
+    <div class="source">explainers-by-googlers/decisions-api · web-ai.studio/docs/decisions</div>
+    <p class="lead">Questions with <b>your options</b>: the model picks one, with probabilities. No text is generated.</p>
+    <div class="grid grid--3">
+      <div class="card box s1"><span class="tag">type: "boolean"</span><h3>Yes or no</h3><p class="q">"Does it contain passwords or API keys?"</p><p class="a">true · false</p></div>
+      <div class="card box box--pink s2"><span class="tag">type: "choice"</span><h3>One of your options</h3><p class="q">"Which team should handle it?"</p><p class="a">bug · billing · account · other</p></div>
+      <div class="card box s3"><span class="tag">type: "score"</span><h3>A score on a scale</h3><p class="q">"How urgent, from 1 to 4?"</p><p class="a">1 · 2 · 3 · 4 → expected score</p></div>
+    </div>
+    <div class="status s4"><b>Status:</b><span class="chip chip--trial">Dev trial</span><code>chrome://flags/#decisions-api</code><span class="chip">or the Web AI Studio extension</span>
+      <small>An early design sketch by the Chrome Built-in AI team: "not approved to ship in Chrome". Not in the Chrome docs yet.</small></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

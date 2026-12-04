@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s, 6.0s, 7.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .lead { top: 200px; font-size: 30px; }
   .code { position: absolute; left: 80px; top: 320px; width: 900px; }
   .states { position: absolute; left: 1030px; right: 80px; top: 320px; display: grid; gap: 18px; }
@@ -24,12 +26,12 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>03a · Get started</small>Is the model ready? availability()</div>
     <div class="source">developer.chrome.com/docs/ai/get-started</div>
     <p class="lead">The model downloads <b>the first time</b> a user interacts with the API. Check first:</p>
-    <pre class="code"><span class="k">const</span> state = <span class="k">await</span> LanguageModel.availability({
+    <pre class="code s1"><span class="k">const</span> state = <span class="k">await</span> LanguageModel.availability({
   expectedInputs: [
     { type: <span class="k">"text"</span>, languages: [<span class="k">"en"</span>, <span class="k">"ja"</span>] },
     { type: <span class="k">"image"</span> },
@@ -38,13 +40,13 @@
     { type: <span class="k">"text"</span>, languages: [<span class="k">"en"</span>] },
   ],
 });
-<span class="c">// Some APIs need the options you will use,</span>
-<span class="c">// here the Prompt API</span></pre>
+<span><span class="c">// Some APIs need the options you will use,</span>
+<span class="c">// here the Prompt API</span></span></pre>
     <div class="states">
-      <div class="card state"><code>"unavailable"</code><p>Not supported on this device or with these options</p></div>
-      <div class="card state"><code>"downloadable"</code><p>A download is needed: <code>create()</code> may require user activation</p></div>
-      <div class="card state"><code>"downloading"</code><p>Download in progress: wait before using it</p></div>
-      <div class="card state state--ok"><code>"available"</code><p>Ready: create a session right away</p></div>
+      <div class="card state s2"><code>"unavailable"</code><p>Not supported on this device or with these options</p></div>
+      <div class="card state s3"><code>"downloadable"</code><p>A download is needed: <code>create()</code> may require user activation</p></div>
+      <div class="card state s4"><code>"downloading"</code><p>Download in progress: wait before using it</p></div>
+      <div class="card state state--ok s5"><code>"available"</code><p>Ready: create a session right away</p></div>
     </div>
   </div>
 </div>

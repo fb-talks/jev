@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 1100px; font-size: 23px; }
   .out { position: absolute; left: 1230px; right: 80px; top: 210px; }
   .out .json { display: block; margin-top: 14px; font-size: 26px; white-space: pre; }
@@ -21,7 +23,7 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>10b · Prompt API</small>Structured output: responseConstraint</div>
     <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
@@ -34,16 +36,16 @@
   required: [<span class="k">'pottery'</span>, <span class="k">'sentiment'</span>],
 };
 
-<span class="k">const</span> result = <span class="k">await</span> session.prompt(
+<span class="s1"><span class="k">const</span> result = <span class="k">await</span> session.prompt(
   <span class="k">'Is this a review of a pottery product? "The mug cracked after one week."'</span>,
   { responseConstraint: schema },
 );
-JSON.parse(result);</pre>
-    <div class="card box box--pink out"><span class="tag">The answer (Chrome 158)</span><h3>JSON, every time</h3><span class="json">{
+JSON.parse(result);</span></pre>
+    <div class="card box box--pink out s2"><span class="tag">The answer (Chrome 158)</span><h3>JSON, every time</h3><span class="json">{
   "pottery": true,
   "sentiment": "negative"
 }</span></div>
-    <div class="card tip"><b>The schema costs tokens:</b> it is sent as input. <code>omitResponseConstraintInput: true</code> leaves it out (then describe the format in the prompt), <code>session.measureContextUsage()</code> tells you how much a prompt takes.</div>
+    <div class="card tip s3"><b>The schema costs tokens:</b> it is sent as input. <code>omitResponseConstraintInput: true</code> leaves it out (then describe the format in the prompt), <code>session.measureContextUsage()</code> tells you how much a prompt takes.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

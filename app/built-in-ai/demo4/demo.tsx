@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { english, getSummarizer, sampleText, type SummarizerOptions } from "../_lib/ai";
-import { DemoHeader, box, button, errorText } from "../_lib/ui";
+import { DemoHeader, box, button, errorText, field, page } from "../_lib/ui";
 
 type Options = Required<Pick<SummarizerOptions, "type" | "format" | "length" | "preference" | "sharedContext">>;
 
@@ -56,7 +56,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 4 · The options of create()"
         text="Pick type, length, format and preference, and compare the summaries of the same text. The newest result is on top."
@@ -72,7 +72,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
               <select
                 value={options[k]}
                 onChange={(e) => setOptions({ ...options, [k]: e.target.value })}
-                className="rounded-lg border border-zinc-300 bg-transparent p-2 dark:border-zinc-700"
+                className={field}
               >
                 {choices[k].map((v) => (
                   <option key={v}>{v}</option>
@@ -87,7 +87,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
           <input
             value={options.sharedContext}
             onChange={(e) => setOptions({ ...options, sharedContext: e.target.value })}
-            className="rounded-lg border border-zinc-300 bg-transparent p-2 dark:border-zinc-700"
+            className={field}
           />
         </label>
 
@@ -95,7 +95,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={6}
-          className="rounded-xl border border-zinc-300 bg-transparent p-3 text-sm dark:border-zinc-700"
+          className={field}
         />
 
         <div className="flex flex-wrap items-center gap-3">

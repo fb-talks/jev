@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 1080px; font-size: 24px; }
   .side { position: absolute; left: 1210px; right: 80px; top: 210px; display: grid; gap: 22px; }
   .side .box { padding: 26px 30px; }
@@ -21,14 +23,14 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>06a · Translator API</small>Check a pair, create, translate</div>
     <div class="source">developer.chrome.com/docs/ai/translator-api</div>
     <pre class="code"><span class="k">if</span> (<span class="k">'Translator'</span> <span class="k">in</span> self) {
   <span class="k">const</span> pair = { sourceLanguage: <span class="k">'en'</span>, targetLanguage: <span class="k">'fr'</span> };
 
-  <span class="k">const</span> availability = <span class="k">await</span> Translator.availability(pair);
+<span class="s1">  <span class="k">const</span> availability = <span class="k">await</span> Translator.availability(pair);
 
   <span class="k">const</span> translator = <span class="k">await</span> Translator.create({
     ...pair,
@@ -40,12 +42,12 @@
   });
 
   <span class="k">await</span> translator.translate(<span class="k">'Where is the next bus stop, please?'</span>);
-  <span class="c">// "Où est le prochain arrêt de bus, s'il vous plaît ?"</span>
+  <span class="c">// "Où est le prochain arrêt de bus, s'il vous plaît ?"</span></span>
 }</pre>
     <div class="side">
       <div class="card box"><span class="tag">Language codes</span><h3>BCP 47</h3><p><code>'en'</code>, <code>'fr'</code>, <code>'zh-Hant'</code>…</p></div>
-      <div class="card box box--pink"><span class="tag">Privacy</span><h3>Every pair says "downloadable"</h3><p>…until a site creates a translator for it: a page can't learn which packs you already have.</p></div>
-      <div class="card box"><span class="tag">Before create()</span><h3>User activation</h3><p>The download starts from a gesture, as for the Summarizer.</p></div>
+      <div class="card box box--pink s2"><span class="tag">Privacy</span><h3>Every pair says "downloadable"</h3><p>…until a site creates a translator for it: a page can't learn which packs you already have.</p></div>
+      <div class="card box s3"><span class="tag">Before create()</span><h3>User activation</h3><p>The download starts from a gesture, as for the Summarizer.</p></div>
     </div>
   </div>
 </div>

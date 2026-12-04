@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getSummarizer, sampleText, type Availability } from "../_lib/ai";
-import { AvailabilityStates, DemoHeader, SourceText, box, button, errorText } from "../_lib/ui";
+import { AvailabilityStates, DemoHeader, SourceText, box, button, errorText, field, page } from "../_lib/ui";
 
 // The five languages of the docs, plus Italian: not supported, to see the refusal
 const languages = [
@@ -49,7 +49,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
   const toggle = (c: string) => setInput((l) => (l.includes(c) ? l.filter((x) => x !== c) : [...l, c]));
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+    <main className={page}>
       <DemoHeader
         title="Demo 6 · Languages"
         text="Pick the input and output languages: availability() answers for that combination, and an unsupported one is refused before anything runs."
@@ -77,7 +77,7 @@ export default function Demo({ code }: { code: React.ReactNode }) {
           <select
             value={output}
             onChange={(e) => setOutput(e.target.value)}
-            className="self-start rounded-lg border border-zinc-300 bg-transparent p-2 dark:border-zinc-700"
+            className={`${field} self-start`}
           >
             {languages.map((l) => (
               <option key={l.code} value={l.code}>

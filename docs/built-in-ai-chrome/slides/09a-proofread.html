@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 200px; width: 1040px; font-size: 21px; padding: 24px 30px; }
   .side { position: absolute; left: 1170px; right: 80px; top: 200px; display: grid; gap: 20px; }
   .side .box { padding: 24px 28px; }
@@ -23,7 +25,7 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>09a · Proofreader API</small>proofread() and the corrections</div>
     <div class="source">developer.chrome.com/docs/ai/proofreader-api</div>
@@ -42,10 +44,10 @@ result.correctedInput; <span class="c">// the whole text, fixed</span>
   input.substring(c.startIndex, c.endIndex); <span class="c">// the error</span>
 }</pre>
     <div class="side">
-      <div class="card box box--pink"><span class="tag">correctedInput</span><h3>The fixed text</h3><p>Ready to replace the input.</p></div>
-      <div class="card box"><span class="tag">corrections</span><h3>Where the errors are</h3><p><code>startIndex</code>, <code>endIndex</code>: highlight them in your UI. On Chrome 158 also <code>correction</code>: "tomorow" → "tomorrow".</p></div>
+      <div class="card box box--pink s1"><span class="tag">correctedInput</span><h3>The fixed text</h3><p>Ready to replace the input.</p></div>
+      <div class="card box s1" style="--d:0.3s"><span class="tag">corrections</span><h3>Where the errors are</h3><p><code>startIndex</code>, <code>endIndex</code>: highlight them in your UI. On Chrome 158 also <code>correction</code>: "tomorow" → "tomorrow".</p></div>
     </div>
-    <div class="card demo">I <span class="err">seen</span> him yesterday at the store, and he bought two <span class="err">loafs</span> of bread.</div>
+    <div class="card demo s2">I <span class="err">seen</span> him yesterday at the store, and he bought two <span class="err">loafs</span> of bread.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

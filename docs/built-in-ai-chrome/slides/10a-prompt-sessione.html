@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .code { position: absolute; left: 80px; top: 210px; width: 1060px; font-size: 23px; }
   .side { position: absolute; left: 1190px; right: 80px; top: 210px; display: grid; gap: 20px; }
   .side .box { padding: 24px 28px; }
@@ -24,7 +26,7 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>10a · Prompt API</small>A session: create, prompt, stream</div>
     <div class="source">developer.chrome.com/docs/ai/prompt-api</div>
@@ -32,21 +34,21 @@
   initialPrompts: [
     { role: <span class="k">'system'</span>, content: <span class="k">'You are a terse assistant.'</span> },
   ],
-  samplingMode: <span class="k">'balanced'</span>,
+<span class="s1">  samplingMode: <span class="k">'balanced'</span>,</span>
   expectedInputs: [{ type: <span class="k">'text'</span>, languages: [<span class="k">'en'</span>] }],
   expectedOutputs: [{ type: <span class="k">'text'</span>, languages: [<span class="k">'en'</span>] }],
 });
 
-<span class="k">await</span> session.prompt(<span class="k">'What is the capital of Italy?'</span>);
+<span class="s2"><span class="k">await</span> session.prompt(<span class="k">'What is the capital of Italy?'</span>);
 <span class="c">// "Rome."  (151 ms)</span>
 
 <span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> session.promptStreaming(question)) {
   output.append(chunk);
-}</pre>
+}</span></pre>
     <div class="side">
       <div class="card box"><span class="tag">initialPrompts</span><h3>Roles</h3><p><code>system</code>, <code>user</code>, <code>assistant</code>: the system prompt first</p></div>
-      <div class="card box box--pink"><span class="tag">Web</span><h3>samplingMode</h3><div class="modes"><code>most-predictable</code><code>predictable</code><code>slightly-predictable</code><code class="d">balanced</code><code>slightly-creative</code><code>creative</code><code>most-creative</code></div></div>
-      <div class="card box"><span class="tag">Extensions only</span><h3>topK, temperature</h3><p>and <code>LanguageModel.params()</code></p></div>
+      <div class="card box box--pink s1"><span class="tag">Web</span><h3>samplingMode</h3><div class="modes"><code>most-predictable</code><code>predictable</code><code>slightly-predictable</code><code class="d">balanced</code><code>slightly-creative</code><code>creative</code><code>most-creative</code></div></div>
+      <div class="card box s1" style="--d:0.3s"><span class="tag">Extensions only</span><h3>topK, temperature</h3><p>and <code>LanguageModel.params()</code></p></div>
     </div>
   </div>
 </div>

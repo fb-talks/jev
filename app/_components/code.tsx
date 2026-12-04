@@ -15,7 +15,7 @@ export async function CodePanel({ snippets }: { snippets: Snippet[] }) {
 
   return (
     // closed by default; click the title to open it
-    <details className="group rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+    <details className="group rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
       <summary className="cursor-pointer list-none select-none text-sm font-semibold text-zinc-600 dark:text-zinc-400 [&::-webkit-details-marker]:hidden">
         <span className="inline-block transition-transform group-open:rotate-90">▸</span> Code
       </summary>

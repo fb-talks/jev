@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11b · Schema, decide(), probabilities</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  "11b · Lo schema e decide()" in the script (01-built-in-ai-chrome-script.md). Built step by step (class "beats").
+  Code as in the explainer (github.com/explainers-by-googlers/decisions-api); the result values are illustrative, not measured.
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
+  .code { position: absolute; left: 80px; top: 200px; width: 1040px; font-size: 22px; }
+  .res { position: absolute; left: 1160px; right: 80px; top: 200px; padding: 28px 32px; }
+  .res .tag { display: block; margin-bottom: 10px; font-size: 18px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #8a93a6; }
+  .res h3 { margin: 0 0 16px; font-family: var(--mono); font-size: 26px; font-weight: 500; }
+  .res h3 b { color: var(--pink); }
+  .row { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 14px; height: 46px; font-family: var(--mono); font-size: 22px; }
+  .row .bar { height: 16px; }
+  .row .bar > i { background: var(--muted); }
+  .row--top { color: var(--pink); font-weight: 700; }
+  .row--top .bar > i { background: var(--pink); }
+  .act { position: absolute; left: 1160px; right: 80px; top: 640px; padding: 26px 32px; font-size: 25px; line-height: 1.45; }
+  .act b { color: var(--pink); }
+  .demo { position: absolute; left: 80px; top: 900px; font-size: 24px; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="frame static beats" style="--loop: 10s">
+  <div class="stage">
+    <div class="kicker"><small>11b · Decisions API</small>Schema, decide(), probabilities</div>
+    <div class="source">github.com/explainers-by-googlers/decisions-api</div>
+    <pre class="code"><span class="k">const</span> schema = {
+  expectedInputs: [{ type: <span class="k">'text'</span>, languages: [<span class="k">'en'</span>] }],
+  questions: [{
+    id: <span class="k">'category'</span>, type: <span class="k">'choice'</span>,
+    prompt: <span class="k">'Which team should handle this message?'</span>,
+    options: [
+      { label: <span class="k">'bug'</span>, description: <span class="k">'Something is broken'</span> },
+      { label: <span class="k">'billing'</span>, description: <span class="k">'Payments and plans'</span> },
+      { label: <span class="k">'account'</span>, description: <span class="k">'Login and access'</span> },
+    ],
+  }],
+};
+<span class="s1"><span class="k">if</span> ((<span class="k">await</span> DecisionModel.availability(schema)) !== <span class="k">'unavailable'</span>) {
+  <span class="k">const</span> model = <span class="k">await</span> DecisionModel.create(schema); <span class="c">// on a click</span>
+  <span class="k">const</span> { category } = <span class="k">await</span> model.decide(message);
+}</span></pre>
+    <div class="card res s2"><span class="tag">The result (illustrative)</span><h3>category → <b>"bug"</b> · 0.92</h3>
+      <div class="row row--top"><span>bug</span><div class="bar"><i style="--w:92%"></i></div><span>0.92</span></div>
+      <div class="row"><span>account</span><div class="bar"><i style="--w:6%"></i></div><span>0.06</span></div>
+      <div class="row"><span>billing</span><div class="bar"><i style="--w:2%"></i></div><span>0.02</span></div>
+    </div>
+    <div class="card act s3"><b>confidence &gt; 0.85:</b> your code acts on its own.<br><b>Below:</b> show the options, let the user pick.</div>
+    <div class="demo s3" style="--d:0.3s">Demo 16 · <code>/built-in-ai/demo16</code></div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>

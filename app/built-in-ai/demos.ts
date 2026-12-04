@@ -41,6 +41,12 @@ export const groups = [
       { href: "/built-in-ai/demo15", title: "Demo 15 · Ask about an image", text: "A photo and a question: the Prompt API with image input. Slide 10c." },
     ],
   },
+  {
+    title: "Decisions API",
+    demos: [
+      { href: "/built-in-ai/demo16", title: "Demo 16 · Decisions API", text: "A support message, three questions, one pass: a label from your options with its probabilities, no text generated. Dev trial. Slides 11 and 11b." },
+    ],
+  },
 ];
 
 // all the demos in a row, with the title of their section

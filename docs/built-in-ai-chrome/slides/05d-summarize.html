@@ -13,6 +13,8 @@
   Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
 -->
 <style>
+  /* Timeline (10s loop): step 0 with the scene (0–4%), then steps at 1.5s, 3.0s, 4.5s (sN classes, see _shared/anim.css);
+     the script has a ⏸ line at each of these times. Everything is in by 94%. */
   .grid { top: 210px; align-items: start; }
   .grid pre { font-size: 23px; padding: 26px 28px; }
   .grid .tag { margin-bottom: 14px; }
@@ -21,12 +23,12 @@
 </style>
 </head>
 <body>
-<div class="frame static">
+<div class="frame static beats" style="--loop: 10s">
   <div class="stage">
     <div class="kicker"><small>05d · Summarizer API</small>summarize() and summarizeStreaming()</div>
     <div class="source">developer.chrome.com/docs/ai/summarizer-api</div>
     <div class="grid grid--2">
-      <div><span class="tag" style="display:block;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:14px">All at once</span>
+      <div class="s1"><span class="tag" style="display:block;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:14px">All at once</span>
 <pre><span class="k">const</span> longText =
   document.querySelector(<span class="k">'article'</span>).innerText;
 
@@ -34,7 +36,7 @@
   longText,
   { context: <span class="k">'For a tech-savvy audience.'</span> },
 );</pre></div>
-      <div><span class="tag" style="display:block;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:14px">As it is written</span>
+      <div class="s2"><span class="tag" style="display:block;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a93a6;margin-bottom:14px">As it is written</span>
 <pre><span class="k">const</span> stream = summarizer.summarizeStreaming(
   longText,
   { context: <span class="k">'For junior developers.'</span> },
@@ -44,7 +46,7 @@
   console.log(chunk);
 }</pre></div>
     </div>
-    <div class="card tip"><b>Tip:</b> clean the input first. Use <code>innerText</code> (only the rendered text), not the HTML markup. <code>context</code> is per call, <code>sharedContext</code> is for the whole summarizer.</div>
+    <div class="card tip s3"><b>Tip:</b> clean the input first. Use <code>innerText</code> (only the rendered text), not the HTML markup. <code>context</code> is per call, <code>sharedContext</code> is for the whole summarizer.</div>
   </div>
 </div>
 <script src="_shared/anim.js"></script>

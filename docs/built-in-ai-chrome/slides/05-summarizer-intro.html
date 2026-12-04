@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Summarizer API</title>
+<link rel="stylesheet" href="_shared/anim.css">
+<!--
+  Opening of "5. Summarizer API" in the script (01-built-in-ai-chrome-script.md, "05 · Il Summarizer in un'immagine").
+  A very long document scrolls by (page 1 → 30), goes into the Summarizer inside the browser, and comes out as
+  three key points. The 30 pages are illustrative, not measured.
+  Shared base (style, scaling, controls): _shared/anim.css and _shared/anim.js.
+-->
+<style>
+  :root { --loop: 14s; }
+
+  .stage { position: absolute; inset: 0; animation-name: stage; }
+  .label { font-size: 20px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #8a93a6; }
+
+  .lead { position: absolute; left: 135px; top: 205px; font-family: var(--hand); font-size: 52px; opacity: 0; animation-name: lead; }
+  /* Title screen first (.hero, _shared/anim.css), with this slide's own timing: out at 11–14%, kicker and lead in at 11–15% */
+  .hero { animation-name: s-hero; }
+  .kicker { opacity: 0; animation-name: lead; }
+  .lead b { font-weight: 400; color: var(--pink); }
+
+  /* ---------- Left: a very long document ---------- */
+  .doc { position: absolute; left: 135px; top: 330px; width: 520px; height: 470px; padding: 26px 32px; overflow: hidden; opacity: 0; animation-name: doc; }
+  .doc .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .page { font-family: var(--mono); font-size: 22px; color: var(--ink); counter-reset: pg var(--pg); animation-name: page; }
+  .page::before { content: "page " counter(pg) " / 30"; }
+  @property --pg { syntax: "<integer>"; inherits: false; initial-value: 1; }
+  .text { position: absolute; left: 32px; right: 32px; top: 84px; bottom: 0; overflow: hidden; }
+  .lines { animation-name: scroll; }
+  .lines i { display: block; height: 14px; margin-bottom: 16px; border-radius: 7px; background: #dde4f0; }
+  .lines i:nth-child(3n) { width: 82%; } .lines i:nth-child(5n) { width: 64%; } .lines i:nth-child(7n) { width: 90%; }
+  .doc::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, #fff); }
+
+  /* ---------- Middle: the Summarizer, inside the browser ---------- */
+  .wire { position: absolute; top: 565px; height: 0; border-top: 3px dashed #cfd6e3; opacity: 0; }
+  .wire--in { left: 675px; width: 160px; animation-name: wire-in; }
+  .wire--out { left: 1135px; width: 125px; animation-name: wire-out; }
+  .dot { position: absolute; top: 554px; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); opacity: 0; }
+  .dot--in { left: 675px; animation-name: dot-in; }
+  .dot--out { left: 1135px; animation-name: dot-out; }
+
+  .model { position: absolute; left: 835px; top: 455px; width: 300px; height: 220px; display: grid; place-items: center; align-content: center; gap: 6px;
+    border: 3px solid var(--ink); border-radius: 26px; background: #fff; opacity: 0; animation-name: model; }
+  .model b { font-family: var(--hand); font-size: 48px; font-weight: 400; line-height: 1.1; }
+  .model small { font-size: 18px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #8a93a6; text-align: center; line-height: 1.4; }
+
+  /* ---------- Right: the summary, three key points ---------- */
+  .sum { position: absolute; left: 1260px; top: 405px; width: 525px; height: 320px; padding: 26px 32px; border: 3px solid var(--pink); opacity: 0; animation-name: sum; }
+  .sum ul { margin: 18px 0 0; padding-left: 28px; }
+  .sum li { margin-bottom: 18px; font-size: 28px; line-height: 1.35; opacity: 0; }
+  .sum li::marker { color: var(--pink); }
+  .sum li:nth-child(1) { animation-name: p1; }
+  .sum li:nth-child(2) { animation-name: p2; }
+  .sum li:nth-child(3) { animation-name: p3; }
+
+  .caption { position: absolute; left: 0; right: 0; top: 870px; text-align: center; font-family: var(--hand); font-size: 56px; opacity: 0; animation-name: caption; }
+
+  /* ---------- Timeline (14s loop) ----------  stops (⏸ in the script) at 1.5 s, 5.6 s, 7.6 s
+     0–4%    scene in, title screen  11–14% it fades out, kicker and lead in   stop 1.5 s (10.7%)
+     12–16%  the document          16–38% it scrolls, page 1 → 30        stop 5.6 s (40%)
+     40–42%  wire in               41–46% the dot goes into the Summarizer
+     42–46%  Summarizer appears    48–52% it pulses (pink)               stop 7.6 s (54.3%)
+     55–57%  wire out              56–60% the dot comes out
+     58–62%  summary card          63–75% three key points, one by one
+     80–86%  caption               94%    final frame (playback stops here)        96–100% fade out */
+  @keyframes stage { 0% { opacity: 0 } 4%, 96% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes lead { 0%, 11% { opacity: 0; transform: translateY(12px) } 15%, 100% { opacity: 1; transform: none } }
+  @keyframes s-hero { 0% { opacity: 0; transform: scale(.96) } 4%, 11% { opacity: 1; transform: none } 14%, 100% { opacity: 0; transform: scale(.92); visibility: hidden } }
+  @keyframes doc { 0%, 12% { opacity: 0; transform: translateY(20px) } 16%, 100% { opacity: 1; transform: none } }
+  @keyframes scroll { 0%, 16% { transform: none } 38%, 100% { transform: translateY(-1200px) } }
+  @keyframes page { 0%, 16% { --pg: 1 } 38%, 100% { --pg: 30 } }
+  @keyframes wire-in { 0%, 40% { opacity: 0 } 42%, 100% { opacity: 1 } }
+  @keyframes dot-in { 0%, 41% { opacity: 0; transform: none } 42% { opacity: 1; transform: none } 46% { opacity: 1; transform: translateX(150px) } 47%, 100% { opacity: 0; transform: translateX(150px) } }
+  @keyframes model { 0%, 42% { opacity: 0; transform: scale(.85) } 46% { opacity: 1; transform: none; border-color: var(--ink) }
+    50% { transform: scale(1.06); border-color: var(--pink) } 52%, 100% { opacity: 1; transform: none; border-color: var(--pink) } }
+  @keyframes wire-out { 0%, 55% { opacity: 0 } 57%, 100% { opacity: 1 } }
+  @keyframes dot-out { 0%, 56% { opacity: 0; transform: none } 57% { opacity: 1; transform: none } 60% { opacity: 1; transform: translateX(110px) } 61%, 100% { opacity: 0; transform: translateX(110px) } }
+  @keyframes sum { 0%, 58% { opacity: 0; transform: translateY(16px) } 62%, 100% { opacity: 1; transform: none } }
+  @keyframes p1 { 0%, 63% { opacity: 0; transform: translateX(-12px) } 66%, 100% { opacity: 1; transform: none } }
+  @keyframes p2 { 0%, 67% { opacity: 0; transform: translateX(-12px) } 70%, 100% { opacity: 1; transform: none } }
+  @keyframes p3 { 0%, 71% { opacity: 0; transform: translateX(-12px) } 75%, 100% { opacity: 1; transform: none } }
+  @keyframes caption { 0%, 80% { opacity: 0; transform: translateY(14px) } 86%, 100% { opacity: 1; transform: none } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="stage">
+    <div class="hero"><span class="hero-n">Built-in AI APIs · 1 / 7</span><h1>Summarizer API</h1><p>A very long text in, <b>a short summary</b> out.</p></div>
+    <div class="kicker"><small>05 · Summarizer API</small>Summarizer API</div>
+    <div class="lead">A very long text in, <b>a short summary</b> out.</div>
+
+    <div class="card doc">
+      <div class="head"><span class="label">A long document</span><span class="page"></span></div>
+      <div class="text"><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+
+    <div class="wire wire--in"></div>
+    <div class="dot dot--in"></div>
+    <div class="model"><b>Summarizer</b><small>inside the browser<br>on-device model</small></div>
+    <div class="wire wire--out"></div>
+    <div class="dot dot--out"></div>
+
+    <div class="card sum">
+      <span class="label">The summary · key-points</span>
+      <ul><li>The main point, in one line</li><li>The second key point</li><li>The third, and that's it</li></ul>
+    </div>
+
+    <div class="caption">Thirty pages → three key points, <span class="underline-pink">on the device</span>.</div>
+  </div>
+</div>
+<script src="_shared/anim.js"></script>
+</body>
+</html>
